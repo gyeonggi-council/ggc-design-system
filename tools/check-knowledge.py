@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 RECORDS = os.path.join(ROOT, "docs", "records.tsv")
 INVENTORY = os.path.join(ROOT, "design", "components.tsv")
-CANON_CSS = ["design/ggc-tokens.css", "design/ggc-components.css", "design/ggc-public.css"]
+CANON_CSS = ["design/ggc-tokens.css", "design/ggc-components.css", "design/ggc-public.css", "design/ggc-looks.css"]
 
 KINDS = {"instructions", "index", "changelog", "generated", "guide", "contract", "architecture",
          "contributing", "family", "template", "audit", "component", "decision", "evidence",

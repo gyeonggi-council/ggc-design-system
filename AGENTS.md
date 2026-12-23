@@ -48,6 +48,7 @@ python tools/ggc.py template --list           # 화면 틀 15종 → 갤러리 �
 - **덜어내기가 기본** — 설명 줄 · 경로 줄 · 바닥 글 · 인사말 · 되풀이되는 건수 · 상시 단계 막대는 없고, 오류 사유 · 저장 상태 · 출처 · 외부 발송 미리보기는 남긴다(ADR 0012, `docs/guides/less.md`).
   쓰고 싶은 문장이 있으면 먼저 묻는다 — **가리면 판단이 달라지나?** 아니면 지우거나 토글팁 · 정보 서랍으로 옮긴다. 화면에 "이 화면은 …입니다" 를 쓰지 않는다.
 - **업무 화면은 한 줄 · 한 장 · 제자리**(ADR 0018) — 새 화면은 `.ggc-shell--work`, 도구는 `.ggc-toolbar` 한 줄, 작업대 · 실시간은 `--fill` 한 장, 바뀌는 칸은 높이를 묶는다. 진한 단추는 하나.
+- **유형은 셋** — 「1번 · 2번 · 3번」은 디자인 유형이다(ADR 0019, [`docs/guides/looks.md`](docs/guides/looks.md)). 말이 없으면 1번. 서비스 하나에 하나, 이미 쓰는 서비스는 바꾸지 않는다. 유형 파일에 새 값을 넣지 않는다. (D6)
 - **시안 · 예시는 최종 화면 하나만** — 설명 띠 · 번호 · 전후 비교 · 시연 단추를 화면에 넣지 않는다.
 - **생성물은 손으로 고치지 않는다**: `DESIGN.md` · `design/examples/examples-standalone.html` · `design/examples/preview-*.svg` · `design/examples/shots/` · `public/r/*.json` · `registry.json` · `design/ggc-icons.svg` · 갤러리의 인라인 스프라이트 · `design/ppt/dist/`. 정본을 고치고 생성기를 돌린다. (D6 gen)
 - **기록은 등록된 것만, current 만 지배한다** — `docs/records.tsv`. 새 문서를 만들기 전에 같은 주제의 기록을 늘릴 수 없는지 본다. (K1~K6)

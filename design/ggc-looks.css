@@ -1,0 +1,188 @@
+/* =============================================================================
+ * ggc-looks.css — 디자인 유형 (선택 파일)   v4.2 (2026-12-24)   ADR 0019
+ * 아무것도 하지 않으면 1번(기본형)이다. 2번 · 3번을 쓰는 서비스만 이 파일을 복사하고 <html> 에 한 단어를 적는다.
+ *   1번 기본형        <html lang="ko">                          여러 업무를 오간다
+ *   2번 넓은 표형     <html lang="ko" data-ggc-look="wide">     여러 건을 비교한다
+ *   3번 한 건 집중형  <html lang="ko" data-ggc-look="single">   한 건을 확인하고 끝낸다
+ * 읽는 순서: ggc-tokens.css → ggc-components.css → ggc-looks.css. 업무 작업 셸(.ggc-shell--work)에만 듣는다.
+ * 새 값은 없다 — 전부 기존 토큰을 다시 가리킨다(D6 가 막는다). 상태색 · 서체 · 초점 표시 · 읽는 순서는 유형이 바꾸지 않는다.
+ * 2번 · 3번은 메뉴가 상단 줄 안에 있다. 일곱 이상이면(또는 검색이 상단 줄에 있고 1200 이하면) 메뉴만 둘째 줄로 내려간다. 열둘이 넘으면 1번을 쓴다.
+ * ≤900 의 「전체메뉴」 서랍은 세 유형이 같다.
+ * ============================================================================= */
+
+/* =============================================================================
+ * 공통 — 메뉴를 상단 줄 안으로. 셸을 격자로 바꿔 머리와 메뉴를 같은 칸에 겹친다(마크업 · Tab 순서는 그대로)
+ *   --look-edge 상단 줄의 양옆 여백 · --look-brand 이름 자리의 폭(서비스 이름이 길면 이 값만 넓힌다)
+ *   --look-nav-* 메뉴가 놓일 자리 · --look-row 메뉴가 둘째 줄로 내려갔을 때 그 줄의 높이
+ * ============================================================================= */
+@media not all and (max-width: 900px) {
+  [data-ggc-look] .ggc-shell--work {
+    --look-row: 0px; --look-nav-top: 0px;
+    --look-nav-left: calc(var(--look-edge) + var(--look-brand)); --look-nav-right: calc(var(--look-edge) + var(--ggc-space-9));
+    display: grid; grid-template: auto auto 1fr auto / minmax(0, 1fr);
+  }
+  [data-ggc-look] .ggc-shell--work:has(> .ggc-gnb > .ggc-search) { --look-nav-right: calc(var(--look-edge) + var(--ggc-space-11) * 5); }
+  [data-ggc-look] .ggc-shell--work > .ggc-shell-body { display: contents; }
+  [data-ggc-look] .ggc-shell--work > .ggc-utility-bar { grid-row: 1; }
+  [data-ggc-look] .ggc-shell--work > .ggc-gnb { grid-area: 2 / 1; box-sizing: border-box; padding: 0 var(--look-edge) var(--look-row); }
+  [data-ggc-look] .ggc-shell--work > .ggc-gnb > [data-ggc-lnb-toggle] { display: none; }
+  [data-ggc-look] .ggc-shell--work > .ggc-gnb .ggc-gnb-brand { box-sizing: border-box; width: var(--look-brand); padding: 0 var(--ggc-space-2) 0 0; border: 0; }
+  [data-ggc-look] .ggc-shell--work > .ggc-gnb .ggc-gnb-title, [data-ggc-look] .ggc-shell--work > .ggc-gnb .ggc-gnb-title .svc { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  [data-ggc-look] .ggc-shell--work .ggc-lnb {
+    grid-area: 2 / 1; align-self: start; z-index: 51; top: var(--look-nav-top);
+    display: flex; width: auto; height: calc(var(--ggc-gnb-h) - var(--look-nav-top) - 1px);
+    margin: var(--look-nav-top) var(--look-nav-right) 0 var(--look-nav-left);
+    padding: 0; border: 0; background: none; overflow: auto hidden; scrollbar-width: none;
+  }
+  [data-ggc-look] .ggc-shell--work .ggc-lnb > :not(.ggc-lnb-item) { display: none; }
+  [data-ggc-look] .ggc-shell--work .ggc-lnb-item { flex: none; width: auto; height: auto; margin: 0; padding: 0 var(--ggc-space-3); border-radius: 0; }
+  [data-ggc-look] .ggc-shell--work .ggc-lnb-item > svg { display: none; }
+  [data-ggc-look] .ggc-shell--work .ggc-lnb-item:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; box-shadow: none; }
+  [data-ggc-look] .ggc-shell--work .ggc-shell-main { grid-row: 3; box-sizing: border-box; width: 100%; }
+  /* 메뉴가 일곱 이상 — 둘째 줄로 */
+  [data-ggc-look] .ggc-shell--work:has(.ggc-lnb > .ggc-lnb-item:nth-of-type(7)) {
+    --ggc-gnb-h: calc(var(--ggc-space-9) + var(--ggc-space-8)); --look-row: var(--ggc-space-8); --look-nav-top: var(--ggc-space-9);
+    --look-nav-left: calc(var(--look-edge) - var(--ggc-space-3)); --look-nav-right: calc(var(--look-edge) - var(--ggc-space-3));
+  }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  [data-ggc-look] .ggc-shell--work:has(> .ggc-gnb > .ggc-search) {
+    --ggc-gnb-h: calc(var(--ggc-space-9) + var(--ggc-space-8)); --look-row: var(--ggc-space-8); --look-nav-top: var(--ggc-space-9);
+    --look-nav-left: calc(var(--look-edge) - var(--ggc-space-3)); --look-nav-right: calc(var(--look-edge) - var(--ggc-space-3));
+  }
+}
+
+/* =============================================================================
+ * 2번 넓은 표형 — wide
+ * 남색 상단 줄 하나. 본문은 화면 끝까지, 상자 없이 선으로만 나눈다. 행은 한 줄, 단추는 낮게.
+ * ============================================================================= */
+[data-ggc-look="wide"] {
+  --look-edge: var(--ggc-space-4);
+  --look-brand: calc(var(--ggc-space-11) * 2.5);
+  --ggc-main-max: none; --ggc-main-max-wide: none;
+  --ggc-radius: var(--ggc-radius-sm); --ggc-radius-lg: 0;
+  --ggc-shadow-low: none;
+  --ggc-control-h: var(--ggc-control-h-sm); --ggc-input-h: var(--ggc-control-h-sm); --ggc-search-h: var(--ggc-control-h-sm);
+}
+[data-ggc-look="wide"] .ggc-shell--work { --ggc-h1-size: var(--ggc-text-lg); }
+/* 상단 줄 — 남색은 브랜드 자리다(흰 글자 8.87:1) */
+[data-ggc-look="wide"] .ggc-shell--work > .ggc-gnb { background: var(--ggc-primary-deep); border-color: var(--ggc-primary-deep); }
+[data-ggc-look="wide"] .ggc-shell--work > .ggc-gnb :is(.org, .svc, .ggc-gnb-now) { color: var(--ggc-on-accent); }
+[data-ggc-look="wide"] .ggc-shell--work > .ggc-gnb :is(.ggc-icon-btn, .ggc-gnb-menu) { background: none; border-color: transparent; color: var(--ggc-on-accent); }
+[data-ggc-look="wide"] .ggc-shell--work > .ggc-gnb :is(.ggc-icon-btn, .ggc-gnb-menu):hover { background: var(--ggc-primary); }
+[data-ggc-look="wide"] .ggc-shell--work > .ggc-gnb :is(.ggc-icon-btn, .ggc-gnb-menu) svg { color: inherit; }
+[data-ggc-look="wide"] .ggc-shell--work > .ggc-gnb :is(a, button):focus-visible { outline: 2px solid var(--ggc-on-accent); outline-offset: -2px; box-shadow: none; }
+@media (max-width: 600px) { [data-ggc-look="wide"] .ggc-shell--work > .ggc-gnb .ggc-search:not(:focus-within) { background: none; border-color: transparent; color: var(--ggc-on-accent); } [data-ggc-look="wide"] .ggc-shell--work > .ggc-gnb .ggc-search:not(:focus-within) svg { color: inherit; } }
+/* 본문 — 옆 여백 없이 끝까지 */
+[data-ggc-look="wide"] .ggc-shell--work .ggc-shell-main:not(.ggc-shell-main--fill) { padding: 0; }
+[data-ggc-look="wide"] .ggc-shell--work .ggc-page-head { margin: 0; padding: var(--ggc-space-2) var(--ggc-space-4); }
+[data-ggc-look="wide"] .ggc-shell--work .ggc-work-filter { padding: 0 var(--ggc-space-4) var(--ggc-space-2); }
+[data-ggc-look="wide"] .ggc-shell--work .ggc-card { margin: 0; border-width: 1px 0; }
+[data-ggc-look="wide"] .ggc-shell--work .ggc-stat-strip { border-width: 1px 0; }
+[data-ggc-look="wide"] .ggc-shell--work .ggc-work-grid { gap: 0; margin: 0; align-items: stretch; border-bottom: 1px solid var(--ggc-border); }
+[data-ggc-look="wide"] .ggc-shell--work .ggc-work-grid .ggc-card:last-child { border-bottom: 0; }
+[data-ggc-look="wide"] .ggc-shell--work .ggc-work-grid .ggc-card:first-child { border-top: 0; }
+[data-ggc-look="wide"] .ggc-shell--work .ggc-wizard { border-width: 1px 0; }
+[data-ggc-look="wide"] .ggc-shell--work .ggc-work-switch { margin-left: var(--ggc-space-4); margin-right: var(--ggc-space-4); }
+[data-ggc-look="wide"] .ggc-shell--work .ggc-actionbar { margin: 0; }
+[data-ggc-look="wide"] .ggc-shell--work .ggc-work-actions { margin: 0; padding-left: var(--ggc-space-4); padding-right: var(--ggc-space-4); }
+[data-ggc-look="wide"] .ggc-shell--work .ggc-shell-main:not(.ggc-shell-main--fill) > :is(.ggc-alert, details) { margin-left: var(--ggc-space-4); margin-right: var(--ggc-space-4); }
+[data-ggc-look="wide"] .ggc-shell--work .ggc-table th { background: var(--ggc-surface-inset); }
+/* 왼쪽 시작선은 화면 끝에서 16 하나 */
+[data-ggc-look="wide"] .ggc-shell--work :is(.ggc-toolbar--pane, .ggc-toolbar--foot, .ggc-card-head, .ggc-list-row) { padding-left: var(--ggc-space-4); padding-right: var(--ggc-space-4); }
+[data-ggc-look="wide"] .ggc-shell--work .ggc-stat-strip > :first-child { padding-left: var(--ggc-space-4); }
+[data-ggc-look="wide"] .ggc-shell--work .ggc-table :is(th, td):first-child { padding-left: var(--ggc-space-4); }
+[data-ggc-look="wide"] .ggc-shell--work .ggc-table :is(th, td):last-child { padding-right: var(--ggc-space-4); }
+@media not all and (max-width: 900px) {
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-lnb { height: calc(var(--ggc-gnb-h) - var(--look-nav-top)); }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-lnb-item { color: var(--ggc-on-accent); }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-lnb-item > .count { color: var(--ggc-primary-light-strong); }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-lnb-item:hover { background: var(--ggc-primary); }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-lnb-item[aria-current] { background: var(--ggc-surface); color: var(--ggc-primary-deep); }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-lnb-item[aria-current] > .count { color: inherit; }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-stat-strip strong { font-size: var(--ggc-text-2xl); }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-work-secondary { border-left: 1px solid var(--ggc-border); }
+  /* 제목 열은 절반을 넘지 않는다 — 제목과 견줄 값이 눈으로 이어지게 */
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-table--lead .lead { width: 44%; }
+  /* 목록 행 — 이름 · 보충 · 할 일이 한 줄 */
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-list-row { min-height: var(--ggc-space-8); padding-top: var(--ggc-space-1); padding-bottom: var(--ggc-space-1); }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-list-row > .body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: baseline; gap: var(--ggc-space-4); }
+  /* 목록 + 문서는 위아래 — 위에서 견주고 아래에서 처리한다 */
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-split { grid-template: fit-content(34%) minmax(0, 1fr) / minmax(0, 1fr); }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-split > .ggc-split-handle, [data-ggc-look="wide"] .ggc-shell--work .ggc-split [data-ggc-split-toggle], [data-ggc-look="wide"] .ggc-shell--work .ggc-split [data-ggc-split-step] { display: none; }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-split > :is(.ggc-split-list, .ggc-split-view) { display: block; }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-split > .ggc-split-list { border-bottom: 2px solid var(--ggc-primary-deep); }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-shell-main--fill .ggc-split > .ggc-split-view { display: flex; }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-split .ggc-split-back { display: none; }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-split-list [aria-current="true"] { background: var(--ggc-primary-light); }
+}
+/* 넓으면 제목 · 거르기 · 실행까지 한 줄 */
+@media (min-width: 1200px) {
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-shell-main:has(> .ggc-page-head + .ggc-work-filter) { display: grid; grid-template: auto auto 1fr / auto minmax(0, 1fr) auto; align-items: center; }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-shell-main > .ggc-page-head:has(+ .ggc-work-filter), [data-ggc-look="wide"] .ggc-shell--work .ggc-page-head:has(+ .ggc-work-filter) > .row { display: contents; }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-page-head:has(+ .ggc-work-filter) .lead { grid-area: 1 / 1; padding-left: var(--ggc-space-4); }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-page-head:has(+ .ggc-work-filter) .actions { grid-area: 1 / 3; padding-right: var(--ggc-space-4); }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-page-head + .ggc-work-filter { grid-area: 1 / 2; padding-block: var(--ggc-space-2); }
+  [data-ggc-look="wide"] .ggc-shell--work .ggc-work-filter ~ * { grid-column: 1 / -1; align-self: start; }
+}
+
+/* =============================================================================
+ * 3번 한 건 집중형 — single
+ * 옅은 바탕 가운데에 흰 종이 한 장. 글자 · 단추가 크고, 목록과 처리 화면을 한 번에 하나씩 본다.
+ * ============================================================================= */
+[data-ggc-look="single"] {
+  --ggc-main-max: calc(var(--ggc-space-11) * 10); --ggc-main-max-wide: var(--ggc-main-max);
+  --look-edge: max(var(--ggc-space-6), calc((100% - var(--ggc-main-max)) / 2));
+  --look-brand: calc(var(--ggc-space-11) * 3);
+  --ggc-bg: var(--ggc-surface-inset);
+  --ggc-shadow-low: none;
+  --ggc-text-base: var(--ggc-text-md); --ggc-text-sm: var(--ggc-control-font-lg);
+  --ggc-control-font: var(--ggc-text-md); --ggc-control-font-sm: var(--ggc-control-font-lg); --ggc-label-font: var(--ggc-text-md); --ggc-table-font: var(--ggc-text-md);
+  --ggc-control-h: var(--ggc-space-8); --ggc-control-h-sm: var(--ggc-space-8); --ggc-control-h-lg: var(--ggc-space-9); --ggc-input-h: var(--ggc-space-8); --ggc-search-h: var(--ggc-space-8);
+}
+@media (min-width: 601px) { [data-ggc-look="single"] { --ggc-text-xs: var(--ggc-control-font-lg); } }   /* 휴대폰은 상태 고르기가 한 줄에 들어가야 한다 */
+[data-ggc-look="single"] .ggc-shell--work { --ggc-gnb-h: var(--ggc-space-10); --ggc-h1-size: var(--ggc-text-2xl); }
+[data-ggc-look="single"] .ggc-shell--work .ggc-shell-main { background: var(--ggc-surface); }
+/* 상자 대신 구역 사이의 선 하나 */
+[data-ggc-look="single"] .ggc-shell--work :is(.ggc-card, .ggc-stat-strip) { border: 0; border-radius: 0; overflow: visible; }
+[data-ggc-look="single"] .ggc-shell--work .ggc-stat-strip > * { border-left: 0; padding-inline: 0; }
+[data-ggc-look="single"] .ggc-shell--work .ggc-stat-strip strong { font-size: var(--ggc-text-2xl); }
+[data-ggc-look="single"] .ggc-shell--work :is(.ggc-card-head, .ggc-card--pad, .ggc-work-editor) { padding-left: 0; padding-right: 0; }
+[data-ggc-look="single"] .ggc-shell--work .ggc-table th { background: none; }
+[data-ggc-look="single"] .ggc-shell--work .ggc-table :is(th, td):first-child { padding-left: 0; }
+[data-ggc-look="single"] .ggc-shell--work .ggc-table :is(th, td):last-child { padding-right: 0; }
+[data-ggc-look="single"] .ggc-shell--work .ggc-list-row { min-height: var(--ggc-space-10); padding-inline: 0; }
+[data-ggc-look="single"] .ggc-shell--work .ggc-list-row .title { font-size: var(--ggc-text-md); }
+[data-ggc-look="single"] .ggc-shell--work .ggc-work-grid { grid-template-columns: minmax(0, 1fr); gap: var(--ggc-space-5); }
+[data-ggc-look="single"] .ggc-shell--work .ggc-toolbar--pane, [data-ggc-look="single"] .ggc-shell--work .ggc-toolbar--foot { padding-inline: 0; }
+[data-ggc-look="single"] .ggc-shell--work .ggc-toolbar--pane > .title { font-size: var(--ggc-text-xl); }
+/* 바탕 없는 단추는 글자를 본문 줄에 맞춘다 */
+[data-ggc-look="single"] .ggc-shell--work .ggc-toolbar--pane > .ggc-btn--ghost:first-child { margin-left: calc(var(--ggc-space-3) * -1); }
+[data-ggc-look="single"] .ggc-shell--work :is(.ggc-toolbar--pane, .ggc-list-row) .ggc-btn--ghost:last-child:not(:first-child, .ggc-split-back) { margin-right: calc(var(--ggc-space-3) * -1); }
+/* 목록과 처리 화면은 한 번에 하나 — 넓은 화면에서도 ≤1100 과 같게 */
+[data-ggc-look="single"] .ggc-shell--work .ggc-split { grid-template-columns: minmax(0, 1fr); }
+[data-ggc-look="single"] .ggc-shell--work .ggc-split > .ggc-split-handle, [data-ggc-look="single"] .ggc-shell--work .ggc-split [data-ggc-split-toggle], [data-ggc-look="single"] .ggc-shell--work .ggc-split [data-ggc-split-step],
+[data-ggc-look="single"] .ggc-shell--work .ggc-split[data-pane="list"] > .ggc-split-view, [data-ggc-look="single"] .ggc-shell--work .ggc-split[data-pane="view"] > .ggc-split-list { display: none; }
+[data-ggc-look="single"] .ggc-shell--work .ggc-split[data-pane="view"] .ggc-split-back { display: inline-flex; }
+@media not all and (max-width: 900px) {
+  [data-ggc-look="single"] .ggc-shell--work > .ggc-gnb .ggc-gnb-title :is(.org, .svc) { font-size: var(--ggc-text-md); }
+  /* 상단 줄에 검색이 있으면 메뉴 자리가 모자라 줄을 화면 끝까지 쓴다 */
+  [data-ggc-look="single"] .ggc-shell--work:has(> .ggc-gnb > .ggc-search) { --look-edge: var(--ggc-space-6); }
+  [data-ggc-look="single"] .ggc-shell--work .ggc-lnb-item[aria-current] { background: none; box-shadow: inset 0 -3px 0 var(--ggc-accent); }
+  [data-ggc-look="single"] .ggc-shell--work .ggc-shell-main {
+    max-width: calc(var(--ggc-main-max) + var(--ggc-space-7) * 2); margin-inline: auto;
+    padding: var(--ggc-space-5) var(--ggc-space-7) var(--ggc-space-7); border: solid var(--ggc-border); border-width: 0 1px;
+  }
+  [data-ggc-look="single"] .ggc-shell--work .ggc-shell-main--fill { padding-block: 0; }
+}
+@media (max-width: 900px) {
+  [data-ggc-look="single"] .ggc-shell--work .ggc-shell-main:not(.ggc-shell-main--fill) { padding-inline: var(--ggc-space-4); }
+  [data-ggc-look="single"] .ggc-shell--work .ggc-shell-main--fill { padding-inline: var(--ggc-space-4); }
+}
+
+@media (forced-colors: active) {
+  [data-ggc-look] .ggc-shell--work .ggc-lnb-item[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+@media print {
+  [data-ggc-look] .ggc-shell--work { display: block; }
+}

@@ -9,7 +9,9 @@ const baseline = process.argv.includes('--baseline');
 const out = path.join(root, 'docs/design-evidence', baseline ? 'before' : 'after');
 const pages = ['index', 'tokens', 'components', 'components-forms', 'components-nav', 'components-overlay', 'dashboard', 'explore', 'wizard', 'login', 'less', 'operate', 'process', 'workbench', 'public/index', 'public/list', 'public/detail', 'public/form', 'public/solo', ...(!baseline ? ['examples-standalone'] : [])];
 const sizes = [320, 390, 768, 1024, 1440, 1920];
-const url = name => pathToFileURL(path.join(root, 'design/examples', name + '.html')).href;
+// 디자인 유형 견본 — 같은 세 쪽을 유형마다(ADR 0019)
+if (!baseline) for (const look of ['', '?look=wide', '?look=single']) for (const p of ['status', 'list', 'task']) pages.push('looks/' + p + look);
+const url = name => { const [p, q] = name.split('?'); return pathToFileURL(path.join(root, 'design/examples', p + '.html')).href + (q ? '?' + q : ''); };
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch({ executablePath: process.env.GGC_CHROME || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : chromium.executablePath()) });
@@ -30,7 +32,11 @@ const url = name => pathToFileURL(path.join(root, 'design/examples', name + '.ht
           const first = [...document.querySelectorAll('main .ggc-list-row, main table tbody tr, main .ggc-work-record, main .ggc-field input, main .ggc-field textarea')].find(e => e.getClientRects().length);
           const record = [...document.querySelectorAll('main .ggc-list-row, main table tbody tr, main .ggc-work-record')].find(e => e.getClientRects().length);
           const culprits = d.scrollWidth > d.clientWidth ? [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.right > d.clientWidth + 1 && r.width && !e.closest('.ggc-lnb, .ggc-main-menu, .ggc-table-wrap, .ex-code'); }).slice(0, 8).map(e => ({ tag: e.tagName, class: e.className, text: e.textContent.slice(0, 60), right: e.getBoundingClientRect().right })) : [];
-          return { overflow: d.scrollWidth - d.clientWidth, height: d.scrollHeight, firstContentY: first ? Math.round(first.getBoundingClientRect().top) : null, firstRecordY: record ? Math.round(record.getBoundingClientRect().top) : null, ...(culprits.length ? { culprits } : {}) };
+          // 2번 · 3번 유형(넓은 화면) — 메뉴가 잘리거나 이름 · 알림과 겹치지 않는다
+          const nav = d.dataset.ggcLook && innerWidth > 900 && document.querySelector('.ggc-shell--work .ggc-lnb'), box = e => e.getBoundingClientRect();
+          const items = nav ? [...nav.querySelectorAll('.ggc-lnb-item')] : [];
+          const navBad = !!nav && (nav.scrollWidth > nav.clientWidth || box(items[0]).left < box(document.querySelector('.ggc-gnb-title')).right || box(items.at(-1)).right > box(document.querySelector('.ggc-gnb > .ggc-icon-btn:not([data-ggc-lnb-toggle])')).left);
+          return { navBad, overflow: d.scrollWidth - d.clientWidth, height: d.scrollHeight, firstContentY: first ? Math.round(first.getBoundingClientRect().top) : null, firstRecordY: record ? Math.round(record.getBoundingClientRect().top) : null, ...(culprits.length ? { culprits } : {}) };
         });
         results.push({ page: name, width, ...metrics });
         if (['dashboard', 'explore', 'wizard'].includes(name) && [390, 1440].includes(width)) {
@@ -45,13 +51,15 @@ const url = name => pathToFileURL(path.join(root, 'design/examples', name + '.ht
     console.log(JSON.stringify({ checks: results.length, overflow: results.filter(r => r.overflow > 0), errors, work: results.filter(r => ['dashboard', 'explore', 'wizard'].includes(r.page) && [390, 1440].includes(r.width)) }, null, 2));
     if (!baseline) {
       assert.equal(results.filter(r => r.overflow > 0).length, 0, 'Page overflow');
+      assert.deepEqual(results.filter(r => r.navBad).map(r => r.page + ' ' + r.width), [], 'Top menu clipped or overlapping');
       assert.equal(errors.length, 0, 'Browser errors');
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
       page.setDefaultTimeout(6000);
       page.on('pageerror', e => errors.push(e.message));
       page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
       const noOverflow = async () => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0);
-      for (const name of pages.filter(n => !n.startsWith('public/') && n !== 'login')) {
+      const shells = pages.filter(n => !n.startsWith('public/') && n !== 'login');
+      for (const name of shells) {
         await page.goto(url(name));
         const toggle = page.locator('.ggc-shell > .ggc-gnb [data-ggc-drawer-toggle]');
         assert.equal(await page.locator('.ggc-shell-body > .ggc-lnb').evaluate(e => e.inert), true, name + ' closed menu is inert');
@@ -75,12 +83,25 @@ const url = name => pathToFileURL(path.join(root, 'design/examples', name + '.ht
         const collapse = page.locator('.ggc-shell > .ggc-gnb [data-ggc-lnb-toggle]');
         assert.equal(await toggle.isVisible(), false, name + ' menu button hidden on desktop');
         // v4.1(ADR 0017): 갤러리 LNB 는 data-ggc-lnb-collapse="hide" — 누르면 완전히 숨고, 다시 누르면 보인다(상태는 localStorage)
+        if (name.includes('?look=')) {   // 메뉴가 상단 줄에 있으니 접기 단추는 없고 메뉴는 늘 보인다
+          assert.equal(await collapse.isVisible(), false, name + ' no collapse button');
+          assert.equal(await page.locator('.ggc-lnb-item').first().isVisible(), true, name + ' top menu visible');
+          await page.setViewportSize({ width: 390, height: 844 });
+          continue;
+        }
         await collapse.click(); assert.equal(await page.locator('.ggc-shell-body > .ggc-lnb').evaluate(e => e.classList.contains('ggc-lnb--hidden') && getComputedStyle(e).display === 'none'), true, name + ' desktop hide');
         assert.equal(await collapse.getAttribute('aria-label'), '메뉴 표시');
         await collapse.click(); assert.equal(await page.locator('.ggc-shell-body > .ggc-lnb').evaluate(e => !e.classList.contains('ggc-lnb--hidden')), true, name + ' desktop show');
         await page.setViewportSize({ width: 390, height: 844 });
       }
-      interactions.push('13 shell pages: menu at GNB end, drawer from right, open/close, focus trap/restore, resize unlock, desktop hide/show button');
+      interactions.push(shells.length + ' shell pages: menu at GNB end, drawer from right, open/close, focus trap/restore, resize unlock, desktop hide/show button');
+      // 3번 유형은 넓은 화면에서도 한 칸씩 — 칸을 바꿔도 초점이 사라지지 않는다(v4.2)
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(url('looks/task?look=single'));
+      const inPane = sel => page.evaluate(s => !!document.activeElement.closest(s), sel);
+      await page.locator('.ggc-split-back').focus(); await page.keyboard.press('Enter'); assert.equal(await inPane('.ggc-split-list'), true, 'single: focus moves to list');
+      await page.locator('.lk-rows button').nth(2).focus(); await page.keyboard.press('Enter'); assert.equal(await inPane('.ggc-split-view'), true, 'single: focus moves to view');
+      interactions.push('single look: one pane at desktop width, focus follows the pane');
       for (const width of [390, 1440]) {
         await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
         await page.goto(url('explore'));

@@ -1,0 +1,48 @@
+@import url("../gallery-fonts.css");
+/* 유형 견본 전용 — 부품에 없는 자리만. 유형의 모양은 ../../ggc-looks.css 가 갖고, 여기는 이 세 화면의 배치만 맞춘다 */
+body { margin: 0; }
+.lk-due, .lk-n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lk-n { font-weight: 600; color: var(--ggc-text-strong); }
+.lk-now .title { font-size: var(--ggc-text-lg); }
+.lk-more, .lk-list { display: none; }
+.lk-list:not([data-all]) > .ggc-list-row:nth-child(n + 13), .lk-list[data-all] > [data-lk-rest] { display: none; }
+.lk-rows { list-style: none; margin: 0; padding: 0; }
+.lk-rows button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--ggc-space-3); align-items: center; width: 100%; min-height: var(--ggc-control-h); padding: var(--ggc-space-2) var(--ggc-space-3); border: 0; border-bottom: 1px solid var(--ggc-hairline); background: none; font: inherit; font-size: var(--ggc-text-base); color: var(--ggc-text); text-align: left; cursor: pointer; }
+.lk-rows button:hover { background: var(--ggc-row-hover); }
+.lk-rows button[aria-current="true"] { background: var(--ggc-accent-muted); font-weight: 600; }
+.lk-rows .m { font-size: var(--ggc-text-sm); font-weight: 400; color: var(--ggc-text-muted); font-variant-numeric: tabular-nums; }
+.lk-task { display: flex; flex-direction: column; overflow: hidden; }
+.lk-form { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: var(--ggc-space-4); padding: var(--ggc-space-5) var(--ggc-space-6); }
+.lk-form > .ggc-field { flex: 1; display: flex; flex-direction: column; min-height: calc(var(--ggc-space-11) * 2); }
+.lk-form textarea { flex: 1; resize: none; }
+.lk-ask h3 { margin: 0 0 var(--ggc-space-1); font-size: var(--ggc-label-font); font-weight: 600; color: var(--ggc-text-muted); }
+.lk-ask p { margin: 0; font-size: var(--ggc-text-md); line-height: var(--ggc-leading-normal); color: var(--ggc-text-strong); }
+.lk-ask .lk-from { margin-bottom: var(--ggc-space-3); font-size: var(--ggc-text-base); color: var(--ggc-text-muted); }
+.lk-files { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ggc-space-2) var(--ggc-space-4); }
+.lk-file { display: inline-flex; align-items: center; gap: var(--ggc-space-1); min-width: 0; font-size: var(--ggc-text-base); color: var(--ggc-text); }
+
+/* 2번 — 비교할 열을 더 보이고, 답변 화면은 요구와 답을 나란히 */
+@media not all and (max-width: 900px) {
+  [data-ggc-look="wide"] :is(th, td).lk-more { display: table-cell; }
+  [data-ggc-look="wide"] .lk-from { display: none; }
+  [data-ggc-look="wide"] .lk-rows .lk-more { display: block; font-weight: 400; }
+  [data-ggc-look="wide"] .lk-rows .m { text-align: right; white-space: nowrap; }
+  [data-ggc-look="wide"] .lk-rows button { grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 1fr)) var(--ggc-space-8); padding: var(--ggc-space-1) var(--ggc-space-4); }
+  [data-ggc-look="wide"] .lk-form { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.65fr); gap: var(--ggc-space-4) var(--ggc-space-6); padding: var(--ggc-space-4); }
+  [data-ggc-look="wide"] .lk-form > .ggc-field { grid-area: 1 / 2; }
+  [data-ggc-look="wide"] .lk-files { grid-area: 2 / 2; }
+}
+/* 3번 — 폭과 관계없이 표 대신 두 줄 목록. 현황은 내 할 일이 집계보다 먼저(순서는 looks.js 가 마크업에서 바꾼다) */
+[data-ggc-look="single"] .ggc-work-grid + .ggc-stat-strip { margin-top: var(--ggc-space-5); border-top: 1px solid var(--ggc-border); }
+[data-ggc-look="single"] .lk-table { display: none; }
+[data-ggc-look="single"] .lk-list { display: block; }
+[data-ggc-look="single"] .lk-now .title { font-size: var(--ggc-text-xl); }
+[data-ggc-look="single"] .lk-form { padding-inline: 0; }
+[data-ggc-look="single"] .lk-ask p { font-size: var(--ggc-text-lg); }
+
+@media (max-width: 600px) {
+  .lk-table { display: none; }
+  .lk-list { display: block; }
+  .lk-form { padding: var(--ggc-space-4) var(--ggc-space-3); }
+}
+@media (max-width: 374px) { .ggc-segmented .count { display: none; } }   /* 상태 다섯이 한 줄에 — 건수는 현황에 있다 */

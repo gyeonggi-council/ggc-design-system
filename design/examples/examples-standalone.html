@@ -5227,6 +5227,7 @@ body {
           </div>
         </div>
       </div>
+
       <p class="ex-lede">
         의정정보시스템 <b>11개 프런트엔드</b>가 공유하는 한 벌이다. Next 14/15/16 ·
         React 18/19 · Vite · JSP/Tiles · Jinja2 · FastAPI · 정적 HTML —
@@ -8617,7 +8618,7 @@ body {
 <script>
 /* ---- design/ggc-behaviors.js (정본) ------------------------------------- */
 /* =============================================================================
- * ggc-behaviors.js — 경기도의회 공통 컴포넌트 동작 v4.1.0 (2026-12-23)
+ * ggc-behaviors.js — 경기도의회 공통 컴포넌트 동작 v4.2.0 (2026-12-24)
  * 전제: design/ggc-components.css v4.1 (마크업 계약은 그 파일의 §14·§19·§9·§49·§50 주석)
  *
  * 하는 일은 전부 **마크업의 ARIA 상태를 옮기는 것**이고, 스타일은 CSS 가 그 상태를
@@ -9749,7 +9750,7 @@ body {
   /* 경계 끌기 · 키보드(←/→ 10px, Shift 50px, Home/End, Enter = 접기/펼치기 — APG window splitter) · 더블클릭 = 기본 폭.
      폭만 localStorage 에 기억한다. 접힘은 기억하지 않는다 — 다음에 열었을 때 목록이 사라져 있지 않게(less.md R9).
      [data-ggc-split-step] 단추는 끌기의 한 번 누르기 대안(WCAG 2.5.7).
-     ≤1100px 에서는 data-pane 으로 한 칸씩 — 전환하면 그 칸으로 초점을 옮기고, 목록의 스크롤 위치를 되살린다. */
+     ≤1100px(3번 유형은 모든 폭)에서는 data-pane 으로 한 칸씩 — 전환하면 그 칸으로 초점을 옮기고, 목록의 스크롤 위치를 되살린다. */
   var narrowMq = window.matchMedia ? window.matchMedia("(max-width: 1100px)") : null;
   function store(kind, key, val) {
     try {
@@ -9766,7 +9767,9 @@ body {
     if (list && pane === "view" && sp.getAttribute("data-pane") !== "view") sp.__ggcListTop = list.scrollTop;
     sp.setAttribute("data-pane", pane);
     var box = sp.querySelector(pane === "view" ? ".ggc-split-view" : ".ggc-split-list");
-    if (!box || !(narrowMq && narrowMq.matches)) return;
+    /* 한 칸씩 보일 때만 — 폭이 아니라 다른 칸이 숨었는지를 본다(3번 유형은 넓은 화면에서도 한 칸이다, v4.2) */
+    var other = sp.querySelector(pane === "view" ? ".ggc-split-list" : ".ggc-split-view");
+    if (!box || (other && getComputedStyle(other).display !== "none")) return;
     /* 목록으로 돌아오면 고른 행으로, 보기로 가면 그 칸 제목으로 — 초점이 스크롤을 움직이지 않게 한 뒤 스크롤을 되살린다 */
     var target = (pane === "list" && box.querySelector('[aria-current="true"], [aria-selected="true"]')) || box.querySelector("h1, h2, h3") || box;
     if (!target.matches("a[href], button, input, select, textarea, [tabindex]")) target.setAttribute("tabindex", "-1");
