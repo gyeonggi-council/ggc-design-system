@@ -11,12 +11,15 @@
 | `components.html` | 버튼 · 배지 · 아바타(v4.0) · 카드 · 통계 · 행리스트 · 표 · 폼 · 위저드 · 세 상태 |
 | `components-forms.html` | 셀렉트 · 체크박스 · 라디오 · 칩 · 세그먼트(v4.0) · Explore 필터 스트립 조립 (v2.0) |
 | `components-nav.html` | 페이지 헤더 · 브레드크럼 · 탭 · 페이지네이션 (v2.0) |
-| `components-overlay.html` | 알림 · 모달 · 스피너 · 스켈레톤 · 빈 상태 · AI 작업 상태(v4.0) · 문서 본문 · 하단 액션바 (v2.0) |
-| `dashboard.html` | Monitor archetype 실물 화면 |
-| `wizard.html` | Configure archetype 실물 화면 |
+| `components-overlay.html` | 알림 · 모달 · 스피너 · 스켈레톤 · 빈 상태 · 긴 작업 진행 8상태 · AI 작업 상태(v4.0) · 문서 본문 · 하단 액션바 (v2.0) |
+| `dashboard.html` | 대시보드 — 지금 할 일 하나를 크게, 숫자는 한 줄 띠 |
+| `wizard.html` | 조례 초안 — 단계를 밟는 입력 |
 | `login.html` | **QR 로그인 화면** — 전 시스템 공통 입구. 상태 6종 · 화면 안 3단계 안내 |
 | `less.html` | **덜어내기 전/후**(v3.1) — 같은 업무 화면을 두 번 그렸다. 「뺀 자리 번호」를 켜면 무엇을 왜 옮겼는지 표와 짝. `?state=after` · `?annot=on` 으로 시작 상태를 고른다 |
-| `operate.html` | **Operate**(v3.1 정본) — 실시간 시청(연결 끊김 상태 전환) · 반복 처리 작업대(자막 입히기 미리보기) |
+| `explore.html` | 의안 목록 — 한 줄 도구 · 표 15행 · 의안명을 누르면 정보 서랍 |
+| `workbench.html` | 주간 보고 — 목록 + 문서. 한 장 화면, 쪽 맞춤이 기본 |
+| `operate.html` | 실시간 회의 — 영상 · 지금 발언(세 줄 고정) · 지난 자막. `?state=lost` 로 열면 연결이 끊긴 모습 |
+| `process.html` | 발언 영상 추출 — 고르고 · 확인하고 · 맨 아래 막대에서 실행 |
 | `public/index.html` · `list.html` · `detail.html` · `form.html` | **대민(공개) 실물 화면 4쪽** (v2.0) — `<html data-ggc-profile="public">` + `ggc-public.css`. 메인 · 의안 검색 · 의안 상세 · 의견 제출. 업무 셸과 다르므로 합본에는 들어가지 않는다 |
 
 ## 이 갤러리의 규칙 — 값을 옮겨 적지 않는다

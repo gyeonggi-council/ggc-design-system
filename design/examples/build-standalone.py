@@ -37,19 +37,17 @@ PAGES = [
     ("forms",      "components-forms.html",   "폼 컨트롤",            "공통 디자인 시스템"),
     ("nav",        "components-nav.html",     "내비게이션 · 탭",       "공통 디자인 시스템"),
     ("overlay",    "components-overlay.html", "오버레이 · 상태 · 본문", "공통 디자인 시스템"),
-    ("dashboard",  "dashboard.html",  "대시보드 · Monitor",  "의정지원 플랫폼"),
-    ("explore",    "explore.html",    "의안 목록 · Explore", "의안관리"),
-    ("wizard",     "wizard.html",     "위저드 · Configure",  "조례 초안 작성"),
-    ("login",      "login.html",      "QR 로그인 · Entry",   "공통 디자인 시스템"),
-    ("less",       "less.html",       "덜어내기 전/후 · Less", "주간 보고(예시)"),
-    ("operate",    "operate.html",    "실시간 회의 · Operate", "회의 실시간 자막(예시)"),
-    ("workbench",  "workbench.html",  "두 칸 작업대 · Workbench", "주간 업무 보고(예시)"),
+    ("dashboard",  "dashboard.html",  "대시보드",       "의정지원 플랫폼"),
+    ("explore",    "explore.html",    "의안 목록",      "의안관리"),
+    ("workbench",  "workbench.html",  "주간 보고",      "주간 업무 보고"),
+    ("operate",    "operate.html",    "실시간 회의",    "회의 실시간 자막"),
+    ("process",    "process.html",    "발언 영상 추출", "회의 실시간 자막"),
+    ("wizard",     "wizard.html",     "조례 초안 작성", "의안관리"),
+    ("login",      "login.html",      "QR 로그인",      "공통 디자인 시스템"),
+    ("less",       "less.html",       "덜어내기",       "공통 디자인 시스템"),
 ]
 
 MAIN_RE = re.compile(r"<main\b([^>]*)>(.*)</main>", re.S)
-# GNB 경로부(브레드크럼) — 쪽마다 다르므로 <main> 처럼 떼어 와 전환 시 갈아 끼운다(v3.0: 제목 h1 은 본문 안에 있다 — ADR 0010).
-# 슬롯 안에 <div> 가 없어 non-greedy 로 충분하다. login 은 GNB 가 없어 슬롯이 없다(빈 문자열).
-GNBPAGE_RE = re.compile(r'<div class="ggc-gnb-page">(.*?)</div>', re.S)
 # 쪽 전용 <style>(head 안)과 인라인 <script>(src 없는 것) — 합본에 그대로 실어 나른다.
 # 클래스 이름이 쪽마다 고유(ex-qr- · lx- · op-)라 한 문서에 모아도 부딪히지 않는다(2026-10-18 — 그 전에는 login 의 격자가 합본에서 빠져 있었다).
 HEAD_RE = re.compile(r"<head>(.*?)</head>", re.S)
@@ -95,7 +93,7 @@ def build():
                     "image/png")
 
     # --- 각 쪽의 <main> 만 떼어 온다 -----------------------------------------
-    mains, gnb_pages, claim_hits = [], {}, 0
+    mains, claim_hits = [], 0
     page_css, page_js = [], []
     for key, fn, _label, _svc in PAGES:
         src = read(os.path.join(HERE, fn))
@@ -113,12 +111,6 @@ def build():
             page_css.append("/* ---- design/examples/%s (쪽 전용) ---- */\n%s" % (fn, css.strip()))
         for js in INLINE_JS_RE.findall(src[m.end():]):
             page_js.append("/* ---- design/examples/%s (쪽 전용) ---- */\n%s" % (fn, js.strip()))
-        g = GNBPAGE_RE.search(src)
-        assert g or key == "login", "%s: .ggc-gnb-page 를 찾지 못했다" % fn
-        gp = g.group(1) if g else ""
-        for k2, fn2, _l, _s in PAGES:
-            gp = gp.replace('href="%s"' % fn2, 'href="#%s"' % k2)
-        gnb_pages[key] = gp
         cm = CLASS_RE.search(m.group(1))
         cls = cm.group(1) if cm else "ggc-shell-main"
         body = m.group(2)
@@ -135,13 +127,13 @@ def build():
     # LNB 항목 아이콘 — 낱장 갤러리와 같은 lucide 심볼(v3.0). 스프라이트는 @@ICONS@@ 로 인라인된다
     ICONS = {"index": "house", "tokens": "sliders-horizontal", "components": "columns-3", "forms": "square-check",
              "nav": "list", "overlay": "message-square", "dashboard": "layout-dashboard", "explore": "table-2",
-             "wizard": "file-text", "login": "qr-code", "less": "eye-off", "operate": "circle-dot",
+             "wizard": "file-text", "process": "download", "login": "qr-code", "less": "eye-off", "operate": "circle-dot",
              "workbench": "panel-left"}
     lnb_rows = []
     for key, _fn, label, _svc in PAGES:
         if key == "dashboard":
             lnb_rows.append('      <div class="ggc-lnb-divider"></div>')
-            lnb_rows.append('      <div class="ggc-lnb-group">실물 화면</div>')
+            lnb_rows.append('      <div class="ggc-lnb-group">업무 화면</div>')
         lnb_rows.append(
             '      <a class="ggc-lnb-item" href="#%s" data-page="%s">'
             '<svg class="ggc-icon" aria-hidden="true"><use href="#i-%s"/></svg><span class="label">%s</span></a>'
@@ -157,10 +149,8 @@ def build():
     assert ib, "index.html 에 인라인 아이콘 스프라이트가 없다 — python design/build-icons.py"
     icons_block = ib.group(0)
     svc_map = "{" + ", ".join('%s: "%s"' % (k, s) for k, _f, _l, s in PAGES) + "}"
-    # 제목부 HTML 은 JS 문자열이 아니라 <template> 로 싣는다 — 따옴표·줄바꿈 이스케이프를 피한다
-    gnb_tpl = "\n".join(
-        '<template data-gnb-page="%s">%s</template>' % (k, gnb_pages[k])
-        for k, _f, _l, _s in PAGES)
+    # 휴대폰 머리의 화면 이름(.ggc-gnb-now) — 쪽마다 바뀐다
+    now_map = "{" + ", ".join('%s: "%s"' % (k, label) for k, _f, label, _s in PAGES) + "}"
 
     # ⚠ %-포맷도 str.format 도 쓰지 않는다 — 인라인되는 CSS 에 `100%` 와 `{` 가
     #   가득해서 둘 다 그 자리에서 깨진다. 고유 표식을 넣고 replace 로 채운다.
@@ -182,7 +172,7 @@ def build():
         "@@LNB@@": "\n".join(lnb_rows),
         "@@MAINS@@": mains_html,
         "@@SVCMAP@@": svc_map,
-        "@@GNBPAGES@@": gnb_tpl,
+        "@@NOWMAP@@": now_map,
         "@@ICONS@@": icons_block,
     }
     html = SHELL
@@ -238,7 +228,7 @@ body {
 <a class="ggc-skip-link" href="#main">본문 바로가기</a>
 @@ICONS@@
 
-<div class="ggc-shell">
+<div class="ggc-shell ggc-shell--work">
 
   <div class="ggc-utility-bar">
     <div class="inner">
@@ -261,7 +251,8 @@ body {
         <span class="svc" id="svc">공통 디자인 시스템</span>
       </span>
     </a>
-    <div class="ggc-gnb-page" id="gnb-page"></div>
+    <strong class="ggc-gnb-now" id="gnb-now" aria-hidden="true">개요</strong>
+    <span class="ggc-gnb-spacer"></span>
     <div class="ggc-search">
       <svg class="ggc-icon" aria-hidden="true"><use href="#i-search"/></svg>
       <label for="q" class="ex-sr">예제 검색</label>
@@ -280,16 +271,6 @@ body {
 
 @@MAINS@@
   </div>
-
-@@GNBPAGES@@
-
-  <footer class="ggc-footer">
-    <div class="inner">
-      경기도의회 의정정보시스템 · 공통 디자인 시스템 예제 갤러리 (합본) ·
-      정본 <code style="font-family:var(--ggc-font-mono)">design/ggc-tokens.css</code> v3.0 ·
-      <code style="font-family:var(--ggc-font-mono)">ggc-components.css</code> v3.0
-    </div>
-  </footer>
 </div>
 
 <script>
@@ -306,11 +287,11 @@ body {
 /* 쪽 전환 — 합본 전용. 원본 갤러리는 파일이 나뉘어 있어 이 코드가 없다. */
 (function () {
   "use strict";
-  var SVC = @@SVCMAP@@;
+  var SVC = @@SVCMAP@@, NOW = @@NOWMAP@@;
   var mains = document.querySelectorAll("main[data-page]");
   var items = document.querySelectorAll(".ggc-lnb-item[data-page]");
   var svc = document.getElementById("svc");
-  var gnbPage = document.getElementById("gnb-page");
+  var now = document.getElementById("gnb-now");
 
   function show(key) {
     if (!Object.prototype.hasOwnProperty.call(SVC, key)) key = "index";
@@ -328,9 +309,7 @@ body {
       }
     });
     svc.textContent = SVC[key];
-    /* GNB 경로부(브레드크럼)는 쪽마다 다르다 — 해당 쪽의 <template> 로 갈아 끼운다. 제목 h1 은 각 main 안에 있다(ADR 0010) */
-    var tpl = document.querySelector('template[data-gnb-page="' + key + '"]');
-    gnbPage.replaceChildren(tpl ? tpl.content.cloneNode(true) : document.createTextNode(""));
+    now.textContent = NOW[key];
   }
 
   function fromHash() { show((location.hash || "#index").slice(1)); }

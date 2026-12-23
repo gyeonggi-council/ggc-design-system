@@ -325,6 +325,9 @@ body { margin: 0; }
 .ex-ipn-grid { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: var(--ggc-space-6); }
 @media (max-width: 1024px) { .ex-ipn-grid { display: flex; flex-direction: column-reverse; } }
 
+.ex-why { margin: var(--ggc-space-2) 0; }
+.ex-why > summary { cursor: pointer; width: fit-content; padding: var(--ggc-space-1) 0; font-size: var(--ggc-text-sm); color: var(--ggc-text-muted); }
+.ex-why > summary:hover { color: var(--ggc-text); }
 .ex-work-guide { margin-top: var(--ggc-space-4); color: var(--ggc-text-muted); font-size: var(--ggc-text-sm); }
 .ex-work-guide > summary { cursor: pointer; padding: var(--ggc-space-3) 0; }
 .ex-work-review { white-space: pre-wrap; overflow-wrap: anywhere; line-height: var(--ggc-leading-normal); }

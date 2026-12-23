@@ -16,7 +16,7 @@
 <!-- ggc-icons:end -->
 <a class="ggc-skip-link" href="#main">본문 바로가기</a>
 
-<div class="ggc-shell">
+<div class="ggc-shell ggc-shell--work">
 
   <div class="ggc-utility-bar">
     <div class="inner">
@@ -39,11 +39,8 @@
         <span class="svc">공통 디자인 시스템</span>
       </span>
     </a>
-    <div class="ggc-gnb-page">
-      <nav class="ggc-breadcrumb" aria-label="현재 경로">
-        <ol><li><a href="index.html">홈</a></li><li><a href="components.html">컴포넌트</a></li><li aria-current="page">오버레이 · 상태 · 본문</li></ol>
-      </nav>
-    </div>
+    <strong class="ggc-gnb-now" aria-hidden="true">오버레이 · 상태 · 본문</strong>
+    <span class="ggc-gnb-spacer"></span>
     <div class="ggc-search">
       <svg class="ggc-icon" aria-hidden="true"><use href="#i-search"/></svg>
       <label for="q" class="ggc-sr">컴포넌트 검색</label>
@@ -58,25 +55,28 @@
   </header>
 
   <div class="ggc-shell-body">
-    <nav class="ggc-lnb ggc-scroll" id="lnb" aria-label="예제 목록" data-ggc-lnb-collapse="hide">
+    <nav class="ggc-lnb ggc-scroll" aria-label="예제 목록" data-ggc-lnb-collapse="hide">
       <div class="ggc-lnb-group">갤러리</div>
       <a class="ggc-lnb-item" href="index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-house"/></svg><span class="label">개요</span></a>
       <a class="ggc-lnb-item" href="tokens.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="label">토큰 · 팔레트</span></a>
       <a class="ggc-lnb-item" href="components.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-columns-3"/></svg><span class="label">컴포넌트 카탈로그</span></a>
       <a class="ggc-lnb-item" href="components-forms.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-square-check"/></svg><span class="label">폼 컨트롤</span></a>
       <a class="ggc-lnb-item" href="components-nav.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-list"/></svg><span class="label">내비게이션 · 탭</span></a>
-      <a class="ggc-lnb-item" href="components-overlay.html" aria-current="page"><svg class="ggc-icon" aria-hidden="true"><use href="#i-message-square"/></svg><span class="label">오버레이 · 상태 · 본문</span></a>
+      <a class="ggc-lnb-item" href="components-overlay.html" aria-current="page"><svg class="ggc-icon" aria-hidden="true"><use href="#i-message-square"/></svg><span class="label">오버레이 · 상태</span></a>
       <div class="ggc-lnb-divider"></div>
-      <div class="ggc-lnb-group">실물 화면</div>
-      <a class="ggc-lnb-item" href="dashboard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="label">대시보드 · Monitor</span></a>
-      <a class="ggc-lnb-item" href="explore.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-table-2"/></svg><span class="label">의안 목록 · Explore</span></a>
-      <a class="ggc-lnb-item" href="wizard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-file-text"/></svg><span class="label">위저드 · Configure</span></a>
-      <a class="ggc-lnb-item" href="login.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-qr-code"/></svg><span class="label">QR 로그인 · Entry</span></a>
-      <a class="ggc-lnb-item" href="less.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-eye-off"/></svg><span class="label">덜어내기 전/후 · Less</span></a>
-      <a class="ggc-lnb-item" href="operate.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg><span class="label">실시간 회의 · Operate</span></a>
-      <a class="ggc-lnb-item" href="workbench.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-panel-left"/></svg><span class="label">두 칸 작업대 · Workbench</span></a>
-      <a class="ggc-lnb-item" href="public/solo.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-smartphone"/></svg><span class="label">휴대폰 링크 · Solo</span></a>
-      <a class="ggc-lnb-item" href="public/index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="label">대민 셸 · Public</span></a>
+      <div class="ggc-lnb-group">업무 화면</div>
+      <a class="ggc-lnb-item" href="dashboard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="label">대시보드</span></a>
+      <a class="ggc-lnb-item" href="explore.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-table-2"/></svg><span class="label">의안 목록</span></a>
+      <a class="ggc-lnb-item" href="workbench.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-panel-left"/></svg><span class="label">주간 보고</span></a>
+      <a class="ggc-lnb-item" href="operate.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg><span class="label">실시간 회의</span></a>
+      <a class="ggc-lnb-item" href="process.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-download"/></svg><span class="label">영상 추출</span></a>
+      <a class="ggc-lnb-item" href="wizard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-file-text"/></svg><span class="label">조례 초안</span></a>
+      <a class="ggc-lnb-item" href="login.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-qr-code"/></svg><span class="label">QR 로그인</span></a>
+      <a class="ggc-lnb-item" href="less.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-eye-off"/></svg><span class="label">덜어내기</span></a>
+      <div class="ggc-lnb-divider"></div>
+      <div class="ggc-lnb-group">밖에서 여는 화면</div>
+      <a class="ggc-lnb-item" href="public/solo.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-smartphone"/></svg><span class="label">휴대폰 링크</span></a>
+      <a class="ggc-lnb-item" href="public/index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="label">대민 화면</span></a>
     </nav>
 
     <main class="ggc-shell-main ggc-shell-main--wide" id="main" aria-labelledby="page-title">
@@ -85,7 +85,6 @@
         <div class="row">
           <div>
             <h1 class="ggc-page-title" id="page-title">오버레이 · 상태 · 본문</h1>
-            <p class="desc">ggc-components.css v4.1 · §18~23 · §25 · §31 · §33 · §47 · §49~50</p>
           </div>
         </div>
       </div>
@@ -462,6 +461,44 @@
       </section>
 
       <section class="ex-section">
+        <h2>긴 작업 진행 <span class="cls">.ggc-job</span></h2>
+        <p>시스템이 이 화면에서 3초 넘게 돌리는 일 하나에만 쓴다. <b>의안·보고의 처리 단계(접수 → 심사)는 배지 하나</b>다 — 단계 막대로 그리지 않는다(덜어내기 R4).
+        1초 안에 끝나는 일은 아무것도 그리지 않고(누른 것은 바로 받는다 — 단추를 잠가 두 번 실행을 막는다), 1~3초는 스피너, 그보다 길면 이 부품.
+        막대는 센 값(6건 중 4건)이 있을 때만 — 단계 수(2/3단계)를 %로 바꾸지 않는다. 연결이 끊기면 <b>실패가 아니라 「확인할 수 없음」</b>이다.</p>
+        <div class="wb-jobs" id="d-job">
+          <div class="ggc-job" data-state="queued">
+            <div class="head"><span class="ggc-spinner ggc-spinner--sm when-busy" aria-hidden="true"></span><strong class="now">차례를 기다리는 중</strong><span class="step">앞에 2건</span></div>
+          </div>
+          <div class="ggc-job" data-state="running">
+            <div class="head"><span class="ggc-spinner ggc-spinner--sm when-busy" aria-hidden="true"></span><strong class="now">마무리하는 중</strong><span class="elapsed">경과 <time>3분 12초</time></span></div>
+            <p class="msg">마지막 단계는 진행률을 알 수 없어 막대를 거뒀다.</p>
+          </div>
+          <div class="ggc-job" data-state="done">
+            <div class="head"><strong class="now">합본을 만들었습니다</strong><span class="step">6건</span><span class="ggc-badge ggc-badge--approved when-ended"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>완료</span></div>
+          </div>
+          <div class="ggc-job" data-state="partial">
+            <div class="head"><strong class="now">12건 중 10건 완료</strong><span class="ggc-badge ggc-badge--pending when-ended"><svg class="ggc-icon" aria-hidden="true"><use href="#i-triangle-alert"/></svg>일부 실패</span></div>
+            <p class="msg">2건은 한글 파일이 손상돼 건너뛰었습니다 — 그 2건만 다시 올리면 됩니다.</p>
+          </div>
+          <div class="ggc-job" data-state="failed">
+            <div class="head"><strong class="now">합본을 만들지 못했습니다</strong><span class="ggc-badge ggc-badge--rejected when-ended"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-x"/></svg>실패</span></div>
+            <p class="msg">문서 변환 서버가 응답하지 않았습니다. 입력한 내용은 그대로 있습니다 — 잠시 뒤 다시 시도하십시오.</p>
+          </div>
+          <div class="ggc-job" data-state="unknown">
+            <div class="head"><strong class="now">진행 상태를 확인할 수 없습니다</strong></div>
+            <p class="msg">연결이 끊겼습니다. 작업은 서버에서 계속되고 있을 수 있습니다 — 다시 연결되면 상태를 다시 불러옵니다.</p>
+          </div>
+          <div class="ggc-job" data-state="stopping">
+            <div class="head"><span class="ggc-spinner ggc-spinner--sm when-busy" aria-hidden="true"></span><strong class="now">중지를 요청했습니다</strong><span class="step">지금 단계를 마치면 멈춥니다</span></div>
+          </div>
+          <div class="ggc-job" data-state="stopped">
+            <div class="head"><strong class="now">중지했습니다</strong><span class="ggc-badge ggc-badge--recess when-ended"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-minus"/></svg>중지됨</span></div>
+          </div>
+        </div>
+        <details class="ex-reveal" data-src="#d-job"><summary>마크업</summary><pre class="ex-code"></pre></details>
+      </section>
+
+      <section class="ex-section">
         <h2>문서 본문 <span class="cls">.ggc-prose</span></h2>
         <p>조례 조문 · 검토보고서 · 안내문처럼 <b>긴 글</b>에 쓴다. 표·카드에는 쓰지 않는다.
           법령은 「낫표」, 조문은 § 기호, 문장은 평서형이다(domain-language). ≥1680px 에서는
@@ -516,12 +553,6 @@
     </main>
   </div>
 
-  <footer class="ggc-footer">
-    <div class="inner">
-      각 마크업은 이 페이지가 <b>렌더된 DOM 에서 직접 읽은 것</b>이다 ·
-      정본 <code style="font-family:var(--ggc-font-mono)">design/ggc-components.css</code> v4.1
-    </div>
-  </footer>
 </div>
 
 <script src="../ggc-behaviors.js"></script>
