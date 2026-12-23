@@ -925,14 +925,35 @@
       if (!canvas || !canvas.getContext) return;
       wrap.__ggcSignature = true;
       var ctx = canvas.getContext("2d"), status = wrap.querySelector(".status");
-      var strokes = [], cur = null, pid = null, scale = 1, last = null, pending = false;
+      var pad = canvas.parentNode, strokes = [], cur = null, pid = null, scale = 1, last = null, pending = false, lockT = null;
       function say(text) { if (status) status.textContent = text; }
       function setInked(on) { wrap.setAttribute("data-state", on ? "inked" : "empty"); }
       function dot(p) { ctx.beginPath(); ctx.arc(p.x * scale, p.y * scale, ctx.lineWidth / 2, 0, Math.PI * 2); ctx.fill(); }
-      function seg(a, b) { ctx.beginPath(); ctx.moveTo(a.x * scale, a.y * scale); ctx.lineTo(b.x * scale, b.y * scale); ctx.stroke(); }
+      function mid(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+      /* 점과 점의 가운데를 곡선으로 잇는다 — 손떨림이 각지게 남지 않는다. 새 토막만 그린다: 획 전체를 덧칠하면 가장자리가 거칠고 굵어진다 */
+      function seg(st, i) {
+        var a = i > 1 ? mid(st[i - 2], st[i - 1]) : st[0], c = st[i - 1], b = mid(c, st[i]);
+        ctx.beginPath(); ctx.moveTo(a.x * scale, a.y * scale); ctx.quadraticCurveTo(c.x * scale, c.y * scale, b.x * scale, b.y * scale); ctx.stroke();
+      }
+      function tail(st) {   /* 마지막 반 토막 */
+        if (st.length < 2) return;
+        var a = mid(st[st.length - 2], st[st.length - 1]), b = st[st.length - 1];
+        ctx.beginPath(); ctx.moveTo(a.x * scale, a.y * scale); ctx.lineTo(b.x * scale, b.y * scale); ctx.stroke();
+      }
       function redraw() {
         ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.restore();
-        strokes.forEach(function (st) { dot(st[0]); for (var i = 1; i < st.length; i++) seg(st[i - 1], st[i]); });
+        strokes.forEach(function (st) { dot(st[0]); for (var i = 1; i < st.length; i++) seg(st, i); tail(st); });
+      }
+      /* 긋는 동안 칸 높이를 묶는다 — 손을 대자마자 주소창 · 키보드가 오르내리면 칸과 아래 단추가 함께 움직여 획이 비켜 찍힌다.
+         손을 떼고 0.6초 뒤에 풀어 한 번만 새 높이에 맞춘다(획과 획 사이에는 풀리지 않는다) */
+      function lock() {
+        clearTimeout(lockT); lockT = null;
+        if (pad.hasAttribute("data-locked")) return;
+        var h = pad.getBoundingClientRect().height + "px";   /* offsetHeight 는 반올림해 1px 튄다 */
+        pad.style.height = h; pad.style.minHeight = h; pad.setAttribute("data-locked", "");
+      }
+      function unlock() {
+        lockT = setTimeout(function () { lockT = null; pad.style.height = ""; pad.style.minHeight = ""; pad.removeAttribute("data-locked"); size(); }, 600);
       }
       /* 점은 처음 패드 크기 기준 좌표로 저장한다. 크기가 바뀌면 처음 크기와 모든 점이 들어가는 범위를
          가로·세로 중 작은 배율로 똑같이 줄이거나 늘린다 — 찌그러뜨리지 않고, 회전 뒤 넓은 자리에 그린 획도 잘리지 않는다 */
@@ -968,6 +989,7 @@
       canvas.addEventListener("pointerdown", function (e) {
         if (pid !== null || (e.pointerType === "mouse" && e.button !== 0)) return;   /* 두 번째 손가락은 받지 않는다 */
         if (!origin) size();
+        lock();
         pid = e.pointerId;
         if (canvas.setPointerCapture) canvas.setPointerCapture(pid);
         cur = [at(e)];
@@ -977,16 +999,22 @@
       });
       canvas.addEventListener("pointermove", function (e) {
         if (e.pointerId !== pid || !cur) return;
-        var p = at(e);
-        seg(cur[cur.length - 1], p);
-        cur.push(p);
+        /* 한 화면 사이에 지나간 점도 쓴다 — 빠르게 써도 모서리가 잘리지 않게 */
+        var es = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+        (es.length ? es : [e]).forEach(function (c) {
+          var p = at(c), q = cur[cur.length - 1];
+          if ((Math.abs(p.x - q.x) + Math.abs(p.y - q.y)) * scale < 1) return;   /* 제자리 떨림 */
+          cur.push(p); seg(cur, cur.length - 1);
+        });
         if (wrap.getAttribute("data-state") !== "inked" && cur.length > 2) setInked(true);
         e.preventDefault();
       });
       function end(e) {
         if (e.pointerId !== pid) return;
+        if (cur) tail(cur);
         pid = null; cur = null;
         if (pending) { pending = false; size(); }
+        unlock();
         /* 안내 글은 손을 뗀 뒤에 — 긋는 중에 글이 생겨 패드 높이가 바뀌면 잉크가 손가락에서 비켜 찍힌다 */
         if (wrap.getAttribute("data-state") === "inked") say("서명을 입력했습니다 — 아직 제출되지 않았습니다");
         if (wrap.getAttribute("data-state") === "inked") wrap.dispatchEvent(new CustomEvent("ggc:signature", { bubbles: true, detail: { canvas: canvas, empty: false } }));
@@ -1022,6 +1050,7 @@
       var zoom = 1, zoomOut = v.querySelector(".ggc-viewer-tools .zoom"), pageOut = v.querySelector(".ggc-viewer-tools .page output");
       function pages() { return [].slice.call(v.querySelectorAll(".ggc-viewer-page")); }
       function current() {
+        if (!body.clientHeight) return 0;   /* 숨은 칸(휴대폰의 목록 화면)에서는 모든 쪽의 위치가 0 이라 마지막 쪽으로 읽힌다 */
         var list = pages(), line = body.getBoundingClientRect().top + body.clientHeight * 0.25, idx = 0;
         /* 끝까지 내려왔으면 마지막 쪽 — 짧은 마지막 쪽은 기준선을 영영 못 지난다 */
         if (list.length && body.scrollTop + body.clientHeight >= body.scrollHeight - 2 && body.scrollTop > 0) return list.length - 1;
@@ -1040,7 +1069,29 @@
         limits();
         v.dispatchEvent(new CustomEvent("ggc:viewer-zoom", { bubbles: true, detail: { zoom: zoom } }));
       }
+      function goTo(i) {
+        var t = pages()[i];
+        if (t) body.scrollTop += t.getBoundingClientRect().top - body.getBoundingClientRect().top - parseFloat(getComputedStyle(body).paddingTop);
+        showPage();
+      }
+      function setFit(kind) {   /* 맞춤을 바꿔도 보던 쪽에 머문다 */
+        var i = current();
+        v.setAttribute("data-fit", kind);
+        v.querySelectorAll("[data-ggc-viewer-fit]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-ggc-viewer-fit") === kind)); });
+        setZoom(1); goTo(i);
+      }
+      if (v.hasAttribute("data-fit")) {
+        /* 배율 단추 대신 Ctrl+휠, 키보드는 + - 0. 페이지 확대로 넘어가지 않게 이 칸 위에서만 막는다 */
+        body.addEventListener("wheel", function (e) { if (e.ctrlKey) { e.preventDefault(); setZoom(zoom + (e.deltaY < 0 ? 0.1 : -0.1)); } }, { passive: false });
+        body.addEventListener("keydown", function (e) {
+          if (e.ctrlKey || e.metaKey || e.altKey || e.target !== body) return;
+          if (e.key === "+" || e.key === "=") setZoom(zoom + 0.25); else if (e.key === "-") setZoom(zoom - 0.25); else if (e.key === "0") setZoom(1); else return;
+          e.preventDefault();
+        });
+      }
       v.addEventListener("click", function (e) {
+        var f = e.target.closest && e.target.closest("[data-ggc-viewer-fit]");
+        if (f && v.contains(f)) { setFit(f.getAttribute("data-ggc-viewer-fit")); return; }
         var z = e.target.closest && e.target.closest("[data-ggc-viewer-zoom]");
         if (z && v.contains(z)) {
           var k = z.getAttribute("data-ggc-viewer-zoom");
@@ -1051,8 +1102,7 @@
         if (b && v.contains(b)) {
           var list = pages(), i = current();
           var j = b.getAttribute("data-ggc-viewer-page") === "next" ? Math.min(list.length - 1, i + 1) : Math.max(0, i - 1);
-          if (list[j]) body.scrollTop += list[j].getBoundingClientRect().top - body.getBoundingClientRect().top;
-          showPage();
+          goTo(j);
         }
       });
       var ticking = false;
@@ -1067,7 +1117,7 @@
       }
       function syncState() {
         var s = v.getAttribute("data-state") || "ready", on = s === "ready" || s === "partial";
-        v.querySelectorAll("[data-ggc-viewer-zoom], [data-ggc-viewer-page]").forEach(function (btn) { btn.disabled = !on; });
+        v.querySelectorAll("[data-ggc-viewer-zoom], [data-ggc-viewer-page], [data-ggc-viewer-fit]").forEach(function (btn) { btn.disabled = !on; });
         if (on) { limits(); showPage(); }
       }
       if (typeof MutationObserver === "function") {

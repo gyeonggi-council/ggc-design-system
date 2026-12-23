@@ -40,6 +40,10 @@
  *   §9        LNB 완전 숨김 — .ggc-lnb[data-ggc-lnb-collapse="hide"] 이면 PC 단추가 메뉴를 숨기고 본문이 넓어진다(.ggc-lnb--hidden).
  *             속성이 없으면 지금처럼 아이콘 줄로 접는다. 아이콘 줄의 이름은 디자인 툴팁(.ggc-tooltip--float)으로 보인다.
  *   §3        KPI 라벨 줄 최소 높이 24 — ⓘ 가 있는 타일과 없는 타일의 숫자 줄이 맞는다.
+ *   §51~53    .ggc-shell--work(업무 작업 셸) · .ggc-toolbar(한 줄 도구 줄) · .ggc-lines(높이를 묶은 갱신 칸) — 운영하며 사용자가 고친 것 (ADR 0018)
+ *   §14       휴대폰 탭 — 넷까지 폭을 나누고, 다섯부터 세 칸 격자(옆으로 밀어야 보이던 것).
+ *   §41       서명 — 긋는 동안 칸 높이를 묶는다 · 새 토막만 곡선으로(behaviors ⑬).
+ *   §42       문서 맞춤 [data-fit] — 쪽 맞춤 · 폭 맞춤 · 두 쪽. 도구는 가운데 한 줄.
  *   새 토큰은 없다 — 폭은 .ggc-split 처럼 간격 토큰으로 잰다(400 = space-11 × 5 · 320 = space-11 × 4).
  *   ② 생성물 티 점검(11-13) — 브라우저로 재현된 것만 고쳤다. 새 색 · 새 선택자 · 새 토큰은 없다.
  *   §6·§4     주 버튼 · 현재 단계 점에 키보드 포커스 표시가 없던 것 — 주 버튼은 뒤의 box-shadow 가 공통 링을 덮었고, 현재 단계 점은 늘 링을 두르고 있었다.
@@ -303,6 +307,19 @@
 .ggc-stat .trend--warn { color: var(--ggc-warning); }
 .ggc-stat .trend--down { color: var(--ggc-danger); }
 .ggc-stat .trend svg { width: 14px; height: 14px; }
+
+/* 요약 숫자 띠 (v4.1, ADR 0018) — 숫자가 목록으로 가는 문일 때. 타일 넷이 차지하던 높이를 한 줄로 줄인다.
+ *   <div class="ggc-stat-strip"><a href="…"><span class="label">계속심사</span><strong>21</strong><span class="note">기한 임박 4</span></a> …</div>
+ * .note 는 할 일이 바뀌는 숫자(임박 · 실패)에만. 증감 · 처리율은 두지 않는다 */
+.ggc-stat-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border: 1px solid var(--ggc-border); border-radius: var(--ggc-radius-lg); background: var(--ggc-surface); font-family: var(--ggc-font); }
+.ggc-stat-strip > * { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--ggc-space-2); min-width: 0; padding: var(--ggc-space-2) var(--ggc-space-4); color: var(--ggc-text-muted); font-size: var(--ggc-text-sm); text-decoration: none; }
+.ggc-stat-strip > * + * { border-left: 1px solid var(--ggc-hairline); }
+.ggc-stat-strip > a:hover { background: var(--ggc-row-hover); }
+.ggc-stat-strip strong { font-size: var(--ggc-text-xl); font-weight: 700; color: var(--ggc-text-strong); font-variant-numeric: tabular-nums; }
+.ggc-stat-strip .note { color: var(--ggc-warning); font-weight: 600; }
+@media (max-width: 600px) {
+  .ggc-stat-strip > * { flex-direction: column; align-items: center; padding: var(--ggc-space-2) var(--ggc-space-1); text-align: center; }
+}
 
 /* =============================================================================
  * 4. .ggc-wizard — 단계 스텝퍼
@@ -1807,6 +1824,14 @@
 .ggc-tab[aria-selected="true"] .count { color: var(--ggc-text-strong); }
 .ggc-tabpanel { padding: var(--ggc-space-5) 0 0; }
 .ggc-tabpanel[hidden] { display: none; }
+/* 휴대폰 (v4.1, ADR 0018) — 넷까지는 폭을 나눠 한 줄에, 다섯부터는 세 칸 격자. 옆으로 밀어야 보이는 탭은 없는 탭이 된다 */
+@media (max-width: 600px) {
+  .ggc-tablist { overflow-x: visible; gap: 0; }
+  .ggc-tab { flex: 1 1 auto; min-width: 0; min-height: var(--ggc-space-8); padding: var(--ggc-space-2) var(--ggc-space-1); white-space: normal; text-wrap: balance; }
+  .ggc-tablist:has(> :nth-child(5)) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ggc-space-2); padding-bottom: var(--ggc-space-2); }
+  .ggc-tablist:has(> :nth-child(5)) > .ggc-tab { margin: 0; border: 1px solid var(--ggc-border); border-radius: var(--ggc-radius-sm); }
+  .ggc-tablist:has(> :nth-child(5)) > .ggc-tab[aria-selected="true"] { border-color: var(--ggc-accent); background: var(--ggc-accent-muted); }
+}
 /* 카드 안 탭 — 카드 헤더 아래에 붙을 때 좌우 패딩을 카드에 맞춘다 */
 .ggc-card > .ggc-tabs > .ggc-tablist { padding: 0 var(--ggc-space-5); }
 .ggc-card > .ggc-tabs > .ggc-tabpanel { padding: var(--ggc-space-5); }
@@ -3193,15 +3218,15 @@ html[data-ggc-modal-active] { overflow: hidden; }
 .ggc-work-results .ggc-table th, .ggc-work-results .ggc-table td { padding: var(--ggc-space-1) var(--ggc-space-2); }
 .ggc-work-results .ggc-table td { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ggc-work-results .ggc-table td a { display: block; overflow: hidden; text-overflow: ellipsis; }
-.ggc-work-results .ggc-table th:nth-child(1) { width: 10%; }
-.ggc-work-results .ggc-table th:nth-child(2) { width: 29%; }
-.ggc-work-results .ggc-table th:nth-child(3) { width: 7%; }
-.ggc-work-results .ggc-table th:nth-child(4) { width: 12%; }
-.ggc-work-results .ggc-table th:nth-child(5) { width: 12%; }
-.ggc-work-results .ggc-table th:nth-child(6) { width: 10%; }
-.ggc-work-results .ggc-table th:nth-child(7) { width: 6%; }
-.ggc-work-results .ggc-table th:nth-child(8) { width: 7%; }
-.ggc-work-results .ggc-table th:nth-child(9) { width: 7%; }
+.ggc-work-results .ggc-table:has(th:nth-child(9)) th:nth-child(1) { width: 10%; }
+.ggc-work-results .ggc-table:has(th:nth-child(9)) th:nth-child(2) { width: 29%; }
+.ggc-work-results .ggc-table:has(th:nth-child(9)) th:nth-child(3) { width: 7%; }
+.ggc-work-results .ggc-table:has(th:nth-child(9)) th:nth-child(4) { width: 12%; }
+.ggc-work-results .ggc-table:has(th:nth-child(9)) th:nth-child(5) { width: 12%; }
+.ggc-work-results .ggc-table:has(th:nth-child(9)) th:nth-child(6) { width: 10%; }
+.ggc-work-results .ggc-table:has(th:nth-child(9)) th:nth-child(7) { width: 6%; }
+.ggc-work-results .ggc-table:has(th:nth-child(9)) th:nth-child(8) { width: 7%; }
+.ggc-work-results .ggc-table:has(th:nth-child(9)) th:nth-child(9) { width: 7%; }
 .ggc-work-results .ggc-table .ggc-btn { min-height: var(--ggc-space-6); height: auto; padding: var(--ggc-space-1); font-size: var(--ggc-text-xs); }
 .ggc-work-results .ggc-table th { background: var(--ggc-surface-inset); }
 .ggc-work-results .ggc-table thead tr { border-top: 1px solid var(--ggc-border); }
@@ -3549,10 +3574,18 @@ html[data-ggc-modal-lock] body { position: fixed; inset-inline: 0; overflow: hid
 .ggc-signature[data-state="inked"] .ggc-signature-pad { border-style: solid; }
 .ggc-signature .tools { display: flex; align-items: center; justify-content: space-between; gap: var(--ggc-space-2); min-height: var(--ggc-control-h-sm); }
 .ggc-signature .tools > .ggc-btn { flex-shrink: 0; }   /* v3.2.2: 상태 문구가 길어도 「다시 쓰기」가 두 줄로 눌리지 않게 */
-.ggc-signature .status { font-size: var(--ggc-text-sm); color: var(--ggc-text-muted); }
+.ggc-signature .status { display: flex; align-items: center; min-height: 2lh; line-height: var(--ggc-leading-normal); font-size: var(--ggc-text-sm); color: var(--ggc-text-muted); }   /* 두 줄 자리를 처음부터 잡는다 — 상태 글이 길어져도 서명 칸이 줄지 않는다 */
 .ggc-signature .alt { margin: 0; font-size: var(--ggc-text-sm); line-height: var(--ggc-leading-normal); color: var(--ggc-text-muted); }
 .ggc-modal--full .ggc-signature { flex: 1; min-height: 0; grid-template-rows: auto minmax(0, 1fr) auto; }
 .ggc-modal--full .ggc-signature-pad { aspect-ratio: auto; }
+/* v4.1: 긋는 동안 칸 높이를 묶는다(behaviors ⑬) — 주소창 · 키보드가 오르내려도 칸과 아래 단추가 움직이지 않는다 */
+.ggc-signature-pad[data-locked] { overflow: hidden; }
+/* 가로로 눕힌 휴대폰 — 안내를 접어 칸을 남긴다 */
+@media (min-width: 560px) and (max-height: 430px) {
+  .ggc-modal--full .ggc-signature .status { min-height: 0; }   /* 가로 휴대폰은 한 줄에 다 들어간다 */
+  .ggc-modal--full .ggc-signature .alt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ggc-modal--full .ggc-signature-pad { min-height: calc(var(--ggc-space-11) + var(--ggc-space-5)); }
+}
 
 /* =============================================================================
  * 42. .ggc-viewer — 문서 미리보기 틀 (한글 · PDF — 렌더러는 서비스 몫)
@@ -3617,6 +3650,32 @@ html[data-ggc-modal-lock] body { position: fixed; inset-inline: 0; overflow: hid
 .ggc-viewer--frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 .ggc-modal--full .ggc-viewer { flex: 1; border: 0; border-radius: 0; }
 .ggc-modal--full .ggc-viewer-body { touch-action: manipulation; }   /* 두 손가락 확대는 막지 않는다(두 번 눌러 확대만 끈다) */
+
+/* 맞춤 (v4.1, ADR 0018) — data-fit="page"(쪽 맞춤 · 기본) | "width"(폭 맞춤) | "spread"(두 쪽). 속성이 없으면 v3.2 그대로 폭 맞춤이다.
+ * 단추는 [data-ggc-viewer-fit="page|width|spread"]. 확대는 Ctrl+휠 · 칸에 초점을 두고 + / - / 0 — 배율 단추를 두지 않는다.
+ * 쪽 폭은 보이는 칸의 높이에서 나온다(cqh) — 스크립트가 재지 않으니 칸이 커지고 줄어도 어긋나지 않는다 */
+.ggc-viewer[data-fit] .ggc-viewer-tools { justify-content: center; flex-wrap: nowrap; padding: var(--ggc-space-1) var(--ggc-space-2); min-height: var(--ggc-space-8); }
+.ggc-viewer[data-fit] .ggc-viewer-tools .download { margin-left: 0; }
+.ggc-viewer[data-fit] .ggc-viewer-body { padding: var(--ggc-space-2); }
+.ggc-viewer:is([data-fit="page"], [data-fit="spread"]) .ggc-viewer-body { container-type: size; min-height: calc(var(--ggc-space-11) * 4); }
+.ggc-viewer[data-fit] .ggc-viewer-pages { gap: var(--ggc-space-2); }
+.ggc-viewer[data-fit="page"] .ggc-viewer-pages { width: calc(var(--ggc-viewer-zoom, 1) * min(100cqw, 100cqh * var(--ggc-viewer-page-ratio, 210 / 297))); }
+.ggc-viewer[data-fit="spread"] .ggc-viewer-pages {
+  grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start;
+  width: calc(var(--ggc-viewer-zoom, 1) * min(100cqw, 200cqh * var(--ggc-viewer-page-ratio, 210 / 297)));
+}
+/* 문서 이름(.start) · 도구(.group) · 할 일(.end)을 한 줄에 — 도구가 늘 가운데다 */
+.ggc-viewer-tools:has(> .start) { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.ggc-viewer-tools > :is(.start, .end) { display: flex; align-items: center; gap: var(--ggc-space-1); min-width: 0; }
+.ggc-viewer-tools > .end { justify-content: flex-end; }
+.ggc-viewer-tools > .start > .title { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--ggc-text-base); font-weight: 600; color: var(--ggc-text-strong); }
+@media (max-width: 600px) {
+  .ggc-viewer-tools:has(> .start) { grid-template-columns: minmax(0, 1fr) auto auto; }
+  /* 좁으면 이름 · 지금 쪽 · 할 일만. 맞춤은 폭 하나뿐이고 쪽은 밀어서 넘긴다 */
+  .ggc-viewer[data-fit] .ggc-segmented:has([data-ggc-viewer-fit]), .ggc-viewer-tools:has(> .start) [data-ggc-viewer-page] { display: none; }
+  .ggc-viewer-tools .ggc-btn { min-height: var(--ggc-space-8); }
+  .ggc-viewer-tools .ggc-btn--icon { min-width: var(--ggc-space-8); }
+}
 
 /* =============================================================================
  * 43. .ggc-split — 좌우 두 칸 작업대 (목록 + 보기, less.md R9)
@@ -3972,4 +4031,134 @@ html[data-ggc-modal-lock] body { position: fixed; inset-inline: 0; overflow: hid
   .ggc-modal--sheet { border-left: 1px solid; }
   .ggc-toggletip-body { border: 1px solid; }
   .ggc-toggletip[open] > summary { outline: 1px solid Highlight; }
+}
+
+/* =============================================================================
+ * 51. .ggc-shell--work — 업무 작업 셸   (v4.1, ADR 0018)
+ * 하루 종일 켜 두고 처리하는 화면의 기본값. .ggc-shell 에 이 클래스를 더한 화면에만 듣는다 — 옛 화면은 그대로다.
+ * 머리 48 한 줄(마크 · 이름) · 제목 줄과 도구 줄이 각각 한 줄 · 경로 줄과 바닥 글 없음 · 휴대폰은 화면 이름이 머리에.
+ *   <div class="ggc-shell ggc-shell--work">
+ *     <header class="ggc-gnb">… <strong class="ggc-gnb-now" aria-hidden="true">의안 목록</strong> <span class="ggc-gnb-spacer"></span> 검색 · 알림</header>
+ *     … <main class="ggc-shell-main ggc-shell-main--fill" …>   ← 목록 + 문서처럼 칸 안에서만 스크롤하는 화면은 --fill
+ * .ggc-gnb-now 는 ≤900 에서만 보인다. 같은 말인 h1 은 그 폭에서 눈에서만 숨고 화면낭독기에는 남는다.
+ * ============================================================================= */
+.ggc-shell--work { --ggc-gnb-h: var(--ggc-space-9); --ggc-h1-size: var(--ggc-text-xl); }
+.ggc-shell--work > .ggc-gnb { gap: var(--ggc-space-3); padding-right: var(--ggc-space-4); }
+.ggc-shell--work > .ggc-gnb .ggc-gnb-brand img { width: var(--ggc-space-6); height: var(--ggc-space-6); }
+.ggc-shell--work > .ggc-gnb .ggc-gnb-title { flex-direction: row; align-items: baseline; gap: var(--ggc-space-1); }
+.ggc-shell--work > .ggc-gnb .ggc-gnb-title :is(.org, .svc) { font-size: var(--ggc-text-base); }
+.ggc-gnb-now { display: none; }
+.ggc-shell--work .ggc-shell-main { padding: var(--ggc-space-4) var(--ggc-space-6) var(--ggc-space-6); }
+.ggc-shell--work .ggc-page-head { margin-bottom: var(--ggc-space-3); }
+.ggc-shell--work .ggc-page-head .row:has(> .lead) { flex-direction: row; align-items: center; flex-wrap: nowrap; min-height: var(--ggc-control-h); }   /* 옛 제목 줄(제목 + 설명)은 줄을 바꿀 수 있어야 넘치지 않는다 */
+.ggc-page-head .lead { display: flex; align-items: center; gap: var(--ggc-space-2); min-width: 0; font-size: var(--ggc-text-base); color: var(--ggc-text-muted); }   /* 제목 + 건수·범위 한 줄 */
+.ggc-page-head .lead .ggc-page-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ggc-page-head .lead .count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ggc-shell--work .ggc-work-results .ggc-table-wrap { max-height: none; }   /* 표 안과 쪽을 따로 굴리지 않는다 */
+.ggc-shell--work .ggc-work-results .ggc-table { table-layout: auto; }
+.ggc-shell--work .ggc-work-results .ggc-table :is(th, td) { padding: var(--ggc-space-1) var(--ggc-space-3); height: var(--ggc-control-h); }
+.ggc-shell--work .ggc-work-results .ggc-table .ggc-btn { height: var(--ggc-control-h-sm); margin-left: calc(-1 * var(--ggc-space-3)); padding: 0 var(--ggc-space-3); font-size: var(--ggc-control-font-sm); }
+.ggc-shell--work .ggc-list-row { padding-top: var(--ggc-space-2); padding-bottom: var(--ggc-space-2); min-height: var(--ggc-space-9); }
+.ggc-shell--work .ggc-list-row :is(.title, .meta) { margin: 0; }
+@media (min-width: 601px) { .ggc-shell--work .ggc-list-row .end:has(> .ggc-btn) { flex-direction: row; align-items: center; } }   /* 상태와 단추를 한 줄에 — 행이 두 줄 높이가 되지 않는다 */
+.ggc-shell--work .ggc-stat-strip + .ggc-work-grid, .ggc-shell--work .ggc-work-filter + .ggc-card { margin-top: var(--ggc-space-3); }
+.ggc-shell--work .ggc-work-filter { display: block; margin: 0; padding: 0; }
+.ggc-shell--work .ggc-work-filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; margin-top: var(--ggc-space-2); }
+.ggc-shell--work .ggc-actionbar { margin-left: calc(-1 * var(--ggc-space-6)); margin-right: calc(-1 * var(--ggc-space-6)); margin-bottom: calc(-1 * var(--ggc-space-6)); }   /* 셸 여백(24)과 같아야 옆으로 넘치지 않는다 */
+.ggc-shell--work .ggc-work-actions { margin-bottom: calc(-1 * var(--ggc-space-6)); }   /* 끝까지 내리면 막대가 바닥에 닿는다 — 본문 끝을 덮지 않는다 */
+/* 칸 안에서만 스크롤 — 화면은 정확히 한 장이다 */
+.ggc-shell--work .ggc-shell-main--fill {
+  display: flex; flex-direction: column;
+  max-width: none; padding: 0;
+  height: calc(100vh - var(--ggc-gnb-h)); height: calc(100dvh - var(--ggc-gnb-h)); min-height: calc(var(--ggc-space-11) * 5);
+  overflow: hidden;
+}
+.ggc-shell-main--fill > :is(.ggc-split, .ggc-fill) { flex: 1; min-height: 0; }
+.ggc-shell-main--fill .ggc-split-view { display: flex; flex-direction: column; overflow: hidden; }
+.ggc-shell-main--fill .ggc-split-view > .ggc-viewer { flex: 1; border: 0; border-radius: 0; }
+
+/* =============================================================================
+ * 52. .ggc-toolbar — 한 줄 도구 줄   (v4.1, ADR 0018)
+ * 목록 머리 · 문서 칸 머리 · 처리 띠에 쓴다. 왼쪽 = 무엇을 볼지(보기 · 찾기 · 거르기), 오른쪽 .end = 무엇을 할지(실행).
+ *   <div class="ggc-toolbar" role="group" aria-label="목록 도구">
+ *     <div class="ggc-segmented ggc-segmented--sm">…</div> <div class="ggc-search">…</div>
+ *     <div class="end"><button class="ggc-btn ggc-btn--ghost ggc-btn--sm"><svg …/><span class="label">내려받기</span></button> <button class="ggc-btn ggc-btn--primary ggc-btn--sm">…</button></div>
+ *   </div>
+ * 좁아지면 보조 단추는 아이콘만 남고 이름은 화면낭독기에 남는다(.label). 주 단추는 글을 지킨다. 그래도 넘치면 ⋯ 메뉴(§29)로 옮긴다.
+ *   --pane : 칸 머리(아래 선 · 좌우 여백). 표시 이름은 .title 하나.   --foot : --fill 화면의 맨 아래 실행 막대.
+ * ============================================================================= */
+.ggc-toolbar { display: flex; align-items: center; gap: var(--ggc-space-2); min-width: 0; min-height: var(--ggc-space-8); font-family: var(--ggc-font); font-size: var(--ggc-text-base); color: var(--ggc-text-muted); }
+.ggc-toolbar > .title { min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--ggc-text-base); font-weight: 600; color: var(--ggc-text-strong); }
+.ggc-toolbar > .end { display: flex; align-items: center; gap: var(--ggc-space-1); margin-left: auto; flex-shrink: 0; }
+.ggc-toolbar .ggc-search { height: var(--ggc-control-h-sm); }
+.ggc-toolbar select { height: var(--ggc-control-h-sm); }
+.ggc-toolbar--pane { flex-shrink: 0; padding: var(--ggc-space-1) var(--ggc-space-3); border-bottom: 1px solid var(--ggc-border); }
+.ggc-toolbar--foot { flex-shrink: 0; padding: var(--ggc-space-2) var(--ggc-space-3) calc(var(--ggc-space-2) + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--ggc-border); }   /* --fill 의 마지막 칸 — 띄우지 않으니 내용을 덮지 않는다 */
+.ggc-toolbar + .ggc-table-wrap, .ggc-toolbar + .ggc-card { margin-top: var(--ggc-space-2); }
+/* 아이콘만 있는 단추(.ggc-btn--icon) — 이름은 aria-label 또는 .label 이 갖는다 */
+.ggc-btn--icon { width: var(--ggc-control-h); padding: 0; }
+.ggc-btn--icon.ggc-btn--sm { width: var(--ggc-control-h-sm); }
+.ggc-menu > summary.ggc-btn--icon::after { content: none; }   /* ⋯ 자체가 펼침 표시다 */
+.ggc-btn--icon > .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* 이름 칸이 남는 폭을 갖는 표 — 나머지 열은 글자만큼. 이름은 한 줄, 잘리면 title 로 전체를 준다 */
+.ggc-table--lead :is(th, td) { white-space: nowrap; }
+.ggc-table--lead .lead { width: 100%; max-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* =============================================================================
+ * 53. .ggc-lines — 높이를 묶은 갱신 칸   (v4.1, ADR 0018)
+ * 자막 · 안내처럼 글이 계속 바뀌는 자리. 줄 수를 정해 두고 첫 문장은 늘 맨 윗줄에서 시작한다 — 글이 길어져도 아래가 밀리지 않는다.
+ *   <div class="ggc-lines" aria-live="off"><p>첫 문장</p><p>다음 문장</p></div>   줄 수는 --ggc-lines(기본 3)
+ * ============================================================================= */
+.ggc-lines { height: calc(var(--ggc-lines, 3) * 1lh); overflow: hidden; line-height: var(--ggc-leading-normal); }
+.ggc-lines > * { margin: 0; }
+
+@media (max-width: 900px) {
+  .ggc-shell--work .ggc-shell-main:not(.ggc-shell-main--fill) { padding: var(--ggc-space-2) var(--ggc-space-3) var(--ggc-space-4); }
+  .ggc-shell--work .ggc-actionbar { margin-left: calc(-1 * var(--ggc-space-3)); margin-right: calc(-1 * var(--ggc-space-3)); margin-bottom: calc(-1 * var(--ggc-space-4)); }
+  .ggc-shell--work .ggc-gnb-now { display: block; min-width: 0; margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--ggc-text-md); font-weight: 600; color: var(--ggc-text-strong); }
+  .ggc-shell--work > .ggc-gnb .ggc-gnb-spacer { display: none; }
+  .ggc-shell--work > .ggc-gnb:has(> .ggc-gnb-now) .ggc-gnb-brand { margin-right: 0; padding-right: 0; }
+  .ggc-shell--work > .ggc-gnb:has(> .ggc-gnb-now) .ggc-gnb-title,
+  .ggc-shell--work:has(> .ggc-gnb > .ggc-gnb-now) .ggc-page-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ggc-shell--work > .ggc-gnb :is(.ggc-icon-btn, .ggc-gnb-menu) { height: var(--ggc-space-8); min-width: var(--ggc-space-8); }
+}
+@media (max-width: 600px) {
+  .ggc-shell--work > .ggc-gnb { padding-right: var(--ggc-space-2); gap: var(--ggc-space-1); }
+  .ggc-shell--work > .ggc-gnb .ggc-search:not(:focus-within) { width: var(--ggc-space-8); height: var(--ggc-space-8); }
+  .ggc-shell--work .ggc-page-head .actions { flex-wrap: nowrap; }
+  .ggc-shell--work .ggc-pagination .summary { flex-basis: auto; margin: 0 auto 0 0; text-align: left; }
+  :is(.ggc-toolbar, .ggc-shell--work .ggc-page-head .actions) .ggc-btn:not(.ggc-btn--primary):has(> svg) > .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ggc-toolbar { flex-wrap: wrap; }
+  .ggc-shell--work .ggc-work-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ggc-toolbar:is(.ggc-toolbar--pane, .ggc-toolbar--foot) { flex-wrap: nowrap; }
+  .ggc-toolbar > .ggc-segmented { flex: 1 0 100%; }
+  .ggc-toolbar > .ggc-search { flex: 1 1 0; height: var(--ggc-space-8); }
+  .ggc-toolbar .ggc-btn { min-width: var(--ggc-space-8); }
+  .ggc-toolbar .ggc-search input { font-size: var(--ggc-text-md); }   /* 16 미만이면 iOS 가 확대한다 */
+  /* 전체메뉴 — 한 줄에 하나씩 쌓지 않고 세 칸 격자로 한 화면에 */
+  .ggc-shell--work .ggc-lnb {
+    width: 100vw; max-width: none; align-content: start;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ggc-space-2);
+    padding: 0 var(--ggc-space-2) calc(var(--ggc-space-4) + env(safe-area-inset-bottom, 0px));
+  }
+  .ggc-shell--work .ggc-lnb > :not(.ggc-lnb-item) { grid-column: 1 / -1; margin-top: 0; margin-bottom: 0; }
+  .ggc-shell--work .ggc-lnb > .ggc-lnb-divider { display: none; }
+  .ggc-shell--work .ggc-lnb .ggc-lnb-item {
+    position: relative; flex-direction: column; justify-content: center; gap: var(--ggc-space-1);
+    height: auto; min-height: var(--ggc-space-10); margin: 0; padding: var(--ggc-space-2) var(--ggc-space-1);
+    border: 1px solid var(--ggc-border); border-radius: var(--ggc-radius);
+    white-space: normal; text-align: center; font-size: var(--ggc-text-sm); line-height: var(--ggc-leading-tight);
+  }
+  .ggc-shell--work .ggc-lnb .ggc-lnb-item[aria-current] { border-color: var(--ggc-accent); }
+  .ggc-shell--work .ggc-lnb .ggc-lnb-item > svg { width: var(--ggc-icon-lg); height: var(--ggc-icon-lg); }
+  .ggc-shell--work .ggc-lnb .ggc-lnb-item > .label { flex: none; max-width: 100%; text-wrap: balance; }
+  .ggc-shell--work .ggc-lnb .ggc-lnb-item > .count { position: absolute; top: var(--ggc-space-1); right: var(--ggc-space-2); }
+}
+@media print {
+  .ggc-shell--work .ggc-shell-main--fill { height: auto; overflow: visible; }
+  .ggc-toolbar { display: none; }
+}
+@media (forced-colors: active) {
+  .ggc-toolbar--pane { border-bottom: 1px solid; }
+  .ggc-shell--work .ggc-lnb .ggc-lnb-item[aria-current] { outline: 2px solid Highlight; }
 }

@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const baseline = process.argv.includes('--baseline');
 const out = path.join(root, 'docs/design-evidence', baseline ? 'before' : 'after');
-const pages = ['index', 'tokens', 'components', 'components-forms', 'components-nav', 'components-overlay', 'dashboard', 'explore', 'wizard', 'login', 'workbench', 'public/index', 'public/list', 'public/detail', 'public/form', 'public/solo', ...(!baseline ? ['examples-standalone'] : [])];
+const pages = ['index', 'tokens', 'components', 'components-forms', 'components-nav', 'components-overlay', 'dashboard', 'explore', 'wizard', 'login', 'less', 'operate', 'process', 'workbench', 'public/index', 'public/list', 'public/detail', 'public/form', 'public/solo', ...(!baseline ? ['examples-standalone'] : [])];
 const sizes = [320, 390, 768, 1024, 1440, 1920];
 const url = name => pathToFileURL(path.join(root, 'design/examples', name + '.html')).href;
 (async () => {
@@ -16,7 +16,8 @@ const url = name => pathToFileURL(path.join(root, 'design/examples', name + '.ht
   const results = [], errors = [];
   const interactions = [];
   try {
-    for (const name of pages) {
+    const queue = [...pages];   // 쪽마다 창이 따로라 셋씩 나란히 재도 결과가 같다
+    const measure = async name => {
       const page = await browser.newPage();
       page.on('pageerror', e => errors.push(name + ': ' + e.message));
       page.on('console', m => { if (m.type() === 'error') errors.push(name + ': ' + m.text()); });
@@ -37,7 +38,9 @@ const url = name => pathToFileURL(path.join(root, 'design/examples', name + '.ht
         }
       }
       await page.close();
-    }
+    };
+    await Promise.all([1, 2, 3].map(async () => { while (queue.length) await measure(queue.shift()); }));
+    results.sort((a, b) => pages.indexOf(a.page) - pages.indexOf(b.page) || a.width - b.width);
     fs.writeFileSync(path.join(out, 'responsive.json'), JSON.stringify({ results, errors }, null, 2) + '\n');
     console.log(JSON.stringify({ checks: results.length, overflow: results.filter(r => r.overflow > 0), errors, work: results.filter(r => ['dashboard', 'explore', 'wizard'].includes(r.page) && [390, 1440].includes(r.width)) }, null, 2));
     if (!baseline) {
@@ -77,7 +80,7 @@ const url = name => pathToFileURL(path.join(root, 'design/examples', name + '.ht
         await collapse.click(); assert.equal(await page.locator('.ggc-shell-body > .ggc-lnb').evaluate(e => !e.classList.contains('ggc-lnb--hidden')), true, name + ' desktop show');
         await page.setViewportSize({ width: 390, height: 844 });
       }
-      interactions.push('10 shell pages: menu at GNB end, drawer from right, open/close, focus trap/restore, resize unlock, desktop hide/show button');
+      interactions.push('13 shell pages: menu at GNB end, drawer from right, open/close, focus trap/restore, resize unlock, desktop hide/show button');
       for (const width of [390, 1440]) {
         await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
         await page.goto(url('explore'));
@@ -92,29 +95,25 @@ const url = name => pathToFileURL(path.join(root, 'design/examples', name + '.ht
         assert.equal(csv.trim().split('\r\n').length, 3, 'Filtered export includes header and two matching records');
         assert.match(csv, /2026-0147/);
         await page.locator('#work-q').fill('존재하지않는의안'); assert.equal(await page.locator('.ggc-work-results .ggc-empty').isVisible(), true);
-        await page.getByRole('button', { name: '검색 조건 초기화', exact: true }).click();
-        await page.locator('.ggc-work-filter > details > summary').click();
+        await page.getByRole('button', { name: '조건 지우기', exact: true }).click();
+        await page.locator('[data-work-more]').click();
         await page.locator('#work-c').selectOption({ label: '기획재정위원회' });
         assert.match(await page.locator('[data-work-count]').innerText(), /5건/);
-        await page.locator('#work-s').selectOption({ label: '접수' }); assert.match(await page.locator('[data-work-count]').innerText(), /1건/);
+        await page.locator('.ggc-segmented label', { hasText: '접수' }).click(); assert.match(await page.locator('[data-work-count]').innerText(), /1건/);
         await noOverflow();
-        await page.locator('button[type=reset]').click(); await page.locator('.ggc-work-filter > details > summary').click();
+        await page.locator('button[type=reset]').click(); await page.locator('[data-work-more]').click();
         await page.locator('#work-sort').selectOption('oldest');
-        const first = width === 390 ? page.locator('.ggc-work-record h2 a').first() : page.locator('.ggc-work-results tbody a').first();
-        // v4.1: 한 건의 정보는 오른쪽 정보 서랍(#bill-sheet) — 의안명은 머리, 나머지 7항목은 dl
-        await first.click(); assert.match(await page.locator('#bill-sheet').innerText(), /2026-0127/);
-        assert.equal(await page.locator('#bill-sheet dt').count(), 7); await page.locator('#bill-sheet').getByRole('button', { name: '닫기', exact: true }).click();
-        if (width === 1440) await page.locator('[data-work-view]').click();
-        await page.locator('.ggc-work-record h2 a').first().click();
+        const records = width === 390 ? page.locator('.ggc-work-list .title a') : page.locator('.ggc-work-results tbody .lead a');
+        // 한 건의 정보는 오른쪽 정보 서랍(#bill-sheet) — 의안명은 머리, 나머지 7항목은 dl
+        await records.first().click(); assert.match(await page.locator('#bill-sheet').innerText(), /2026-0127/);
         assert.equal(await page.locator('#bill-sheet dt').count(), 7); await page.locator('#bill-sheet').getByRole('button', { name: '닫기', exact: true }).click(); await noOverflow();
-        const seen = [];
+        const seen = [], next = page.locator('.ggc-pagination').getByRole('button', { name: '다음', exact: true });
         do {
-          seen.push(...await page.locator('.ggc-work-record code').allTextContents());
-          if (await page.locator('.ggc-pagination').getByRole('button', { name: '다음', exact: true }).isDisabled()) break;
-          await page.locator('.ggc-pagination').getByRole('button', { name: '다음', exact: true }).click();
+          seen.push(...await records.allTextContents());
+          if (await next.isDisabled()) break;
+          await next.click();
         } while (seen.length < 100);
-        assert.equal(new Set(seen).size, 21, 'All records reachable in both layouts');
-        await page.locator('[data-work-view]').click(); await noOverflow();
+        assert.equal(new Set(seen).size, 21, 'All records reachable');
         await page.goto(url('wizard'));
         await page.locator('#w5').fill('검토 후 수정한 예시 조문');
         if (width === 390) {
@@ -139,15 +138,47 @@ const url = name => pathToFileURL(path.join(root, 'design/examples', name + '.ht
         const draft = fs.readFileSync(await (await draftEvent).path(), 'utf8'); assert.match(draft, /반응형 검증 예시 조례/); assert.equal(draft.split('추가 조문 예시').length, 2);
         await noOverflow();
         await page.evaluate(() => localStorage.clear());
-        interactions.push(width + ': search, filters, reset, empty, sort, 21 records, info sheet 7 fields, CSV, view switch, wizard steps, reference, persistence, additional clauses, validation, export');
+        interactions.push(width + ': search, filters, reset, empty, sort, 21 records, info sheet 7 fields, CSV, wizard steps, reference, persistence, additional clauses, validation, export');
       }
+      // 업무 화면의 약속(ADR 0018) — 한 장 화면 · 첫 결과 · 가림 없음 · 갱신해도 제자리
+      for (const [width, height] of [[1440, 900], [390, 844]]) {
+        await page.setViewportSize({ width, height });
+        for (const name of ['workbench', 'operate', 'process']) {
+          await page.goto(url(name));
+          assert.ok(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight) <= 1, name + ' must fit one screen at ' + width);
+          assert.equal(await page.locator('.ggc-footer').count(), 0, name + ' has no footer');
+        }
+        await page.goto(url('process'));
+        const run = page.locator('#pr-run'), before = await run.boundingBox();
+        const [last, pane, bar] = await page.evaluate(() => { const l = document.querySelector('.pr-list'); l.scrollTop = l.scrollHeight; return [l.querySelector('li:last-child').getBoundingClientRect().bottom, l.getBoundingClientRect().bottom, document.querySelector('.ggc-toolbar--foot').getBoundingClientRect().top]; });
+        assert.ok(last <= pane + 1 && pane <= bar + 1, 'last item stays above the action bar');
+        for (const box of await page.locator('[name=pr]').all()) await box.uncheck({ force: true });
+        assert.equal(await run.isDisabled(), true); const after = await run.boundingBox();
+        assert.ok(Math.abs(before.x - after.x) <= 1 && Math.abs(before.y - after.y) <= 1, 'run button does not move');
+        await page.goto(url('operate'));
+        const linesBox = () => page.evaluate(() => { const r = document.querySelector('.ggc-lines').getBoundingClientRect(); return [r.top, r.height].join(); });
+        const calm = await linesBox(); await page.evaluate(() => { document.querySelector('.ggc-lines').textContent = '긴 발언 '.repeat(200); });
+        assert.equal(await linesBox(), calm, 'captions keep their place'); await noOverflow();
+        await page.goto(url('explore'));
+        const firstY = await page.locator('.ggc-work-list .ggc-list-row:visible, .ggc-work-results tbody tr:visible').first().evaluate(e => e.getBoundingClientRect().top);
+        assert.ok(firstY <= height * 0.3, 'first result starts in the top 30%: ' + firstY);
+      }
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(url('workbench'));
+      const fits = () => page.evaluate(() => { const b = document.querySelector('.ggc-viewer-body').getBoundingClientRect(), p = document.querySelector('.ggc-viewer-page').getBoundingClientRect(); return { inside: p.height <= b.height, wide: p.width / b.width }; });
+      await page.waitForFunction(() => document.querySelector('.ggc-viewer-page').getBoundingClientRect().height > 0);
+      assert.equal((await fits()).inside, true, 'fit page shows the whole first page');
+      await page.locator('[data-ggc-viewer-fit=width]').click(); assert.ok((await fits()).wide > 0.85, 'fit width');
+      await page.locator('.wb-rows button').nth(2).click();
+      assert.equal(await page.locator('#wb-t').innerText(), await page.locator('.wb-rows [aria-current] .t').innerText(), 'document title follows the list');
+      interactions.push('Work screens: one screen, first result, action bar never covers, captions and buttons keep their place, viewer fit');
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(url('dashboard')); await page.locator('[data-work-pane=secondary]').click(); await noOverflow();
       assert.equal(await page.getByText('이번 주 일정', { exact: true }).isVisible(), true);
       await page.screenshot({ path: path.join(out, 'dashboard-schedule-390.png') });
       await page.goto(url('examples-standalone') + '#explore');
       await page.locator('#work-q').fill('청년'); assert.match(await page.locator('[data-work-count]').innerText(), /2건/);
-      await page.locator('main.ggc-work-explore .ggc-work-record h2 a').first().click();
+      await page.locator('main.ggc-work-explore .ggc-work-list .title a').first().click();
       await page.getByRole('link', { name: '초안 작성 화면', exact: true }).click();
       await page.locator('main.ggc-work-wizard').waitFor({ state: 'visible' });
       assert.equal(await page.locator('main.ggc-work-wizard').isVisible(), true); await noOverflow();
@@ -166,7 +197,7 @@ const url = name => pathToFileURL(path.join(root, 'design/examples', name + '.ht
         assert.equal(await phonePage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0);
       }
       await phonePage.locator('#work-q').fill('청년');
-      await phonePage.locator('.ggc-work-record h2 a').first().tap();
+      await phonePage.locator('.ggc-work-list .title a').first().tap();
       assert.equal(await phonePage.locator('#bill-sheet').isVisible(), true);
       await phone.close();
       interactions.push('Touch device emulation: device viewport, standards mode, no overflow, standalone detail tap');

@@ -80,3 +80,7 @@ agent	AI 작업 상태 (생각 중 · 자료 찾는 중 · 쓰는 중 · 확인 
 # --- v4.1 (2026-10-26, ADR 0017 — 핵심만 화면에, 보조 정보는 한 번 눌러서) ---
 sheet	오른쪽 정보 서랍 (한 건의 부가 정보)	.ggc-modal--sheet	sheet	ADR 0017 · 모달(§19)의 변형 · shadcn sheet(side=right)	both	P1	있음	14
 toggletip	토글팁 (누르면 열리는 짧은 설명)	.ggc-toggletip .ggc-toggletip-body (--end)	popover	ADR 0017 · W3C APG disclosure · 툴팁(§33)의 휴대폰 대안	both	P1	있음	14
+shell-tight	업무 작업 셸 (머리 48 · 한 장 화면 · 휴대폰 3칸 메뉴)	.ggc-shell--work .ggc-gnb-now .ggc-shell-main--fill .ggc-fill	—	ADR 0018 · 셸(§9)의 변형	work	P0	있음	15
+toolbar	한 줄 도구 줄	.ggc-toolbar (--pane --foot) .ggc-btn--icon .ggc-table--lead	—	ADR 0018 · 주간 보고 · 자막 · 회의록	work	P0	있음	15
+lines	높이를 묶은 갱신 칸 (자막)	.ggc-lines	—	ADR 0018 · 실시간 자막 3줄	work	P1	있음	15
+stat-strip	요약 숫자 띠	.ggc-stat-strip	—	ADR 0018 · 통계 타일(§3)의 한 줄 대안	work	P1	있음	15

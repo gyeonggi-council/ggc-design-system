@@ -10,8 +10,9 @@ explore	찾고 고르는 목록 화면 (의안 목록)	work	Explore	design/examp
 learn-decide	읽고 결정하는 문서·수치 화면	work	Learn/Decide	design/examples/components-overlay.html	skills/ggc-design/references/archetypes.md	Learn / Decide
 configure	단계를 밟아 만드는 화면 (위저드)	work	Configure	design/examples/wizard.html	skills/ggc-design/references/archetypes.md	Configure
 converse	AI 와 대화하는 화면	work	Converse	design/examples/components-overlay.html	skills/ggc-design/references/archetypes.md	Converse
-operate	실시간 시청 · 반복 처리 작업대	work	Operate	design/examples/operate.html	skills/ggc-design/references/archetypes.md	Operate — 실시간 시청과 반복 처리 작업대 (v3.1 정본)
-workbench	목록 + 문서 두 칸 작업대 (긴 작업 진행)	work	Operate	design/examples/workbench.html	docs/components/split.md	
+operate	실시간 시청 (영상 · 자막)	work	Operate	design/examples/operate.html	skills/ggc-design/references/archetypes.md	Operate — 실시간 시청과 반복 처리 작업대 (v3.1 정본)
+process	반복 처리 (고르고 · 확인하고 · 실행)	work	Operate	design/examples/process.html	skills/ggc-design/references/archetypes.md	Operate — 실시간 시청과 반복 처리 작업대 (v3.1 정본)
+workbench	목록 + 문서 두 칸 작업대	work	Operate	design/examples/workbench.html	docs/components/split.md	
 login	QR 로그인 (전 시스템 공통 입구)	work	Login	design/examples/login.html	docs/components/qr-login.md	
 less	덜어내기 전/후 — 같은 화면 두 번	work	Explore	design/examples/less.html	docs/guides/less.md	
 public-main	대민 메인 (안내 · 통합검색 · 바로가기)	public	메인	design/examples/public/index.html	skills/ggc-design/references/public-patterns.md	메인

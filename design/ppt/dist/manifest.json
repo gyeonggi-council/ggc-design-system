@@ -1,6 +1,6 @@
 {
   "_": "생성물이다. design/ppt/build-ppt.py 가 만든다 — 직접 고치지 말 것.",
-  "sha256": "3208c1f4e1d350f9e9ad4dd0441d78a8052b7190f9c8fa2e10d2c667423290b6",
+  "sha256": "10968129d1f80e4fd8c6032b7e221b677c5a4316cd9278f6dd4a40bdf31f9040",
   "sources": [
     "design/ggc-tokens.css",
     "design/ppt/build-ppt.py",
