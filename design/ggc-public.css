@@ -1,6 +1,7 @@
 /* =============================================================================
- * ggc-public.css — 경기도의회 대민(공개) 셸 v4.0 (2026-11-07)
+ * ggc-public.css — 경기도의회 대민(공개) 셸 v4.1 (2026-12-23)
  *   v4.0(ADR 0016): 현재 메뉴 · 사이드 내비 현재 항목은 잉크(--ggc-accent)와 중립 선택 배경으로. 남색은 로고 · 링크 · 히어로 바탕 · 사이드 내비 머리에 남는다.
+ *   v4.1: 히어로를 가득 폭으로 둔 첫 화면(main 위 여백 0)에서 첫 구획 제목이 히어로 · 띠 알림에 붙던 것(0px) — 히어로 뒤 .inner 에 위 여백.
  *   v3.2(ADR 0014): ≤900 사이드 메뉴 숨김(전체메뉴로) · 전체메뉴 머리 굵기 600 · 메인 검색칸 높이 56 유지. 그 밖은 v2.0 그대로.
  * 전제: ggc-tokens.css v2.0 → ggc-components.css v2.0 → 이 파일 순으로 로드.
  *       문서 루트에 <html data-ggc-profile="public"> — 컨트롤·글자·밀도가 KRDS 치수가 된다.
@@ -271,6 +272,9 @@
   font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--ggc-text-strong);
 }
 .ggc-public h2.ggc-h2:first-child { margin-top: 0; }
+/* 히어로 뒤 본문 (v4.1) — 첫 화면은 main 의 위 여백을 0 으로 두고 히어로를 가득 폭으로 놓는다(public-patterns).
+   그러면 첫 구획 제목(위 규칙으로 margin-top 0)이 히어로 · 띠 알림 바로 밑에 붙었다. main 이 내려놓은 여백을 본문 컨테이너가 받는다 */
+.ggc-public-main > .ggc-hero ~ .inner { padding-top: var(--ggc-space-8); }
 
 /* 히어로 — 메인 첫 화면: 안내 문구 + 통합검색 + 바로가기 (KRDS 메인 검색 영역 성격) */
 .ggc-hero {
@@ -499,6 +503,7 @@
   html[data-ggc-menu-active] { overflow: hidden; }
 
   .ggc-public-main { padding: var(--ggc-space-6) 0 var(--ggc-space-8); }
+  .ggc-public-main > .ggc-hero ~ .inner { padding-top: var(--ggc-space-6); }
   .ggc-public-main--side { grid-template-columns: minmax(0, 1fr); gap: var(--ggc-space-5); }
   .ggc-side-nav { position: static; }
   /* v3.2(ADR 0014): 휴대폰에서는 사이드 메뉴를 숨기고 「전체메뉴」로 찾는다(KRDS side_navigation) — 첫 화면이 본문이다.

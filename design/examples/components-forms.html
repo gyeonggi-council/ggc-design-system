@@ -58,7 +58,7 @@
   </header>
 
   <div class="ggc-shell-body">
-    <nav class="ggc-lnb ggc-scroll" id="lnb" aria-label="예제 목록">
+    <nav class="ggc-lnb ggc-scroll" id="lnb" aria-label="예제 목록" data-ggc-lnb-collapse="hide">
       <div class="ggc-lnb-group">갤러리</div>
       <a class="ggc-lnb-item" href="index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-house"/></svg><span class="label">개요</span></a>
       <a class="ggc-lnb-item" href="tokens.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="label">토큰 · 팔레트</span></a>
@@ -85,7 +85,7 @@
         <div class="row">
           <div>
             <h1 class="ggc-page-title" id="page-title">폼 컨트롤</h1>
-            <p class="desc">ggc-components.css v4.0 · §16~17 · §24 · §27~28 · §32 · §45</p>
+            <p class="desc">ggc-components.css v4.1 · §16~17 · §24 · §27~28 · §32 · §45</p>
           </div>
         </div>
       </div>
@@ -194,7 +194,7 @@
       <section class="ex-section">
         <h2>칩 <span class="cls">.ggc-chip</span></h2>
         <p>Explore 화면의 <b>필터 스트립</b>에 쓴다. 안에 든 input 이 checkbox 면 다중 선택,
-          radio 면 단일 선택이다. 선택은 색 + 테두리 + <b>✓ 기호</b>로 표시한다.
+          radio 면 단일 선택이다. 선택은 색 + 테두리 + <b>체크 표시</b>로 알린다.
           결과 요약("총 N건")과 함께 둬야 필터가 무엇을 걸렀는지 보인다.</p>
         <div class="ex-demo" id="d-chip">
           <fieldset class="ggc-check-group" style="gap:var(--ggc-space-2)">
@@ -385,7 +385,7 @@
                 </ul>
                 <input type="hidden" name="attendees" value="김○○ 의원,이○○ 의원">
               </div>
-              <span class="hint">Space 로 토글 · 선택은 ✓ 와 왼쪽 띠로 표시</span>
+              <span class="hint">Space 로 토글 · 선택은 체크 표시와 왼쪽 띠로 알린다</span>
             </div>
           </div>
         </div>
@@ -439,7 +439,7 @@
   <footer class="ggc-footer">
     <div class="inner">
       각 마크업은 이 페이지가 <b>렌더된 DOM 에서 직접 읽은 것</b>이다 ·
-      정본 <code style="font-family:var(--ggc-font-mono)">design/ggc-components.css</code> v4.0
+      정본 <code style="font-family:var(--ggc-font-mono)">design/ggc-components.css</code> v4.1
     </div>
   </footer>
 </div>

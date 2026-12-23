@@ -150,7 +150,10 @@ skills/ggc-design/references/registry.md	reference	current	registry/**;registry.
 skills/ggc-design/references/reskin.md	reference	current	tools/sync-canon.py	-
 skills/ggc-design/references/verify.md	reference	current	design/check_design.py;tools/check-all.sh;tools/check-links.py;tools/check-registry.py;tools/check-knowledge.py	-
 docs/components/segmented.md	component	current	class:.ggc-segmented	ADR 0016
+docs/components/sheet.md	component	current	class:.ggc-modal--sheet	ADR 0017
+docs/components/toggletip.md	component	current	class:.ggc-toggletip	ADR 0017
 docs/components/avatar.md	component	current	class:.ggc-avatar;class:.ggc-avatar-row;class:.ggc-avatar-group	ADR 0016
 docs/components/agent.md	component	current	class:.ggc-agent;class:.ggc-agent-head;class:.ggc-agent-steps;class:.ggc-agent-sources	ADR 0016
 docs/decisions/0016-astryx-look-ink-accent.md	decision	current	-	-
+docs/decisions/0017-key-info-on-screen-details-on-demand.md	decision	current	-	-
 docs/migration/v3.2-to-v4.md	migration	current	-	ADR 0016
