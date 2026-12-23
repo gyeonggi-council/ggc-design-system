@@ -17,6 +17,9 @@
 | 브레드크럼 `.ggc-breadcrumb` | [breadcrumb.md](breadcrumb.md) | components-nav | 있음 |
 | 탭 `.ggc-tabs` | [tabs.md](tabs.md) | components-nav | 있음 |
 | 페이지네이션 `.ggc-pagination` | [pagination.md](pagination.md) | components-nav | 있음 |
+| 한 줄 도구 줄 `.ggc-toolbar` (아이콘 단추 · 이름 열이 넓은 표) | [toolbar.md](toolbar.md) | explore · workbench · process | 있음 (v4.1) |
+| 높이를 묶은 갱신 칸 `.ggc-lines` | [lines.md](lines.md) | operate | 있음 (v4.1) |
+| 업무 작업 셸 `.ggc-shell--work` (한 장 화면 `--fill`) | [shell.md](shell.md) | 업무 화면 전부 | 있음 (v4.1) |
 | 셀렉트 `.ggc-select` | [select.md](select.md) | [components-forms](../../design/examples/components-forms.html) | 있음 |
 | 체크박스 · 라디오 · 칩 `.ggc-check` `.ggc-radio` `.ggc-chip` | [check-radio.md](check-radio.md) | components-forms | 있음 |
 | 알림 `.ggc-alert` | [alert.md](alert.md) | [components-overlay](../../design/examples/components-overlay.html) | 있음 |
@@ -51,7 +54,7 @@
 | 타이포 스케일 · 아이콘 `.ggc-h1/h2/h3` `.ggc-icon` | [../guides/typography.md](../guides/typography.md) · [../guides/icons.md](../guides/icons.md) | tokens · 전 쪽 | 있음 (v3) |
 | QR 로그인 `.ggc-qr` | [qr-login.md](qr-login.md) | login | 있음 |
 | 진행 막대 (센 값이 있을 때만) `.ggc-progress` | [progress.md](progress.md) | [workbench](../../design/examples/workbench.html) · public/solo | 있음 (v3.2) |
-| 긴 작업 진행 (3초 넘는 시스템 작업) `.ggc-job` | [job.md](job.md) | workbench | 있음 (v3.2) |
+| 긴 작업 진행 (3초 넘는 시스템 작업) `.ggc-job` | [job.md](job.md) | workbench · components-overlay | 있음 (v3.2) |
 | 휴대폰 1인 링크 화면 (대민 셸 생략) `.ggc-solo` | [solo.md](solo.md) | public/solo | 있음 (v3.2) |
 | 서명 패드 `.ggc-signature` | [signature.md](signature.md) | public/solo | 있음 (v3.2) |
 | 문서 미리보기 틀 (렌더러는 서비스) `.ggc-viewer` | [viewer.md](viewer.md) | workbench | 있음 (v3.2) |

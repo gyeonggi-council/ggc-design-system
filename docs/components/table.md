@@ -33,6 +33,8 @@
 
 글자 `--ggc-table-font`, 셀 패딩 `--ggc-cell-pad` — 값은 프로필(업무 · 대민)이 정한다.
 
+이름이 긴 목록은 `.ggc-table--lead` 를 쓴다 — `.lead` 열이 남는 폭을 갖고 나머지는 글자만큼만 차지한다([toolbar.md](toolbar.md)). 잘린 이름은 `title` 로 전체를 준다.
+
 ## 규칙
 
 - `<caption class="ggc-sr">` 를 둔다 — 스크린리더가 표 이름을 읽는다. `<th scope>` 를 빼지 않는다.

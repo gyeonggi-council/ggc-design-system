@@ -3,8 +3,9 @@
 경기도의회 사무처의 업무 웹 서비스(의안·자막·주간보고·지식창고 등)가 **같은 모양, 같은 규칙**으로 화면을 만들도록 돕는 안내서다.
 색과 글꼴을 맞추는 것뿐 아니라, **지금 필요 없는 정보를 덜어내** 담당자가 할 일을 바로 찾게 하는 것이 목표다.
 
-- 현재 판: **v4.0** (2026-11-07) ⚠ — 화면의 **모양이 바뀌었다**(Meta 의 공개 디자인 시스템 Astryx 의 룩을 참고). 주 단추 · 체크 · 선택 표시가 의회 남색에서 **검은 잉크**로, 모서리는 조금 더 둥글게, 카드에는 옅은 선과 낮은 그림자. 남색은 로고 · 링크 · 포커스 테두리처럼 **기관을 알리는 자리**에 남는다. 글자 크기 · 간격은 그대로다. 서비스는 정본 파일을 **다시 복사**해야 한다.
-- 직전 판 v3.3 (2026-11-06) — 저장소가 사람과 AI 에게 같은 말로 설명되게 다시 짰다(AGENTS.md · CLI · 지식 기록). v3.2 (2026-10-24) — 화면 바탕을 흰색으로 바꾸고 칸은 선으로 나눴다(GitHub 처럼). 여러 서비스가 따로 만들던 부품 다섯을 공통으로 만들었다. v3.1 (2026-10-18) — 「덜어내기」 규칙.
+- 현재 판: **v4.1** (2026-12-23) ⚠ — **업무 화면이 짧아졌다.** 설명 문장 · 경로 줄 · 바닥 글을 빼고, 단추와 찾기를 한 줄에 모았다. 자세한 정보는 이름이나 ⓘ 를 누르면 열린다
+- 직전 판 v4.0 (2026-11-07) — 주 단추 · 체크 · 선택 표시를 의회 남색에서 **검은 잉크**로 바꾸고 모서리를 조금 더 둥글게 했다
+- 그 전 v3.3 (2026-11-06) — 저장소가 사람과 AI 에게 같은 말로 설명되게 다시 짰다(AGENTS.md · CLI · 지식 기록). v3.2 (2026-10-24) — 화면 바탕을 흰색으로 바꾸고 칸은 선으로 나눴다(GitHub 처럼). 여러 서비스가 따로 만들던 부품 다섯을 공통으로 만들었다. v3.1 (2026-10-18) — 「덜어내기」 규칙.
 - 이 문서의 앞부분은 디자인을 몰라도 읽을 수 있게 썼다. 개발자용 내용은 [아래](#여기부터-개발자용)에 있다.
 
 ## 한눈에 보기 — 같은 화면, 덜어내기 전과 후
@@ -32,6 +33,8 @@
 
 - 화면 예제 처음: <https://gyeonggi-council.github.io/ggc-design-system/design/examples/index.html>
 - 덜어내기 전/후 바꿔 보기: <https://gyeonggi-council.github.io/ggc-design-system/design/examples/less.html>
+- 의안 목록: <https://gyeonggi-council.github.io/ggc-design-system/design/examples/explore.html>
+- 목록과 문서를 함께 보는 화면: <https://gyeonggi-council.github.io/ggc-design-system/design/examples/workbench.html>
 - 실시간 회의 화면: <https://gyeonggi-council.github.io/ggc-design-system/design/examples/operate.html>
 
 업무망 PC 처럼 인터넷이 안 되는 곳에서는 아래처럼 파일로 연다.
@@ -40,7 +43,7 @@
 2. **여러 파일로 된 원래 예제**를 보려면 저장소 전체를 내려받아(초록색 **Code → Download ZIP**) 압축을 풀고 [`design/examples/index.html`](design/examples/index.html)을 연다. 설치할 것은 없다.
 3. GitHub 웹에서 HTML 파일을 그냥 누르면 화면이 아니라 글자(소스)로 보인다 — 위 두 방법 중 하나로 연다.
 
-볼 만한 쪽: **덜어내기 전/후**(`less.html`) · **실시간 회의**(`operate.html` — 영상 아래 자막, 연결이 끊겼을 때) · **의안 목록**(`explore.html`) · **QR 로그인**(`login.html`).
+볼 만한 쪽: **의안 목록**(`explore.html`) · **주간 보고**(`workbench.html` — 목록과 문서) · **실시간 회의**(`operate.html`) · **발언 영상 추출**(`process.html`) · **덜어내기 전/후**(`less.html`).
 예제의 이름·숫자·의안은 전부 가상이다.
 
 ## 화면을 만들 때 지키는 다섯 가지
@@ -93,7 +96,7 @@
 |---|---|---|
 | **기반** | 색 · 서체 · 타이포 스케일 · 간격 · 형태 · 포커스 · 셸 치수 · 두 프로필 | `design/ggc-tokens.css` · `ggc-fonts.css` · `ggc-icons.svg` |
 | **부품** | 인벤토리 `design/components.tsv` 의 행 하나가 부품 하나 — Tier 1 클래스 / Tier 2 shadcn 항목. 형제끼리의 계약은 [패밀리](docs/families/README.md) | `ggc-components.css` · `ggc-public.css` · `ggc-behaviors.js` / `registry/ggc/` |
-| **패턴** | 화면 틀 14종(업무 Archetype 6 · 대민 6 · 작업대 · 1인 링크) · 덜어내기 · 상태 보이기 | `design/templates.tsv` → 갤러리 + 처방 문서 |
+| **패턴** | 화면 틀 15종(업무 Archetype 6 · 대민 6 · 작업대 · 1인 링크) · 덜어내기 · 상태 보이기 | `design/templates.tsv` → 갤러리 + 처방 문서 |
 
 구조 · 경계 · 불변 조건 10: [docs/architecture/system.md](docs/architecture/system.md).
 
@@ -102,12 +105,14 @@
 ```bash
 python tools/ggc.py docs principles --dense   # 원칙 · 철칙          python tools/ggc.py component --list      # 부품 → 문서
 python tools/ggc.py docs tokens --dense       # 토큰 = 값 (실시간)   python tools/ggc.py component button --markup
-python tools/ggc.py docs profile --dense      # 대민이 덮어쓰는 치수  python tools/ggc.py template --list       # 화면 틀 14종
+python tools/ggc.py docs profile --dense      # 대민이 덮어쓰는 치수  python tools/ggc.py template --list       # 화면 틀 15종
 python tools/ggc.py specs --for <경로>        # 이 경로를 지배하는 기록 (또는 --diff origin/main)
 python tools/ggc.py check [<서비스>]           # 검사 — 없으면 저장소 전수
 ```
 
 표준 라이브러리만 쓴다 — 망분리 PC 에서도 돈다. 전체 목록은 `python tools/ggc.py help`.
+
+**v4.1 (2026-12-23)** ⚠ D1 — **업무 화면의 기본값**. 신설 `.ggc-shell--work`(상단 한 줄 · 한 장 화면 `--fill` · 휴대폰 세 칸 메뉴) · `.ggc-toolbar` · `.ggc-lines` · `.ggc-stat-strip` · 정보 서랍 `.ggc-modal--sheet` · 토글팁 `.ggc-toggletip` · 문서 맞춤 `data-fit` · 서명 패드 안정화. 토큰 값은 그대로(파일 바이트는 바뀜). 결정 [0017](docs/decisions/0017-key-info-on-screen-details-on-demand.md) · [0018](docs/decisions/0018-work-screen-defaults.md).
 
 **v4.0 (2026-11-07)** ⚠ D1 — **Astryx 식 모양 · 깊이 · 중립색 · 잉크 강조 · 부품 셋**. 신설 `--ggc-accent` 계열(주 강조는 잉크, 남색은 브랜드 자리에만) · 중립 램프 OKLCH 재생성 · 모서리 10/6/12 · 그림자 low/med/high · `.ggc-segmented` · `.ggc-avatar` · `.ggc-agent`(AI 작업 상태). 치수 · 상태색 · 서체 무변경. 이전 안내 [v3.2→v4.0](docs/migration/v3.2-to-v4.md) · [ADR 0016](docs/decisions/0016-astryx-look-ink-accent.md).
 **v3.3 (2026-11-06)** — 문서 · 도구만. CSS · 토큰 **무변경**(D1 재복사 불필요). `AGENTS.md` 정본 지시면 · CLI `tools/ggc.py` · 지식 기록 레지스트리 [`docs/records.tsv`](docs/records.tsv)(권위 current/draft/archived · 지배 범위 · 검사 K1~K6) · [패밀리 4종](docs/families/README.md) · [기여 절차 3종](docs/contributing/pull-requests.md) · PR 의도 템플릿 5종 · [vibe test](tools/vibe-test/README.md). 결정: [ADR 0015](docs/decisions/0015-one-system-for-humans-and-agents.md).
@@ -133,12 +138,13 @@ v2 소비자는 [docs/migration/v2-to-v3.md](docs/migration/v2-to-v3.md) 대로 
 | [`components-nav.html`](design/examples/components-nav.html) | GNB 제목부 · 페이지 헤더 · 브레드크럼 · 탭 · 페이지네이션 · 아코디언 · 메뉴 · 링크 · 목차 |
 | [`components-overlay.html`](design/examples/components-overlay.html) | 알림 · 토스트 · 모달 · 툴팁 · 스피너 · 스켈레톤 · 빈 상태 · 액션바 |
 | [`dashboard.html`](design/examples/dashboard.html) · [`explore.html`](design/examples/explore.html) · [`wizard.html`](design/examples/wizard.html) · [`login.html`](design/examples/login.html) | 실물 업무 화면 — Monitor · Explore(v3 신설) · Configure · QR 로그인 |
-| [`less.html`](design/examples/less.html) · [`operate.html`](design/examples/operate.html) | **v3.1** — 같은 화면의 덜어내기 전/후 · Operate(실시간 시청 · 반복 처리 작업대) |
-| [`workbench.html`](design/examples/workbench.html) · [`public/solo.html`](design/examples/public/solo.html) | **v3.2** — 두 칸 작업대(목록 + 한글 보기 + 긴 작업 진행) · 휴대폰 1인 링크 화면(서명 전체 화면 창) |
+| [`operate.html`](design/examples/operate.html) · [`process.html`](design/examples/process.html) | 실시간 시청(영상 · 지금 발언 · 지난 자막) · 반복 처리(고르고 · 확인하고 · 실행) |
+| [`less.html`](design/examples/less.html) | 같은 화면의 덜어내기 전/후 |
+| [`workbench.html`](design/examples/workbench.html) · [`public/solo.html`](design/examples/public/solo.html) | 두 칸 작업대(목록 + 문서, 한 장) · 휴대폰 1인 링크 화면(서명) |
 | [`public/index.html`](design/examples/public/index.html) 외 4쪽 | **대민 셸** — 마스트헤드 · 헤더 · 주 메뉴 · 공개 푸터 · 아이덴티파이어 (KRDS 패턴 + 기관 CI) |
 
 **파일 하나로 열고 싶으면** `design/examples/examples-standalone.html` 을 쓴다 —
-생성기에 등록된 업무 예제 전부(지금 12쪽)와 정본 CSS·JS·의회 마크·글꼴을 한 파일에 인라인한 **생성물**(약 1.4MB)이고
+생성기에 등록된 업무 예제 전부와 정본 CSS·JS·의회 마크·글꼴을 한 파일에 인라인한 **생성물**(약 1.4MB)이고
 **외부 요청이 0** 이라 망분리 환경과 오프라인에서도 그대로 뜬다. 링크로 공유할 때 쓴다.
 손으로 고치지 말 것 — `build-standalone.py` 가 정본에서 다시 만든다.
 
@@ -197,13 +203,13 @@ npx shadcn add @ggc/ggc-shell @ggc/ggc-page-head @ggc/ggc-data-table   # 사이�
 | 경로 | 무엇 |
 |---|---|
 | `design/ggc-tokens.css` | **토큰 정본 v4.0** — 색(브랜드 남색 · **강조 잉크** · 상태 · OKLCH 중립 램프)·서체·간격·형태(10/6/12 · 알약)·깊이(low/med/high)·포커스·셸·컨트롤 치수(shadcn 기본 밀도)·타이포 스케일·아이콘 치수 + 대민 프로필 블록(KRDS) |
-| `design/ggc-components.css` | 컴포넌트 v4.0 — 셸(경로부 · 아이콘 사이드바 · 접힘)·페이지 헤더(h1 본문)·카드·버튼·표·폼·위저드 … §45 세그먼트 · §46 아바타 · §47 AI 작업 상태 |
+| `design/ggc-components.css` | 컴포넌트 v4.1 — 셸(경로부 · 아이콘 사이드바 · 접힘)·페이지 헤더(h1 본문)·카드·버튼·표·폼·위저드 … §45 세그먼트 · §46 아바타 · §47 AI 작업 상태 |
 | `design/ggc-icons.svg` + `design/icons/lucide/` | **아이콘 정본 v3.0** — lucide 부분집합 90종 스프라이트(생성물, `build-icons.py`). 이모지 금지 |
 | `design/ppt/` | **대외 발표용 PPT 템플릿**(생성물 — 토큰에서 `build-ppt.py`) · 레이아웃 10종 · 샘플 12장 · [docs/guides/ppt.md](docs/guides/ppt.md) |
 | `design/ggc-fonts.css` + `design/fonts/` | **폰트 정본 v1.0** — @font-face 하나와 가변 woff2 하나. 두 파일을 같은 폴더에 나란히 두고 토큰보다 먼저 링크한다 |
 | `design/check_design.py` | **검사기** — `diff -q` 를 대체하는 6종 검사 |
 | `design/brand/` | 파비콘 세트 · 의회 마크 · stdlib 전용 생성기 · 배포 매핑표 |
-| **`design/examples/`** | **예제 갤러리 18쪽**(업무 13 + 대민 5) — 빌드 없이 열리는 실물. 여기부터 보면 된다 |
+| **`design/examples/`** | **예제 갤러리 19쪽**(업무 14 + 대민 5) — 빌드 없이 열리는 실물. 여기부터 보면 된다 |
 | `design/ggc-public.css` + `design/ggc-behaviors.js` | **대민 셸 v3.2**(마스트헤드·헤더·주 메뉴·공개 푸터·아이덴티파이어) · 공통 동작(탭·모달·drawer·대민 메뉴·토스트·드롭다운·파일·툴팁·리스트박스·목차) |
 | `design/components.tsv` · `design/templates.tsv` | **컴포넌트 인벤토리 정본** — 문서·DESIGN.md·레지스트리 lint 가 이 표를 읽는다 · **화면 틀 레지스트리**(v3.3) — `ggc template` 이 읽는다 |
 | `AGENTS.md` · `tools/ggc.py` | **정본 지시면**(사람 · 에이전트 공용) · **CLI** — 문서 · 토큰 · 부품 · 틀 · 검사 · 지배 기록 찾기 (v3.3) |

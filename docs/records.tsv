@@ -73,7 +73,7 @@ docs/components/public-footer.md	component	current	class:.ggc-footer--public	-
 docs/components/public-header.md	component	current	class:.ggc-header;class:.ggc-main-menu	ADR 0014
 docs/components/qr-login.md	component	current	class:.ggc-qr;class:.ggc-login	-
 docs/components/select.md	component	current	class:.ggc-select	-
-docs/components/shell.md	component	current	class:.ggc-shell;class:.ggc-gnb;class:.ggc-lnb;class:.ggc-lnb--icon;class:.ggc-utility-bar;class:.ggc-footer;class:.ggc-skip-link;class:.ggc-search;class:.ggc-drawer-backdrop	ADR 0010;ADR 0014
+docs/components/shell.md	component	current	class:.ggc-shell;class:.ggc-shell--work;class:.ggc-gnb-now;class:.ggc-gnb;class:.ggc-lnb;class:.ggc-lnb--icon;class:.ggc-utility-bar;class:.ggc-footer;class:.ggc-skip-link;class:.ggc-search;class:.ggc-drawer-backdrop	ADR 0010;ADR 0014
 docs/components/side-nav.md	component	current	class:.ggc-side-nav	-
 docs/components/sidebar.md	component	current	registry/ggc/blocks/ggc-shell/**;registry/ggc/ui/sidebar.tsx	ADR 0011
 docs/components/signature.md	component	current	class:.ggc-signature	ADR 0013
@@ -81,7 +81,7 @@ docs/components/skeleton.md	component	current	class:.ggc-skeleton	-
 docs/components/solo.md	component	current	class:.ggc-solo	ADR 0013
 docs/components/spinner.md	component	current	class:.ggc-spinner	-
 docs/components/split.md	component	current	class:.ggc-split	ADR 0013
-docs/components/stat.md	component	current	class:.ggc-stat;class:.ggc-stat-grid	-
+docs/components/stat.md	component	current	class:.ggc-stat;class:.ggc-stat-grid;class:.ggc-stat-strip	-
 docs/components/stepper.md	component	current	class:.ggc-wizard;class:.ggc-wizard-mini	-
 docs/components/structured-list.md	component	current	class:.ggc-structured-list	-
 docs/components/switch.md	component	current	class:.ggc-switch	-
@@ -156,4 +156,7 @@ docs/components/avatar.md	component	current	class:.ggc-avatar;class:.ggc-avatar-
 docs/components/agent.md	component	current	class:.ggc-agent;class:.ggc-agent-head;class:.ggc-agent-steps;class:.ggc-agent-sources	ADR 0016
 docs/decisions/0016-astryx-look-ink-accent.md	decision	current	-	-
 docs/decisions/0017-key-info-on-screen-details-on-demand.md	decision	current	-	-
+docs/decisions/0018-work-screen-defaults.md	decision	current	-	-
+docs/components/toolbar.md	component	current	class:.ggc-toolbar;class:.ggc-btn--icon	ADR 0018
+docs/components/lines.md	component	current	class:.ggc-lines	ADR 0018
 docs/migration/v3.2-to-v4.md	migration	current	-	ADR 0016

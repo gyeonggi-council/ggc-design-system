@@ -2,6 +2,10 @@
 
 의원·사무처가 쓰는 업무 화면의 뼈대(계약 §2). 대민 화면은 [public-shell.md](public-shell.md) — 섞지 않는다.
 
+
+**새 업무 화면은 업무 작업 셸 `.ggc-shell--work` 로 시작한다**([ADR 0018](../decisions/0018-work-screen-defaults.md)) — 상단 한 줄, 경로 줄 · 바닥 글 없음, 작업대와 실시간 화면은 한 장.
+마크업과 표는 [components/shell.md](../components/shell.md). 아래 구조는 그 바탕이 되는 기본 셸이고, 옛 화면이 쓴다.
+
 ## 구조 (위 → 아래)
 
 ```
@@ -67,7 +71,7 @@ GNB/LNB 는 `ggc-components.css` §9.
 | Learn/Decide | 단일 레코드 상세 + 결재 레일 | `--wide` · `1fr 320px` |
 | Configure | 스텝퍼 + **스티키 액션바** | `--wide` |
 | Converse | 대화 + 출처 패널 | `--split` |
-| Operate | 실시간 상태 + 로그 + 복구 액션 | `--wide` · `1fr 380px` |
+| Operate | 실시간 시청 · 목록 + 문서 · 반복 처리 | `--fill` 한 장 |
 
 슬롯 순서와 세 상태(빈·오류·로딩) 처방은 `skills/ggc-design/references/archetypes.md`. 실물: `dashboard.html`(Monitor) · `explore.html`(Explore) · `wizard.html`(Configure).
 

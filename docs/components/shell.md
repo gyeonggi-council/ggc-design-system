@@ -5,7 +5,38 @@ v3.0(ADR 0010): **브레드크럼은 GNB 경로부에, `<h1>` 은 본문 첫 줄
 v3.2.1(2026-10-25): **유틸리티 바(통합서비스 띠)는 기본 숨김**이다 — 마크업은 그대로 둔다(계약 §2).
 v3.2([ADR 0014](../decisions/0014-mobile-menu-right-and-shared-rules.md)): **메뉴 단추가 둘로 나뉜다.** PC(>900)는 GNB 맨 앞 접기 단추, 900 이하는 GNB 맨 끝 「전체메뉴」 → 오른쪽 서랍(대민 셸과 같은 자리 · 같은 말).
 
-## 마크업
+
+## 업무 작업 셸 — `.ggc-shell--work`
+
+**새 업무 화면은 이 셸로 시작한다**([ADR 0018](../decisions/0018-work-screen-defaults.md)). `.ggc-shell` 에 클래스 하나를 더한다. 더하지 않은 화면은 그대로다.
+
+```html
+<div class="ggc-shell ggc-shell--work">
+  <header class="ggc-gnb">
+    <a class="ggc-gnb-brand" href="/">…</a>
+    <strong class="ggc-gnb-now" aria-hidden="true">의안 목록</strong>   <!-- 휴대폰에서만 보이는 화면 이름 -->
+    <span class="ggc-gnb-spacer"></span>
+    …검색 · 알림…
+  </header>
+  <div class="ggc-shell-body">
+    <nav class="ggc-lnb ggc-scroll" aria-label="주 메뉴" data-ggc-lnb-collapse="hide">…</nav>
+    <main class="ggc-shell-main" id="main" aria-labelledby="page-title">
+      <div class="ggc-page-head"><div class="row">
+        <div class="lead"><h1 class="ggc-page-title" id="page-title">의안 목록</h1><span class="count" role="status">21건</span></div>
+        <div class="actions">…</div>
+      </div></div>
+```
+
+| 무엇 | 어떻게 |
+|---|---|
+| 상단 | 한 줄. 마크와 서비스 이름, 검색, 알림. **경로 줄 · 바닥 글이 없다** |
+| 제목 줄 | `.lead` 에 이름과 건수 · 범위를 한 줄로. 설명 문장은 두지 않는다 |
+| 한 장 화면 | `<main class="ggc-shell-main ggc-shell-main--fill">` — 화면은 움직이지 않고 칸 안에서만 스크롤한다. 작업대 · 실시간 화면. 자식은 `.ggc-toolbar`(위 · 아래)와 `.ggc-split` 또는 `.ggc-fill` |
+| 휴대폰 | 화면 이름이 상단 줄로 올라가고 h1 은 눈에서만 숨는다. 전체메뉴는 **세 칸 격자**로 한 화면에 든다 |
+
+`.ggc-gnb-now` 의 글자는 h1 과 같은 말이다. 화면을 옮길 때 함께 바꾼다.
+
+## 마크업 — 기본 셸
 
 ```html
 <a class="ggc-skip-link" href="#main">본문 바로가기</a>

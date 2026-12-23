@@ -31,6 +31,19 @@ Monitor 화면의 요약 숫자. **그 숫자로 무엇을 고르는지 말할 �
 
 타일은 모서리 `--ggc-radius-lg` · 여백 `--ggc-space-3` `--ggc-space-4`(휴대폰 `--ggc-space-3`). v3.2(ADR 0014)부터 `.ggc-work` 안팎이 같다.
 
+## 요약 숫자 띠 — `.ggc-stat-strip`
+
+숫자가 **목록으로 가는 문**일 때 쓴다. 타일 넷의 높이를 한 줄로 줄인다. 대시보드의 기본이다([ADR 0018](../decisions/0018-work-screen-defaults.md)).
+
+```html
+<div class="ggc-stat-strip">
+  <a href="…"><span class="label">접수</span><strong>147</strong></a>
+  <a href="…"><span class="label">계속심사</span><strong>21</strong><span class="note">기한 임박 4</span></a>
+</div>
+```
+
+`.note` 는 할 일이 바뀌는 숫자(임박 · 실패)에만 둔다. 숫자 자체가 볼 거리인 화면(현황판)은 위 타일을 쓴다.
+
 ## 규칙
 
 - 대시보드에 표를 넣지 않는다 — 그건 Explore 다. KPI 는 "처리할 건수" 를 말한다.

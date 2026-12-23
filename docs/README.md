@@ -30,7 +30,8 @@ python tools/ggc.py docs less --dense                       # 기록을 밀도 �
 
 ## 화면에 무엇을 둘지 — 먼저 덜어내기
 
-[guides/less.md](guides/less.md) — 정보는 쓰임이 확인될 때 보인다(v3.1, ADR 0012). 규칙 10개 · 사용자가 실제로 빼라고 한 군더더기 열 가지 · 제목 기본형/간결형 · 판정 목록.
+[guides/less.md](guides/less.md) — 정보마다 세 번 묻는다(가리면 판단이 달라지나 · 무엇을 보충하나 · 잠깐 보나 나란히 보나). 규칙 10개 · 군더더기 열 가지 · 판정 목록.
+업무 화면의 기본값(한 줄 · 한 장 · 제자리)은 [decisions/0018](decisions/0018-work-screen-defaults.md).
 같은 화면의 덜어내기 전/후는 갤러리 `design/examples/less.html`.
 
 ## 업무용인가 대민용인가

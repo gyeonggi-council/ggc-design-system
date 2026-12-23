@@ -50,7 +50,7 @@ python "$ROOT/tools/ggc.py" template --list           # 화면 틀 14종 → 갤
 ├─ ① 착지    — React/Next/Vite + Tailwind v4 인가?
 │               예 → Tier 2 레지스트리 (references/registry.md)
 │               아니오 (JSP · Jinja2 · FastAPI · 정적 HTML · Tailwind 없는 React) → Tier 1 CSS 복사 (references/porting.md)
-├─ ② 셸      — work: 유틸리티 바(기본 숨김) + GNB/LNB   public: 마스트헤드 + 헤더/주 메뉴 + 공개 푸터 (docs/guides/public-shell.md)
+├─ ② 셸      — work: `.ggc-shell--work` (상단 한 줄 + LNB · 경로 줄/바닥 글 없음)   public: 마스트헤드 + 헤더/주 메뉴 + 공개 푸터 (docs/guides/public-shell.md)
 ├─ ③ 화면    — 먼저 "누가 · 무엇을 하러 오나" 한 줄 → work: archetypes.md 6종   public: public-patterns.md 6종
 ├─ ③' 덜어내기 — 각 정보가 언제 필요한가 (docs/guides/less.md R1~R10 · 군더더기 10가지)   ← v3.1
 ├─ ④ 컴포넌트 — references/components.md 색인 → docs/components/<name>.md → 마크업은 갤러리 DOM 에서 복사
@@ -125,6 +125,9 @@ Tailwind 서비스는 `@theme { --color-brand: var(--ggc-primary); }` 처럼 **�
 
 ## 6. Phase 3 — 공통 셸
 
+> **새 업무 화면은 `.ggc-shell--work` 로 시작한다**(ADR 0018 · `docs/components/shell.md`). 갤러리에서 가장 가까운 화면 **하나**를 통째로 복사한다 —
+> 목록 `explore.html` · 목록+문서 `workbench.html` · 실시간 `operate.html` · 고르고 실행 `process.html` · 단계 입력 `wizard.html`. 예시에 없는 설명 줄을 더하지 않는다.
+
 - **work**: `.ggc-utility-bar` · `.ggc-badge` · `.ggc-footer` 는 토큰 파일에 들어 있어 복사하면 따라온다. 유틸리티 바는 기본 숨김이다(v3.2.1) — 마크업은 둔다. GNB/LNB 풀셸은
   `ggc-components.css` §9. 마크업은 `$ROOT/design/examples/dashboard.html` 에서 복사한다.
   휴대폰 메뉴는 **GNB 맨 끝 「전체메뉴」 → 오른쪽 서랍**이다(v3.2, ADR 0014 — 대민 셸과 같은 자리). `ggc-behaviors.js` 가 단추를 만들고, 옛 마크업이 맨 앞에 둔 단추는 맨 끝으로 옮긴다.
@@ -172,7 +175,7 @@ python "$ROOT/design/check_design.py" --gate <서비스경로> --aa=observe     
 - [ ] 정본 파일을 **복사**했다(손으로 옮겨 적지 않았다) · 폰트 2파일이 나란히 있고 토큰보다 먼저 링크된다
 - [ ] 로드 순서: fonts → tokens → components → (public) → 자기 스타일
 - [ ] 새 색을 만들지 않았다. 예외는 전부 `ggc-design-allow` 로 등록됐다
-- [ ] 셸이 붙었다 (work: 유틸리티바·GNB/LNB·푸터 / public: 마스트헤드·헤더·공개 푸터·아이덴티파이어)
+- [ ] 셸이 붙었다 (work: `.ggc-shell--work` GNB/LNB — 푸터 없음 / public: 마스트헤드·헤더·공개 푸터·아이덴티파이어)
 - [ ] 파비콘이 붙었다
 - [ ] 화면마다 "누가 · 무엇을 하러 오나"를 적고 패턴을 판정했다 · 쓰는 슬롯만 순서대로 · 빈 상태·오류·로딩 3종이 있다
 - [ ] 덜어내기 판정 목록(`docs/guides/less.md`)을 돌렸다 — 설명 줄·중복 정보·장식 숫자·상시 단계 막대가 없거나 그 쓰임을 적었다
