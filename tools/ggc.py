@@ -194,9 +194,10 @@ def component_record(row, recs, K):
     """인벤토리 행 → 그 Tier1 첫 클래스를 지배하는 current 기록."""
     classes = re.findall(r"\.ggc-[\w-]+", row[2])
     for cls in classes:
-        hits = [r for r, g in K.records_for("design/ggc-components.css", {cls}, recs) if r.kind in ("component", "guide")]
+        hits = [(r, g) for r, g in K.records_for("design/ggc-components.css", {cls}, recs) if r.kind in ("component", "guide")]
         if hits:
-            return hits[0]
+            # 클래스를 직접 가리키는 기록이 먼저 — 파일 전체를 다스리는 지침(접근성)이 목록에서 앞서도 밀리지 않게
+            return min(hits, key=lambda h: not h[1].startswith("class:"))[0]
     return None
 
 
