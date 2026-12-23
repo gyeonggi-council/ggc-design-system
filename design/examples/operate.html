@@ -3,72 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>실시간 회의 · Operate · 경기도의회 공통 디자인 시스템</title>
+<title>실시간 회의 · 경기도의회 공통 디자인 시스템</title>
 <link rel="icon" href="../brand/dist/favicon-32.png">
 <link rel="apple-touch-icon" href="../brand/dist/apple-touch-icon-180.png">
 <link rel="stylesheet" href="../ggc-tokens.css">
 <link rel="stylesheet" href="../ggc-components.css">
 <link rel="stylesheet" href="examples.css">
 <style>
-/* operate.html 전용 — 예시 시청 화면·작업대 틀(값은 전부 정본 토큰 var()) */
-.lx-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ggc-space-2); margin: var(--ggc-space-4) 0; }
-.lx-controls [aria-pressed="true"] { background: var(--ggc-primary-light); border-color: var(--ggc-primary); color: var(--ggc-primary-deep); }
-.lx-gap { flex: 1; }
-.op-screen { background: var(--ggc-surface); border: 1px solid var(--ggc-border-strong); border-radius: var(--ggc-radius-lg); overflow: hidden; display: flex; flex-direction: column; height: 560px; }
-.op-head { display: flex; align-items: center; gap: var(--ggc-space-2); padding: var(--ggc-space-2) var(--ggc-space-3); border-bottom: 1px solid var(--ggc-shell-border); min-width: 0; }
-.op-back { display: inline-flex; color: var(--ggc-text-muted); }
-.op-title { margin: 0; font-size: var(--ggc-text-md); font-weight: 700; color: var(--ggc-text-strong); white-space: nowrap; }
-.op-agenda { min-width: 0; max-width: 360px; }
-.op-agenda b { font-variant-numeric: tabular-nums; }
-.op-agenda-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; color: var(--ggc-text-muted); font-weight: 400; }
-.op-search { width: 220px; }
-.op-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--ggc-space-3); padding: var(--ggc-space-3); background: var(--ggc-bg); }
-.op-video { position: relative; background: var(--ggc-text-strong); border-radius: var(--ggc-radius); display: flex; align-items: center; justify-content: center; color: var(--ggc-text-faint); font-size: var(--ggc-text-sm); aspect-ratio: 16 / 9; align-self: start; }
-.op-sub { min-height: 0; display: flex; flex-direction: column; background: var(--ggc-surface); border: 1px solid var(--ggc-border); border-radius: var(--ggc-radius-lg); overflow: hidden; }
-.op-tabs { display: flex; align-items: center; gap: var(--ggc-space-2); padding: 0 var(--ggc-space-2); border-bottom: 1px solid var(--ggc-border-strong); }
+/* operate.html 전용(op-) — 값은 전부 정본 토큰 var() */
+.op-agenda { min-width: 0; }
+.op-agenda-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
+.op-search { width: calc(var(--ggc-space-11) * 3); }
+.op-body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.op-watch { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.op-video { flex: 1; min-height: 0; background: var(--ggc-text-strong); }
+.op-now { padding: var(--ggc-space-3) var(--ggc-space-4); font-size: var(--ggc-text-lg); font-weight: 600; color: var(--ggc-text-strong); }
+.op-conn { display: none; align-items: center; gap: var(--ggc-space-2); padding: var(--ggc-space-1) var(--ggc-space-4); background: var(--ggc-warning-tint); color: var(--ggc-warning); font-size: var(--ggc-text-sm); }
+.op-conn span { flex: 1; min-width: 0; }
+.op-body[data-conn="lost"] .op-conn { display: flex; }
+.op-log { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid var(--ggc-border); }
+.op-tabs { display: flex; align-items: center; gap: var(--ggc-space-2); padding: 0 var(--ggc-space-2); border-bottom: 1px solid var(--ggc-border); }
 .op-tabs .ggc-tablist { border-bottom: 0; }
 .op-tabs .ggc-tabs { flex: 1; min-width: 0; }
-.op-lines { flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0; }
-.op-lines li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--ggc-space-3); padding: var(--ggc-space-2) var(--ggc-space-3); border-top: 1px solid var(--ggc-hairline); }
-.op-lines li:first-child { border-top: 0; }
-.op-lines time, .op-now time { font-family: var(--ggc-font-mono); font-size: var(--ggc-text-xs); color: var(--ggc-text-subtle); padding-top: 3px; font-variant-numeric: tabular-nums; }
+.op-pane { flex: 1; min-height: 0; overflow-y: auto; }
+.op-lines { list-style: none; margin: 0; padding: 0; }
+.op-lines li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--ggc-space-3); padding: var(--ggc-space-2) var(--ggc-space-3); border-bottom: 1px solid var(--ggc-hairline); }
+.op-lines time { padding-top: 3px; font-size: var(--ggc-text-xs); color: var(--ggc-text-subtle); font-variant-numeric: tabular-nums; }
 .op-lines p { margin: 0; font-size: var(--ggc-text-base); line-height: 1.6; color: var(--ggc-text-body); }
-.op-now { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: var(--ggc-space-2); align-items: start; padding: var(--ggc-space-3); background: var(--ggc-primary-light); border-top: 1px solid var(--ggc-border); }
-.op-now p { grid-column: 1 / -1; margin: 0; font-size: var(--ggc-text-lg); font-weight: 700; line-height: 1.5; color: var(--ggc-text-strong); }
-.op-conn { display: none; align-items: center; gap: var(--ggc-space-2); padding: var(--ggc-space-2) var(--ggc-space-3); background: var(--ggc-warning-tint); color: var(--ggc-warning); font-size: var(--ggc-text-sm); border-top: 1px solid var(--ggc-border); }
-.op-conn span { flex: 1; min-width: 0; }
-.op-screen[data-conn="lost"] .op-conn { display: flex; }
 .op-agenda-list { margin: 0; padding-left: 1.4em; display: grid; gap: var(--ggc-space-2); }
-.op-notes { margin-top: var(--ggc-space-4); }
-.op-notes .ex-note { margin: 0; }
-.op-bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--ggc-space-4); background: var(--ggc-bg); border: 1px solid var(--ggc-border-strong); border-radius: var(--ggc-radius-lg); padding: var(--ggc-space-4); }
-.op-bench-list, .op-bench-work { display: flex; flex-direction: column; gap: var(--ggc-space-3); min-width: 0; }
-.op-bench-h { font-size: var(--ggc-text-sm); font-weight: 700; color: var(--ggc-text); }
-.op-bench-h small { font-weight: 400; color: var(--ggc-text-subtle); margin-left: var(--ggc-space-2); }
-.lx-rows { list-style: none; margin: 0; padding: 0; background: var(--ggc-surface); border: 1px solid var(--ggc-border); border-radius: var(--ggc-radius-lg); overflow: hidden; }
-.lx-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--ggc-space-2); align-items: center; padding: var(--ggc-space-3); border-top: 1px solid var(--ggc-hairline); }
-.lx-rows li:first-child { border-top: 0; }
-.lx-rows li.is-selected { background: var(--ggc-primary-light); box-shadow: inset 3px 0 0 var(--ggc-primary); }
-.lx-rows .t { font-size: var(--ggc-text-base); font-weight: 600; color: var(--ggc-text); min-width: 0; }
-.lx-rows .t small { display: block; font-weight: 400; }
-.op-dur { font-size: var(--ggc-text-xs); color: var(--ggc-text-subtle); font-variant-numeric: tabular-nums; }
-.op-fail { color: var(--ggc-danger); font-size: var(--ggc-text-xs); }
-.op-video--sm { max-width: 420px; width: 100%; }
-.op-cap { position: absolute; left: 8%; right: 8%; bottom: 8%; text-align: center; background: var(--ggc-text-strong); color: var(--ggc-surface); font-size: var(--ggc-text-xs); padding: 4px 8px; border-radius: var(--ggc-radius-sm); }
-.op-bench[data-cap="off"] .op-cap { display: none; }
-.op-bench-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--ggc-space-3); background: var(--ggc-surface); border: 1px solid var(--ggc-border); border-radius: var(--ggc-radius-lg); padding: var(--ggc-space-3); }
-.op-bench-form .ggc-field { width: 120px; margin: 0; }
 @media (max-width: 900px) {
-  .op-screen { height: 760px; }
+  .op-search { display: none; }
   .op-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .op-search, .op-agenda-t { display: none; }
-  .op-bench { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 480px) {
-  .op-body { padding: 0; gap: 0; background: var(--ggc-surface); }
-  .op-video { border-radius: 0; }
-  .op-sub { border: 0; border-radius: 0; }
-  .op-agenda > span:first-of-type { display: none; }
+  .op-video { flex: none; aspect-ratio: 16 / 9; }
+  .op-now { padding: var(--ggc-space-2) var(--ggc-space-3); font-size: var(--ggc-text-md); }
+  .op-log { border-left: 0; border-top: 1px solid var(--ggc-border); }
 }
 </style>
 </head>
@@ -78,7 +46,7 @@
 <!-- ggc-icons:end -->
 <a class="ggc-skip-link" href="#main">본문 바로가기</a>
 
-<div class="ggc-shell">
+<div class="ggc-shell ggc-shell--work">
 
   <div class="ggc-utility-bar">
     <div class="inner">
@@ -98,14 +66,11 @@
       <img src="../brand/dist/assembly-mark.png" alt="">
       <span class="ggc-gnb-title">
         <span class="org">경기도의회</span>
-        <span class="svc">회의 실시간 자막(예시)</span>
+        <span class="svc">회의 실시간 자막</span>
       </span>
     </a>
-    <div class="ggc-gnb-page">
-      <nav class="ggc-breadcrumb" aria-label="현재 경로">
-        <ol><li><a href="index.html">갤러리</a></li><li aria-current="page">실시간 회의 · Operate</li></ol>
-      </nav>
-    </div>
+    <strong class="ggc-gnb-now" aria-hidden="true">실시간 회의</strong>
+    <span class="ggc-gnb-spacer"></span>
     <div class="ggc-search">
       <svg class="ggc-icon" aria-hidden="true"><use href="#i-search"/></svg>
       <label for="q" class="ggc-sr">의안 · 조례 검색</label>
@@ -117,194 +82,101 @@
   </header>
 
   <div class="ggc-shell-body">
-    <nav class="ggc-lnb ggc-scroll" aria-label="예제 목록">
+    <nav class="ggc-lnb ggc-scroll" aria-label="예제 목록" data-ggc-lnb-collapse="hide">
       <div class="ggc-lnb-group">갤러리</div>
       <a class="ggc-lnb-item" href="index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-house"/></svg><span class="label">개요</span></a>
       <a class="ggc-lnb-item" href="tokens.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="label">토큰 · 팔레트</span></a>
       <a class="ggc-lnb-item" href="components.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-columns-3"/></svg><span class="label">컴포넌트 카탈로그</span></a>
       <a class="ggc-lnb-item" href="components-forms.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-square-check"/></svg><span class="label">폼 컨트롤</span></a>
       <a class="ggc-lnb-item" href="components-nav.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-list"/></svg><span class="label">내비게이션 · 탭</span></a>
-      <a class="ggc-lnb-item" href="components-overlay.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-message-square"/></svg><span class="label">오버레이 · 상태 · 본문</span></a>
+      <a class="ggc-lnb-item" href="components-overlay.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-message-square"/></svg><span class="label">오버레이 · 상태</span></a>
       <div class="ggc-lnb-divider"></div>
-      <div class="ggc-lnb-group">실물 화면</div>
-      <a class="ggc-lnb-item" href="dashboard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="label">대시보드 · Monitor</span></a>
-      <a class="ggc-lnb-item" href="explore.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-table-2"/></svg><span class="label">의안 목록 · Explore</span></a>
-      <a class="ggc-lnb-item" href="wizard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-file-text"/></svg><span class="label">위저드 · Configure</span></a>
-      <a class="ggc-lnb-item" href="login.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-qr-code"/></svg><span class="label">QR 로그인 · Entry</span></a>
-      <a class="ggc-lnb-item" href="less.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-eye-off"/></svg><span class="label">덜어내기 전/후 · Less</span></a>
-      <a class="ggc-lnb-item" href="operate.html" aria-current="page"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg><span class="label">실시간 회의 · Operate</span></a>
-      <a class="ggc-lnb-item" href="workbench.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-panel-left"/></svg><span class="label">두 칸 작업대 · Workbench</span></a>
-      <a class="ggc-lnb-item" href="public/solo.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-smartphone"/></svg><span class="label">휴대폰 링크 · Solo</span></a>
-      <a class="ggc-lnb-item" href="public/index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="label">대민 셸 · Public</span></a>
+      <div class="ggc-lnb-group">업무 화면</div>
+      <a class="ggc-lnb-item" href="dashboard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="label">대시보드</span></a>
+      <a class="ggc-lnb-item" href="explore.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-table-2"/></svg><span class="label">의안 목록</span></a>
+      <a class="ggc-lnb-item" href="workbench.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-panel-left"/></svg><span class="label">주간 보고</span></a>
+      <a class="ggc-lnb-item" href="operate.html" aria-current="page"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg><span class="label">실시간 회의</span></a>
+      <a class="ggc-lnb-item" href="process.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-download"/></svg><span class="label">영상 추출</span></a>
+      <a class="ggc-lnb-item" href="wizard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-file-text"/></svg><span class="label">조례 초안</span></a>
+      <a class="ggc-lnb-item" href="login.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-qr-code"/></svg><span class="label">QR 로그인</span></a>
+      <a class="ggc-lnb-item" href="less.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-eye-off"/></svg><span class="label">덜어내기</span></a>
+      <div class="ggc-lnb-divider"></div>
+      <div class="ggc-lnb-group">밖에서 여는 화면</div>
+      <a class="ggc-lnb-item" href="public/solo.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-smartphone"/></svg><span class="label">휴대폰 링크</span></a>
+      <a class="ggc-lnb-item" href="public/index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="label">대민 화면</span></a>
     </nav>
-    <main class="ggc-shell-main ggc-shell-main--wide" id="main" aria-labelledby="page-title">
-
-      <div class="ggc-page-head">
-        <div class="row">
-          <div>
-            <h1 class="ggc-page-title" id="page-title">실시간 회의 · Operate</h1>
-            <p class="desc">v3.1 정본 · ADR 0012 · 슬롯은 <code class="ex-inline">skills/ggc-design/references/archetypes.md</code></p>
+    <main class="ggc-shell-main ggc-shell-main--fill" id="main" aria-labelledby="page-title">
+      <div class="ggc-toolbar ggc-toolbar--pane">
+        <h1 class="ggc-page-title title" id="page-title">의회운영위원회</h1>
+        <span class="ggc-badge ggc-badge--rejected"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>방송 중</span>
+        <button class="ggc-btn ggc-btn--ghost ggc-btn--sm op-agenda" type="button" data-ggc-modal-open="#op-agenda-m"><b>제2항</b><span class="op-agenda-t">행정기구 설치 조례 일부개정조례안</span><svg class="ggc-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="end">
+          <div class="ggc-search op-search">
+            <svg class="ggc-icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <label for="op-q" class="ggc-sr">자막 검색</label>
+            <input id="op-q" type="search" placeholder="자막 검색">
           </div>
         </div>
       </div>
 
-      <div class="ex-note" style="margin-top:0">
-        <p><b>Operate 는 계속 변하는 것을 보거나 같은 처리를 되풀이하는 화면이다.</b> 원본 디자인에는 없었고,
-        회의 실시간 자막 서비스가 2026년 8~10월 담당자와 화면을 고치며 굳힌 배치를 정본으로 올렸다.
-        두 배치가 있다 — 종일 띄워 두고 읽는 <b>실시간 시청</b>, 고르고·설정하고·실행하는 <b>반복 처리 작업대</b>.
-        영상·자막·발언자는 전부 가상이다.</p>
+      <div class="ggc-fill op-body" id="op-screen" data-conn="ok">
+        <div class="op-watch">
+          <div class="op-video" role="img" aria-label="회의 영상"></div>
+          <!-- 연결이 끊기면 자막 자리에서 바로 안다 — 내용을 믿을 수 있는지에 영향을 주는 상태라 화면에 둔다 -->
+          <div class="op-conn" role="status"><svg class="ggc-icon" aria-hidden="true"><use href="#i-triangle-alert"/></svg><span>자막 연결이 끊겼습니다. 다시 연결하는 중입니다.</span><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">지금 다시 연결</button></div>
+          <div class="op-now">
+            <div class="ggc-lines" aria-label="지금 발언"><p>분장 사무 가운데 개인정보 처리 부분은 별도 조항으로 두는 것이 맞다고 봅니다.</p><p>위원장님, 이 부분은 집행부 의견을 먼저 듣겠습니다.</p></div>
+          </div>
+        </div>
+        <section class="op-log" aria-label="자막 기록">
+          <div class="op-tabs">
+            <div class="ggc-tabs"><div class="ggc-tablist" role="tablist" aria-label="자막 보기">
+              <button class="ggc-tab" role="tab" id="op-t1" aria-controls="op-p1" aria-selected="true" type="button">지난 자막</button>
+              <button class="ggc-tab" role="tab" id="op-t2" aria-controls="op-p2" aria-selected="false" tabindex="-1" type="button">요구자료 <span class="count">2</span></button>
+            </div></div>
+            <details class="ggc-menu ggc-menu--end">
+              <summary class="ggc-btn ggc-btn--ghost ggc-btn--sm ggc-btn--icon" aria-label="자막 도구"><svg class="ggc-icon" aria-hidden="true"><use href="#i-ellipsis"/></svg></summary>
+              <ul class="list" role="menu" aria-label="자막 도구">
+                <li role="none"><button role="menuitem" type="button">관심 키워드</button></li>
+                <li role="none"><button role="menuitem" type="button">자막 내려받기</button></li>
+                <li role="none"><button role="menuitem" type="button">글자 크기</button></li>
+              </ul>
+            </details>
+          </div>
+          <div class="op-pane ggc-scroll" role="tabpanel" id="op-p1" aria-labelledby="op-t1"><ol class="op-lines">
+            <li><time>10:20:12</time><p>회의를 다시 시작하겠습니다.</p></li>
+            <li><time>10:20:31</time><p>의사일정 제1항은 가결되었음을 선포합니다.</p></li>
+            <li><time>10:21:08</time><p>다음은 의사일정 제2항 행정기구 설치 조례 일부개정조례안을 상정합니다.</p></li>
+            <li><time>10:21:19</time><p>제안설명은 소관 국장께서 해 주시기 바랍니다.</p></li>
+            <li><time>10:21:31</time><p>이번 개정안은 정보화 업무를 맡는 부서의 명칭과 분장 사무를 정비하려는 것입니다.</p></li>
+            <li><time>10:21:52</time><p>지난 회의에서 요구한 자료를 아직 받지 못했습니다. 다음 회의 전까지 제출해 주시기 바랍니다.</p></li>
+          </ol></div>
+          <div class="op-pane ggc-scroll" role="tabpanel" id="op-p2" aria-labelledby="op-t2" hidden><ol class="op-lines">
+            <li><time>10:21:52</time><p>지난 회의에서 요구한 자료</p></li>
+            <li><time>10:14:05</time><p>최근 3년 부서별 정원 변동 현황</p></li>
+          </ol></div>
+        </section>
       </div>
 
-      <section class="ex-section">
-        <h2>실시간 시청</h2>
-        <p>영상 바로 아래가 자막이다. 보조 기능은 탭으로 같은 자리를 나눠 쓰고, 새 알림은 탭의 건수로 알린다. 자막 위아래에 띠를 새로 만들지 않는다(띠 하나 = 자막 3~4줄).
-        연결이 정상이면 상태 줄은 보이지 않는다 — 아래 단추로 끊긴 상태를 바꿔 볼 수 있다.</p>
-
-        <div class="lx-controls" role="group" aria-label="연결 상태 바꾸기">
-          <button class="ggc-btn ggc-btn--secondary" type="button" data-op-conn="ok" aria-pressed="true">연결 정상</button>
-          <button class="ggc-btn ggc-btn--secondary" type="button" data-op-conn="lost" aria-pressed="false">연결 끊김</button>
-        </div>
-
-        <div class="op-screen" id="op-screen" data-conn="ok" aria-label="예시 실시간 시청 화면">
-          <div class="op-head">
-            <a class="op-back" href="#op-screen" aria-label="채널 목록"><svg class="ggc-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
-            <h3 class="op-title">의회운영위원회</h3>
-            <span class="ggc-badge ggc-badge--rejected op-live"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>방송 중</span>
-            <button class="ggc-btn ggc-btn--secondary ggc-btn--sm op-agenda" type="button" data-ggc-modal-open="#op-agenda-m">
-              <svg class="ggc-icon" aria-hidden="true"><use href="#i-list"/></svg><span>의사일정</span><b>2</b><span class="op-agenda-t">행정기구 설치 조례 일부개정조례안</span>
-            </button>
-            <span class="lx-gap"></span>
-            <div class="ggc-search op-search">
-              <svg class="ggc-icon" aria-hidden="true"><use href="#i-search"/></svg>
-              <label for="op-q" class="ggc-sr">자막 검색</label>
-              <input id="op-q" type="search" placeholder="자막 검색">
-            </div>
-          </div>
-          <div class="op-body">
-            <div class="op-video" role="img" aria-label="회의 영상(예시)">
-              <span>회의 영상</span>
-            </div>
-            <div class="op-sub">
-              <div class="op-tabs">
-                <div class="ggc-tabs"><div class="ggc-tablist" role="tablist" aria-label="자막 보기">
-                  <button class="ggc-tab" role="tab" aria-selected="true" type="button">자막 <span class="count">40</span></button>
-                  <button class="ggc-tab" role="tab" aria-selected="false" tabindex="-1" type="button">검색결과</button>
-                  <button class="ggc-tab" role="tab" aria-selected="false" tabindex="-1" type="button">요구자료 <span class="count">2</span></button>
-                </div></div>
-                <details class="ggc-menu ggc-menu--end">
-                  <summary class="ggc-btn ggc-btn--ghost ggc-btn--sm"><svg class="ggc-icon" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>자막 도구</summary>
-                  <ul class="list" role="menu" aria-label="자막 도구">
-                    <li role="none"><button role="menuitem" type="button">관심 키워드 설정</button></li>
-                    <li role="none"><button role="menuitem" type="button">지금까지 자막 받기</button></li>
-                    <li role="none"><button role="menuitem" type="button">글자 크기</button></li>
-                  </ul>
-                </details>
-              </div>
-              <ol class="op-lines ggc-scroll" aria-label="자막">
-                <li><time>10:21:08</time><p>다음은 의사일정 제2항 행정기구 설치 조례 일부개정조례안을 상정합니다.</p></li>
-                <li><time>10:21:19</time><p>제안설명은 소관 국장께서 해 주시기 바랍니다.</p></li>
-                <li><time>10:21:31</time><p>이번 개정안은 정보화 업무를 맡는 부서의 명칭과 분장 사무를 정비하려는 것입니다.</p></li>
-                <li><time>10:21:52</time><p>지난 회의에서 요구한 자료를 아직 받지 못했습니다. 다음 회의 전까지 제출해 주시기 바랍니다.</p></li>
-              </ol>
-              <div class="op-now">
-                <span class="ggc-badge ggc-badge--rejected"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>지금 발언</span>
-                <time>10:22:04</time>
-                <p>분장 사무 가운데 개인정보 처리 부분은 별도 조항으로 두는 것이 맞다고 봅니다.</p>
-              </div>
-              <div class="op-conn" role="status">
-                <svg class="ggc-icon" aria-hidden="true"><use href="#i-triangle-alert"/></svg>
-                <span>자막 연결이 끊겼습니다 — 마지막 자막 10:22:04. 다시 연결하는 중입니다.</span>
-                <button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">지금 다시 연결</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <dialog class="ggc-modal" id="op-agenda-m" aria-labelledby="op-agenda-mt">
-          <div class="head"><h2 class="title" id="op-agenda-mt">의사일정</h2>
-            <button class="close" type="button" data-ggc-modal-close aria-label="닫기"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-          <div class="body">
-            <ol class="op-agenda-list">
-              <li>회의록 서명 의원 선출</li>
-              <li aria-current="true"><b>행정기구 설치 조례 일부개정조례안</b> <span class="ggc-badge ggc-badge--session">지금</span></li>
-              <li>사무처 정원 조례 일부개정조례안</li>
-              <li>업무보고 청취</li>
-            </ol>
-          </div>
-          <div class="foot"><button class="ggc-btn ggc-btn--secondary" type="button" data-ggc-modal-close>닫기</button></div>
-        </dialog>
-
-        <div class="ex-grid op-notes">
-          <div class="ex-note"><p><b>한 줄 머리.</b> 지금 안건은 머리에 늘 보이고, 전체 일정은 단추 → 창. 좁아지면 안건 제목부터 줄어들고 단추는 눌리지 않는다.</p></div>
-          <div class="ex-note"><p><b>시각은 하나.</b> 실시간은 실제 시각, 지난 영상은 영상 시각. 누르면 그 자리로 간다.</p></div>
-          <div class="ex-note"><p><b>넣지 않은 것.</b> 영상 위 자막·시계 · 영상 크기/접기 단추 · 운영 로그 · 근거 없는 발언자 이름 · 휴대폰의 내보내기·요약.</p></div>
-        </div>
-      </section>
-
-      <section class="ex-section">
-        <h2>반복 처리 작업대</h2>
-        <p>대상을 고르고 → 미리 보고 → 설정하고 → 실행하고 → 결과를 받는 일을 되풀이한다(예: 의원 발언 영상 추출).
-        <b>담당자 모니터 한 장에 목록과 「추출하기」가 함께 보여야 한다</b> — 그래서 영상 미리보기를 줄였다. 결과에 영향을 주는 선택(자막 입히기)은 미리보기에서 바로 보인다.</p>
-
-        <div class="op-bench" aria-label="예시 반복 처리 작업대">
-          <div class="op-bench-list">
-            <div class="op-bench-h">발언 <small>제393회 의회운영위원회 제2차</small></div>
-            <ul class="lx-rows" aria-label="발언 목록">
-              <li class="is-selected"><div class="t">이○○ 의원 · 정보화 부서 분장 사무</div><span class="op-dur">10:21:52 · 1분 12초</span></li>
-              <li><div class="t">김○○ 의원 · 개인정보 처리 조항</div><span class="op-dur">10:24:10 · 2분 03초</span></li>
-              <li><div class="t">박○○ 의원 · 정원 조정 근거</div><span class="op-dur">10:31:45 · 0분 48초</span></li>
-              <li><div class="t">이○○ 의원 · 자료 제출 요구</div><span class="op-dur">10:40:02 · 1분 30초</span></li>
-            </ul>
-          </div>
-          <div class="op-bench-work">
-            <div class="op-video op-video--sm" role="img" aria-label="미리보기(예시)">
-              <span>미리보기</span>
-              <span class="op-cap" id="op-cap">정보화 업무를 맡는 부서의 분장 사무를 정비해야 합니다</span>
-            </div>
-            <div class="op-bench-form">
-              <div class="ggc-field"><label for="op-s">시작</label><input id="op-s" value="10:21:52"></div>
-              <div class="ggc-field"><label for="op-e">끝</label><input id="op-e" value="10:23:04"></div>
-              <label class="ggc-check"><input type="checkbox" id="op-capon" checked><span class="box"></span><span class="text">영상에 자막 입히기</span></label>
-              <button class="ggc-btn ggc-btn--primary" type="button"><svg class="ggc-icon" aria-hidden="true"><use href="#i-download"/></svg>추출하기</button>
-            </div>
-            <div class="op-bench-h">추출 기록</div>
-            <ul class="lx-rows" aria-label="추출 기록">
-              <li><div class="t">이○○ 의원 · 정보화 부서 분장 사무 <small class="op-dur">자막 입힘</small></div><span class="ggc-badge ggc-badge--approved"><svg class="ggc-icon" aria-hidden="true"><use href="#i-check"/></svg>완료</span></li>
-              <li><div class="t">김○○ 의원 · 개인정보 처리 조항</div><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>추출 중</span></li>
-              <li><div class="t">박○○ 의원 · 정원 조정 근거 <small class="op-fail">영상 서버가 응답하지 않았습니다 — 잠시 뒤 다시 시도</small></div><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button"><svg class="ggc-icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg>다시 시도</button></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
+      <dialog class="ggc-modal" id="op-agenda-m" aria-labelledby="op-agenda-mt">
+        <div class="head"><h2 class="title" id="op-agenda-mt">의사일정</h2><button class="close" type="button" data-ggc-modal-close aria-label="닫기"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="body"><ol class="op-agenda-list">
+          <li>회의록 서명 의원 선출</li>
+          <li aria-current="true"><b>행정기구 설치 조례 일부개정조례안</b> <span class="ggc-badge ggc-badge--session">지금</span></li>
+          <li>사무처 정원 조례 일부개정조례안</li>
+          <li>업무보고 청취</li>
+        </ol></div>
+      </dialog>
     </main>
   </div>
 
-  <footer class="ggc-footer">
-    <div class="inner">
-      예시 데이터다 · 의안명 · 숫자 · 이름은 전부 가상 ·
-      정본 <code style="font-family:var(--ggc-font-mono)">design/ggc-components.css</code> v4.0
-    </div>
-  </footer>
 </div>
 
 <script src="../ggc-behaviors.js"></script>
 <script src="examples.js"></script>
 <script>
-/* operate.html — 연결 상태 바꾸기 · 자막 입히기 미리보기. 상태는 data-* 하나씩이다 */
-(function () {
-  var screen = document.getElementById('op-screen');
-  var btns = document.querySelectorAll('[data-op-conn]');
-  btns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      screen.setAttribute('data-conn', b.getAttribute('data-op-conn'));
-      btns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-    });
-  });
-  var bench = document.querySelector('.op-bench');
-  var cap = document.getElementById('op-capon');
-  cap.addEventListener('change', function () { bench.setAttribute('data-cap', cap.checked ? 'on' : 'off'); });
-})();
+/* ?state=lost 로 열면 연결이 끊긴 모습 — 화면에는 시험 단추를 두지 않는다 */
+if (new URLSearchParams(location.search).get('state') === 'lost') document.getElementById('op-screen').setAttribute('data-conn', 'lost');
 </script>
 </body>
 </html>

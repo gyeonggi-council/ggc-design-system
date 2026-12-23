@@ -92,7 +92,7 @@
 <!-- ggc-icons:end -->
 <a class="ggc-skip-link" href="#main">본문 바로가기</a>
 
-<div class="ggc-shell">
+<div class="ggc-shell ggc-shell--work">
 
   <div class="ggc-utility-bar">
     <div class="inner">
@@ -115,11 +115,8 @@
         <span class="svc">주간 보고(예시)</span>
       </span>
     </a>
-    <div class="ggc-gnb-page">
-      <nav class="ggc-breadcrumb" aria-label="현재 경로">
-        <ol><li><a href="index.html">갤러리</a></li><li aria-current="page">덜어내기 전/후</li></ol>
-      </nav>
-    </div>
+    <strong class="ggc-gnb-now" aria-hidden="true">덜어내기</strong>
+    <span class="ggc-gnb-spacer"></span>
     <div class="ggc-search">
       <svg class="ggc-icon" aria-hidden="true"><use href="#i-search"/></svg>
       <label for="q" class="ggc-sr">의안 · 조례 검색</label>
@@ -131,25 +128,28 @@
   </header>
 
   <div class="ggc-shell-body">
-    <nav class="ggc-lnb ggc-scroll" aria-label="예제 목록">
+    <nav class="ggc-lnb ggc-scroll" aria-label="예제 목록" data-ggc-lnb-collapse="hide">
       <div class="ggc-lnb-group">갤러리</div>
       <a class="ggc-lnb-item" href="index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-house"/></svg><span class="label">개요</span></a>
       <a class="ggc-lnb-item" href="tokens.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="label">토큰 · 팔레트</span></a>
       <a class="ggc-lnb-item" href="components.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-columns-3"/></svg><span class="label">컴포넌트 카탈로그</span></a>
       <a class="ggc-lnb-item" href="components-forms.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-square-check"/></svg><span class="label">폼 컨트롤</span></a>
       <a class="ggc-lnb-item" href="components-nav.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-list"/></svg><span class="label">내비게이션 · 탭</span></a>
-      <a class="ggc-lnb-item" href="components-overlay.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-message-square"/></svg><span class="label">오버레이 · 상태 · 본문</span></a>
+      <a class="ggc-lnb-item" href="components-overlay.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-message-square"/></svg><span class="label">오버레이 · 상태</span></a>
       <div class="ggc-lnb-divider"></div>
-      <div class="ggc-lnb-group">실물 화면</div>
-      <a class="ggc-lnb-item" href="dashboard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="label">대시보드 · Monitor</span></a>
-      <a class="ggc-lnb-item" href="explore.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-table-2"/></svg><span class="label">의안 목록 · Explore</span></a>
-      <a class="ggc-lnb-item" href="wizard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-file-text"/></svg><span class="label">위저드 · Configure</span></a>
-      <a class="ggc-lnb-item" href="login.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-qr-code"/></svg><span class="label">QR 로그인 · Entry</span></a>
-      <a class="ggc-lnb-item" href="less.html" aria-current="page"><svg class="ggc-icon" aria-hidden="true"><use href="#i-eye-off"/></svg><span class="label">덜어내기 전/후 · Less</span></a>
-      <a class="ggc-lnb-item" href="operate.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg><span class="label">실시간 회의 · Operate</span></a>
-      <a class="ggc-lnb-item" href="workbench.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-panel-left"/></svg><span class="label">두 칸 작업대 · Workbench</span></a>
-      <a class="ggc-lnb-item" href="public/solo.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-smartphone"/></svg><span class="label">휴대폰 링크 · Solo</span></a>
-      <a class="ggc-lnb-item" href="public/index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="label">대민 셸 · Public</span></a>
+      <div class="ggc-lnb-group">업무 화면</div>
+      <a class="ggc-lnb-item" href="dashboard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="label">대시보드</span></a>
+      <a class="ggc-lnb-item" href="explore.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-table-2"/></svg><span class="label">의안 목록</span></a>
+      <a class="ggc-lnb-item" href="workbench.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-panel-left"/></svg><span class="label">주간 보고</span></a>
+      <a class="ggc-lnb-item" href="operate.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg><span class="label">실시간 회의</span></a>
+      <a class="ggc-lnb-item" href="process.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-download"/></svg><span class="label">영상 추출</span></a>
+      <a class="ggc-lnb-item" href="wizard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-file-text"/></svg><span class="label">조례 초안</span></a>
+      <a class="ggc-lnb-item" href="login.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-qr-code"/></svg><span class="label">QR 로그인</span></a>
+      <a class="ggc-lnb-item" href="less.html" aria-current="page"><svg class="ggc-icon" aria-hidden="true"><use href="#i-eye-off"/></svg><span class="label">덜어내기</span></a>
+      <div class="ggc-lnb-divider"></div>
+      <div class="ggc-lnb-group">밖에서 여는 화면</div>
+      <a class="ggc-lnb-item" href="public/solo.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-smartphone"/></svg><span class="label">휴대폰 링크</span></a>
+      <a class="ggc-lnb-item" href="public/index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="label">대민 화면</span></a>
     </nav>
     <main class="ggc-shell-main ggc-shell-main--wide" id="main" aria-labelledby="page-title">
 
@@ -157,15 +157,12 @@
         <div class="row">
           <div>
             <h1 class="ggc-page-title" id="page-title">덜어내기 전/후</h1>
-            <p class="desc">v3.1 · ADR 0012 · 규칙은 <code class="ex-inline">docs/guides/less.md</code></p>
           </div>
         </div>
       </div>
 
       <div class="ex-note" style="margin-top:0">
-        <p><b>같은 자료로 같은 일을 하는 화면 하나를 두 번 그렸다.</b> 「전」은 실제 서비스에서 사용자가 빼라고 한 것들을 모아 다시 만든 예시다(운영 화면 캡처가 아니다).
-        「후」는 같은 일을 하되 <b>각 정보가 필요한 때에만</b> 보이게 했다. 단추와 동작은 그대로 두고 자리만 옮겼다(옮긴 곳은 아래 표). 이 예시의 단추·손잡이는 모양만 있고 실제로 동작하지 않는다.
-        아래 단추로 바꿔 보고, 「뺀 자리 번호」를 켜면 무엇을 왜 옮겼는지 표의 번호와 맞춰 볼 수 있다. 자료는 전부 가상이다.</p>
+        <p>「전」은 실제 서비스에서 사용자가 빼라고 한 것을 한 화면에 모아 다시 만든 예시다. 단추는 모양만 있다.</p>
       </div>
 
       <div class="lx-controls" role="group" aria-label="보기 바꾸기">
@@ -354,22 +351,21 @@
 
       <section class="ex-section">
         <h2>무엇을 어디로 옮겼나</h2>
-        <p>「뺀 자리 번호 보기」를 켜면 「전」 화면에 번호가 붙는다. 「후」에서 사라진 정보는 <b>지운 것이 아니라 필요한 때·한 곳으로 옮긴 것</b>이다.
-        규칙 번호(R)는 <code class="ex-inline">docs/guides/less.md</code>.</p>
+        <p>「뺀 자리 번호 보기」를 켜면 「전」 화면에 번호가 붙는다. 지운 것이 아니라 필요한 때 · 한 곳으로 옮겼다.</p>
         <div class="ggc-card" style="overflow-x:auto">
         <table class="ggc-table">
           <thead><tr><th scope="col">#</th><th scope="col">「전」에 있던 것</th><th scope="col">「후」</th><th scope="col">규칙</th></tr></thead>
           <tbody>
-            <tr><td class="num">1</td><td>큰 제목 + 설명 문장("이번 주 보고를 작성하고 제출합니다 …")</td><td>제목은 화면 낭독기만 읽는다(간결형). 왼쪽 메뉴의 현재 항목이 화면 이름을 말해 준다. 설명은 없앴다</td><td>R2 · R5 · R6</td></tr>
+            <tr><td class="num">1</td><td>큰 제목 + 설명 문장("이번 주 보고를 작성하고 제출합니다 …")</td><td>왼쪽 메뉴가 화면 이름을 말해 준다. 설명은 없앴다</td><td>R2 · R5 · R6</td></tr>
             <tr><td class="num">2</td><td>목록 머리 「이번 주 내 보고 · 3건 · 제출할 보고가 3건 남았습니다」</td><td>건수는 탭 「이번 주 3」 한 곳</td><td>R3</td></tr>
             <tr><td class="num">3</td><td>처리 단계 막대(서식 받기 → 작성 → 올리기 → 제출)</td><td>상태 배지 「작성 중」 하나 + 지금 할 일 단추 「3건 제출하기」</td><td>R4</td></tr>
-            <tr><td class="num">4</td><td>마감을 알리는 상시 띠</td><td>목록 위 한 곳에 짧게(임박할 때만 강조하는 것도 된다)</td><td>R2 · R3</td></tr>
-            <tr><td class="num">5</td><td>목록 줄마다 같은 주차·기간·파일 수·「다음 · 제출하기」</td><td>주차·기간은 모든 줄에 같아 목록 위 한 곳으로 올렸다. 파일 수와 「다음 · 제출하기」는 「3건 제출하기」 단추가 대신 말한다. 줄에는 제목과 상태만</td><td>R3</td></tr>
-            <tr><td class="num">6</td><td>보기 칸 머리에 목록과 같은 부가정보 + 긴 설명</td><td>제목 / 상태 · 저장 상태 · 단추 한 줄로 줄였다(고른 보고가 무엇인지는 남긴다). 드문 동작(임시 저장 · 행사 등록)은 ⋯ 안</td><td>R3 · R7</td></tr>
+            <tr><td class="num">4</td><td>마감을 알리는 상시 띠</td><td>목록 위 한 곳에 짧게</td><td>R2 · R3</td></tr>
+            <tr><td class="num">5</td><td>목록 줄마다 같은 주차·기간·파일 수·「다음 · 제출하기」</td><td>목록 위 한 곳. 줄에는 제목과 상태만</td><td>R3</td></tr>
+            <tr><td class="num">6</td><td>보기 칸 머리에 목록과 같은 부가정보 + 긴 설명</td><td>제목 · 상태 · 저장 상태 · 단추를 한 줄로. 드문 동작은 ⋯ 안</td><td>R3 · R7</td></tr>
             <tr><td class="num">7</td><td>두 줄로 흩어진 단추와 설명</td><td>탭과 같은 한 줄. 주 단추는 「3건 제출하기」 하나</td><td>R1 · R7</td></tr>
-            <tr><td class="num">8</td><td>늘 펼쳐진 끌어 놓기 영역</td><td>「한글 파일 올리기」 단추 → 창. 끝나면 원래 화면</td><td>R7</td></tr>
-            <tr><td class="num">9</td><td>메뉴 옆 숫자와 과별 제출 현황(작성자에게는 쓸 일이 없다)</td><td>메뉴만. 과별 현황은 그 숫자를 쓰는 서무·총괄 화면에</td><td>R2</td></tr>
-            <tr><td class="num">10</td><td>문서 아래 사용법 문장</td><td>사용법은 「사용 안내」 단추 뒤로, 입력 조건은 올리기 창 안 한 줄로. □ 를 지운 보고는 저장할 때 <b>확인 창이 묻는다</b> — 실행 결과 안내는 그 자리에 남는다(R10)</td><td>R5</td></tr>
+            <tr><td class="num">8</td><td>늘 펼쳐진 올리기 영역</td><td>「한글 파일 올리기」 단추 → 창. 끝나면 원래 화면</td><td>R7</td></tr>
+            <tr><td class="num">9</td><td>메뉴 옆 숫자와 과별 제출 현황</td><td>그 숫자를 쓰는 서무 화면으로</td><td>R2</td></tr>
+            <tr><td class="num">10</td><td>문서 아래 사용법 문장</td><td>「사용 안내」 단추 뒤로. 입력 조건은 올리기 창 안에</td><td>R5</td></tr>
           </tbody>
         </table>
         </div>
@@ -384,12 +380,6 @@
     </main>
   </div>
 
-  <footer class="ggc-footer">
-    <div class="inner">
-      예시 데이터다 · 의안명 · 숫자 · 이름은 전부 가상 ·
-      정본 <code style="font-family:var(--ggc-font-mono)">design/ggc-components.css</code> v4.0
-    </div>
-  </footer>
 </div>
 
 <script src="../ggc-behaviors.js"></script>

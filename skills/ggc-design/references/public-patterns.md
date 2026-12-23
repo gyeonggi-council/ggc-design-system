@@ -17,7 +17,7 @@
 
 ## 메인
 
-**격자** — `.ggc-public-main` 에 `padding-top: 0` 을 주고 `.ggc-hero` 를 가득 폭으로, 그 아래 `.inner`.
+**격자** — `.ggc-public-main` 에 `padding-top: 0` 을 주고 `.ggc-hero` 를 가득 폭으로, 그 아래 `.inner`. 히어로 뒤 `.inner` 의 위 여백은 CSS 가 준다(v4.1 — 그 전에는 첫 구획 제목이 히어로에 붙었다).
 
 | # | 슬롯 | 컴포넌트 | 개수 |
 |---|---|---|---|

@@ -3,36 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>두 칸 작업대 · Workbench · 경기도의회 공통 디자인 시스템</title>
+<title>주간 보고 — 목록과 문서 · 경기도의회 공통 디자인 시스템</title>
 <link rel="icon" href="../brand/dist/favicon-32.png">
 <link rel="apple-touch-icon" href="../brand/dist/apple-touch-icon-180.png">
 <link rel="stylesheet" href="../ggc-tokens.css">
 <link rel="stylesheet" href="../ggc-components.css">
 <link rel="stylesheet" href="examples.css">
 <style>
-/* workbench.html 전용 — 예시 화면 틀(값은 전부 정본 토큰 var()). 접두어 wb- (합본에서 다른 쪽과 부딪히지 않게) */
-.wb-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ggc-space-2); margin: var(--ggc-space-3) 0; }
-.wb-controls .lbl { font-size: var(--ggc-text-sm); color: var(--ggc-text-muted); margin-right: var(--ggc-space-1); }
-.wb-controls [aria-pressed="true"] { background: var(--ggc-primary-light); border-color: var(--ggc-primary); color: var(--ggc-primary-deep); }
-.wb-screen { height: 640px; border: 1px solid var(--ggc-border); border-radius: var(--ggc-radius-lg); overflow: hidden; background: var(--ggc-surface); }
-.wb-screen > .ggc-split { height: 100%; }
-.wb-screen .ggc-split-list { border-right: 0; }
-.wb-list-head, .wb-view-head { display: flex; align-items: center; gap: var(--ggc-space-2); padding: var(--ggc-space-3) var(--ggc-space-4); border-bottom: 1px solid var(--ggc-border); }
-.wb-list-head h3, .wb-view-head h3 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; font-size: var(--ggc-text-md); font-weight: 600; color: var(--ggc-text-strong); }
-.wb-job { margin: 0 var(--ggc-space-4); border-bottom: 1px solid var(--ggc-border); }
-.wb-gap { flex: 1; }
-.wb-rows { list-style: none; margin: 0; padding: 0; }
-.wb-rows button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--ggc-space-2); align-items: center; width: 100%; padding: var(--ggc-space-3) var(--ggc-space-4); border: 0; border-bottom: 1px solid var(--ggc-hairline); background: none; text-align: left; font: inherit; font-size: var(--ggc-text-base); color: var(--ggc-text); cursor: pointer; }
+/* workbench.html 전용(wb-) — 값은 전부 정본 토큰 var() */
+.wb-filter { padding: var(--ggc-space-2) var(--ggc-space-3); }
+.wb-job { margin: 0 var(--ggc-space-3) var(--ggc-space-2); }
+.wb-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ggc-hairline); }
+.wb-rows button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--ggc-space-3); align-items: center; width: 100%; min-height: var(--ggc-space-8); padding: var(--ggc-space-2) var(--ggc-space-3); border: 0; border-bottom: 1px solid var(--ggc-hairline); background: none; text-align: left; font: inherit; font-size: var(--ggc-text-base); color: var(--ggc-text); cursor: pointer; }
 .wb-rows button:hover { background: var(--ggc-row-hover); }
-.wb-rows button[aria-current="true"] { background: var(--ggc-primary-light); box-shadow: inset 3px 0 0 var(--ggc-primary); }
-.wb-rows small { display: block; font-size: var(--ggc-text-sm); color: var(--ggc-text-subtle); }
-.wb-view { display: flex; flex-direction: column; gap: var(--ggc-space-3); padding-bottom: var(--ggc-space-3); }
-.wb-view > .ggc-viewer { margin: 0 var(--ggc-space-4); }
-.wb-view > .ggc-viewer { flex: 1; min-height: 360px; }
-.wb-page { padding: 8% 9%; font-size: var(--ggc-text-sm); }
-.wb-page h4 { margin: 0 0 var(--ggc-space-3); font-size: var(--ggc-text-md); font-weight: 600; text-align: center; }
+.wb-rows button[aria-current="true"] { background: var(--ggc-accent-muted); box-shadow: inset 3px 0 0 var(--ggc-accent); font-weight: 600; }
+.wb-rows .t { overflow-wrap: anywhere; }
+.wb-rows .m { font-size: var(--ggc-text-sm); font-weight: 400; color: var(--ggc-text-subtle); }
+.wb-page { padding: 9% 10%; font-size: var(--ggc-text-sm); }
+.ggc-viewer-page:has(.wb-page) { aspect-ratio: 210 / 297; overflow: hidden; }
+.wb-page h3 { margin: 0 0 var(--ggc-space-4); font-size: var(--ggc-text-md); font-weight: 600; text-align: center; }
 .wb-page p { margin: 0 0 var(--ggc-space-2); line-height: 1.7; color: var(--ggc-text-body); }
-.wb-jobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: var(--ggc-space-3); }
+@media (max-width: 1100px) { .wb-fold { display: none; } }
 </style>
 </head>
 <body class="ex-body">
@@ -41,7 +32,7 @@
 <!-- ggc-icons:end -->
 <a class="ggc-skip-link" href="#main">본문 바로가기</a>
 
-<div class="ggc-shell">
+<div class="ggc-shell ggc-shell--work">
 
   <div class="ggc-utility-bar">
     <div class="inner">
@@ -61,14 +52,11 @@
       <img src="../brand/dist/assembly-mark.png" alt="">
       <span class="ggc-gnb-title">
         <span class="org">경기도의회</span>
-        <span class="svc">주간 업무 보고(예시)</span>
+        <span class="svc">주간 업무 보고</span>
       </span>
     </a>
-    <div class="ggc-gnb-page">
-      <nav class="ggc-breadcrumb" aria-label="현재 경로">
-        <ol><li><a href="index.html">갤러리</a></li><li aria-current="page">두 칸 작업대 · Workbench</li></ol>
-      </nav>
-    </div>
+    <strong class="ggc-gnb-now" aria-hidden="true">주간 보고</strong>
+    <span class="ggc-gnb-spacer"></span>
     <div class="ggc-search">
       <svg class="ggc-icon" aria-hidden="true"><use href="#i-search"/></svg>
       <label for="q" class="ggc-sr">의안 · 조례 검색</label>
@@ -80,226 +68,139 @@
   </header>
 
   <div class="ggc-shell-body">
-    <nav class="ggc-lnb ggc-scroll" aria-label="예제 목록">
+    <nav class="ggc-lnb ggc-scroll" aria-label="예제 목록" data-ggc-lnb-collapse="hide">
       <div class="ggc-lnb-group">갤러리</div>
       <a class="ggc-lnb-item" href="index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-house"/></svg><span class="label">개요</span></a>
       <a class="ggc-lnb-item" href="tokens.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="label">토큰 · 팔레트</span></a>
       <a class="ggc-lnb-item" href="components.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-columns-3"/></svg><span class="label">컴포넌트 카탈로그</span></a>
       <a class="ggc-lnb-item" href="components-forms.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-square-check"/></svg><span class="label">폼 컨트롤</span></a>
       <a class="ggc-lnb-item" href="components-nav.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-list"/></svg><span class="label">내비게이션 · 탭</span></a>
-      <a class="ggc-lnb-item" href="components-overlay.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-message-square"/></svg><span class="label">오버레이 · 상태 · 본문</span></a>
+      <a class="ggc-lnb-item" href="components-overlay.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-message-square"/></svg><span class="label">오버레이 · 상태</span></a>
       <div class="ggc-lnb-divider"></div>
-      <div class="ggc-lnb-group">실물 화면</div>
-      <a class="ggc-lnb-item" href="dashboard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="label">대시보드 · Monitor</span></a>
-      <a class="ggc-lnb-item" href="explore.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-table-2"/></svg><span class="label">의안 목록 · Explore</span></a>
-      <a class="ggc-lnb-item" href="wizard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-file-text"/></svg><span class="label">위저드 · Configure</span></a>
-      <a class="ggc-lnb-item" href="login.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-qr-code"/></svg><span class="label">QR 로그인 · Entry</span></a>
-      <a class="ggc-lnb-item" href="less.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-eye-off"/></svg><span class="label">덜어내기 전/후 · Less</span></a>
-      <a class="ggc-lnb-item" href="operate.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg><span class="label">실시간 회의 · Operate</span></a>
-      <a class="ggc-lnb-item" href="workbench.html" aria-current="page"><svg class="ggc-icon" aria-hidden="true"><use href="#i-panel-left"/></svg><span class="label">두 칸 작업대 · Workbench</span></a>
-      <a class="ggc-lnb-item" href="public/solo.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-smartphone"/></svg><span class="label">휴대폰 링크 · Solo</span></a>
-      <a class="ggc-lnb-item" href="public/index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="label">대민 셸 · Public</span></a>
+      <div class="ggc-lnb-group">업무 화면</div>
+      <a class="ggc-lnb-item" href="dashboard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="label">대시보드</span></a>
+      <a class="ggc-lnb-item" href="explore.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-table-2"/></svg><span class="label">의안 목록</span></a>
+      <a class="ggc-lnb-item" href="workbench.html" aria-current="page"><svg class="ggc-icon" aria-hidden="true"><use href="#i-panel-left"/></svg><span class="label">주간 보고</span></a>
+      <a class="ggc-lnb-item" href="operate.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg><span class="label">실시간 회의</span></a>
+      <a class="ggc-lnb-item" href="process.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-download"/></svg><span class="label">영상 추출</span></a>
+      <a class="ggc-lnb-item" href="wizard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-file-text"/></svg><span class="label">조례 초안</span></a>
+      <a class="ggc-lnb-item" href="login.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-qr-code"/></svg><span class="label">QR 로그인</span></a>
+      <a class="ggc-lnb-item" href="less.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-eye-off"/></svg><span class="label">덜어내기</span></a>
+      <div class="ggc-lnb-divider"></div>
+      <div class="ggc-lnb-group">밖에서 여는 화면</div>
+      <a class="ggc-lnb-item" href="public/solo.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-smartphone"/></svg><span class="label">휴대폰 링크</span></a>
+      <a class="ggc-lnb-item" href="public/index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="label">대민 화면</span></a>
     </nav>
-    <main class="ggc-shell-main ggc-shell-main--wide" id="main" aria-labelledby="page-title">
+    <main class="ggc-shell-main ggc-shell-main--fill" id="main" aria-labelledby="page-title">
+      <div class="ggc-split" data-ggc-split="gallery-workbench" id="wb-split">
 
-      <div class="ggc-page-head">
-        <div class="row">
-          <div>
-            <h1 class="ggc-page-title" id="page-title">두 칸 작업대 · Workbench</h1>
-            <p class="desc">v3.2 정본 · ADR 0013 · <code class="ex-inline">.ggc-split</code> · <code class="ex-inline">.ggc-viewer</code> · <code class="ex-inline">.ggc-job</code></p>
+        <section class="ggc-split-list" id="wb-list" aria-label="보고 목록">
+          <div class="ggc-toolbar ggc-toolbar--pane">
+            <h1 class="ggc-page-title title" id="page-title">주간 보고</h1>
+            <span>정보화담당관 · 3주차</span>
+            <div class="end">
+              <details class="ggc-menu ggc-menu--end">
+                <summary class="ggc-btn ggc-btn--ghost ggc-btn--sm ggc-btn--icon" aria-label="목록 더 보기"><svg class="ggc-icon" aria-hidden="true"><use href="#i-ellipsis"/></svg></summary>
+                <ul class="list" role="menu" aria-label="목록">
+                  <li role="none"><button role="menuitem" type="button">합본 만들기</button></li>
+                  <li role="none"><button role="menuitem" type="button" data-ggc-split-step="80">목록 넓게</button></li>
+                  <li role="none"><button role="menuitem" type="button" data-ggc-split-step="-80">목록 좁게</button></li>
+                </ul>
+              </details>
+            </div>
           </div>
-        </div>
-      </div>
+          <div class="wb-filter">
+            <div class="ggc-segmented ggc-segmented--sm ggc-segmented--block" role="radiogroup" aria-label="제출 상태">
+              <label><input type="radio" name="wb-s" value="" checked>전체 <span class="count">8</span></label>
+              <label><input type="radio" name="wb-s" value="작성 중">작성 중 <span class="count">2</span></label>
+              <label><input type="radio" name="wb-s" value="제출">제출 <span class="count">6</span></label>
+            </div>
+          </div>
+          <div class="ggc-job ggc-job--compact wb-job" data-ggc-job data-state="running">
+            <div class="head">
+              <span class="ggc-spinner ggc-spinner--sm when-busy" aria-hidden="true"></span>
+              <strong class="now" role="status">합본을 만드는 중</strong><span class="step">6건 중 4건</span>
+              <span class="actions when-running"><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">중지</button></span>
+            </div>
+            <progress class="ggc-progress" max="6" value="4" aria-label="합본에 넣은 보고"></progress>
+          </div>
+          <ul class="wb-rows">
+                <li data-state="제출"><button type="button" data-ggc-split-show="view" data-who="이○○" data-at="2026-10-22 16:40" aria-current="true"><span class="t">하반기 업무 정보시스템 만족도 조사 결과</span><span class="m">이○○</span></button></li>
+                <li data-state="제출"><button type="button" data-ggc-split-show="view" data-who="박○○" data-at="2026-10-22 11:02"><span class="t">디지털 업무 시행계획 수립(계속)</span><span class="m">박○○</span></button></li>
+                <li data-state="작성 중"><button type="button" data-ggc-split-show="view" data-who="최○○" data-at="2026-10-21 17:25"><span class="t">업무 정보시스템 운영 계획 수립(계속)</span><span class="m">최○○</span></button></li>
+                <li data-state="제출"><button type="button" data-ggc-split-show="view" data-who="정○○" data-at="2026-10-21 09:14"><span class="t">의정포털 접속 장애 대응 결과</span><span class="m">정○○</span></button></li>
+                <li data-state="제출"><button type="button" data-ggc-split-show="view" data-who="한○○" data-at="2026-10-20 15:30"><span class="t">정보보안 점검 일정 안내</span><span class="m">한○○</span></button></li>
+                <li data-state="작성 중"><button type="button" data-ggc-split-show="view" data-who="윤○○" data-at="2026-10-20 10:05"><span class="t">회의록 시스템 개선 착수 보고</span><span class="m">윤○○</span></button></li>
+                <li data-state="제출"><button type="button" data-ggc-split-show="view" data-who="서○○" data-at="2026-10-20 09:40"><span class="t">본회의장 전자투표 장비 점검 결과</span><span class="m">서○○</span></button></li>
+                <li data-state="제출"><button type="button" data-ggc-split-show="view" data-who="강○○" data-at="2026-10-19 16:12"><span class="t">홈페이지 접근성 점검 계획</span><span class="m">강○○</span></button></li>
+          </ul>
+        </section>
 
-      <div class="ex-note" style="margin-top:0">
-        <p><b>서비스들이 각자 만들던 부품 셋을 한 화면에 모았다.</b> 왼쪽 목록에서 고르고 오른쪽에서 문서를 보는 두 칸(주간 보고 취합 · 한글 보기 —
-        사용자가 승인한 배치), 한글·PDF 를 원본 모양으로 보여 주는 틀, 몇 분 걸리는 작업의 진행. 보고·숫자는 전부 가상이다.
-        아래 단추로 작업과 문서의 상태를 바꿔 볼 수 있다. 경계는 끌거나, 초점을 둔 뒤 ←/→ 로, 또는 「목록 좁게·넓게」로 폭을 바꾼다(폭은 기억된다).</p>
-      </div>
+        <div class="ggc-split-handle" role="separator" aria-orientation="vertical" aria-controls="wb-list" aria-label="목록 폭"></div>
 
-      <section class="ex-section">
-        <h2>실물 — 주간 보고 취합(예시)</h2>
-        <div class="wb-controls" role="group" aria-label="작업 상태 바꾸기">
-          <span class="lbl">작업</span>
-          <button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button" data-wb-job="running" aria-pressed="true">진행 중</button>
-          <button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button" data-wb-job="slow" aria-pressed="false">오래 걸림</button>
-          <button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button" data-wb-job="done" aria-pressed="false">완료</button>
-          <button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button" data-wb-job="failed" aria-pressed="false">실패</button>
-        </div>
-        <div class="wb-controls" role="group" aria-label="문서 상태 바꾸기">
-          <span class="lbl">문서</span>
-          <button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button" data-wb-doc="loading" aria-pressed="false">불러오는 중</button>
-          <button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button" data-wb-doc="ready" aria-pressed="true">보임</button>
-          <button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button" data-wb-doc="partial" aria-pressed="false">일부만</button>
-          <button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button" data-wb-doc="failed" aria-pressed="false">실패</button>
-        </div>
-
-        <div class="wb-screen" id="wb-screen" aria-label="예시 두 칸 작업대 화면">
-          <div class="ggc-split" data-ggc-split="gallery-workbench" id="d-split">
-            <section class="ggc-split-list" id="wb-list" aria-labelledby="wb-list-h">
-              <div class="wb-list-head"><h3 id="wb-list-h">정보화담당관 · 3주차 보고 6건</h3></div>
-              <div class="ggc-job ggc-job--compact wb-job" data-ggc-job data-state="running" data-ggc-job-slow="20" id="wb-job">
-                <div class="head">
-                  <span class="ggc-spinner ggc-spinner--sm when-busy" aria-hidden="true"></span>
-                  <strong class="now" role="status">합본 한글 파일을 만드는 중</strong>
-                  <span class="step">6건 중 4건</span>
-                  <span class="elapsed">경과 <time>0초</time></span>
-                  <span class="actions when-running"><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">중지</button></span>
-                  <span class="ggc-badge ggc-badge--approved when-ended" id="wb-job-badge"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>완료</span>
-                </div>
-                <progress class="ggc-progress" max="6" value="4" aria-label="합본에 넣은 보고"></progress>
-                <p class="slow">평소보다 오래 걸리고 있습니다. 창을 닫아도 작업은 계속됩니다.</p>
-                <p class="msg" id="wb-job-msg"></p>
-                <details class="steps"><summary>과정 보기</summary>
-                  <ol>
-                    <li data-state="done"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>보고 6건 모으기<time>4초</time></li>
-                    <li data-state="running" aria-current="step"><svg class="ggc-icon" aria-hidden="true"><use href="#i-loader-circle"/></svg>한글 서식에 채우기</li>
-                    <li data-state="pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle"/></svg>합본 미리보기 만들기</li>
-                  </ol>
-                </details>
+        <!-- 문서 이름 · 도구 · 할 일이 한 줄. 남는 높이는 모두 문서가 갖는다 -->
+        <section class="ggc-split-view" aria-label="보고 보기">
+          <figure class="ggc-viewer" data-ggc-viewer data-fit="page" data-state="ready" id="wb-viewer">
+            <div class="ggc-viewer-tools" role="group" aria-label="문서 도구">
+              <div class="start">
+                <button class="ggc-btn ggc-btn--ghost ggc-btn--sm ggc-split-back" type="button" data-ggc-split-show="list"><svg class="ggc-icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>목록</button>
+                <button class="ggc-btn ggc-btn--ghost ggc-btn--sm ggc-btn--icon wb-fold" type="button" data-ggc-split-toggle aria-controls="wb-list" aria-expanded="true"><svg class="ggc-icon" aria-hidden="true"><use href="#i-panel-left"/></svg><span class="label">목록 접기</span></button>
+                <h2 class="title" id="wb-t">하반기 업무 정보시스템 만족도 조사 결과</h2>
               </div>
-              <ul class="wb-rows">
-                <li><button type="button" aria-current="true" data-ggc-split-show="view">2025년 하반기 업무 정보시스템 만족도 조사 결과<small>이○○ · 10-22 16:40 제출</small></button></li>
-                <li><button type="button" data-ggc-split-show="view">디지털 업무 시행계획 수립(계속)<small>박○○ · 10-22 11:02 제출</small></button></li>
-                <li><button type="button" data-ggc-split-show="view">업무 정보시스템 운영 계획 수립(계속)<small>최○○ · 10-21 17:25 제출</small></button></li>
-                <li><button type="button" data-ggc-split-show="view">의정포털 접속 장애 대응 결과<small>정○○ · 10-21 09:14 제출</small></button></li>
-                <li><button type="button" data-ggc-split-show="view">정보보안 점검 일정 안내<small>한○○ · 10-20 15:30 제출</small></button></li>
-                <li><button type="button" data-ggc-split-show="view">회의록 시스템 개선 착수 보고<small>윤○○ · 10-20 10:05 제출</small></button></li>
-              </ul>
-            </section>
-            <div class="ggc-split-handle" role="separator" aria-orientation="vertical" aria-controls="wb-list" aria-label="목록 폭"></div>
-            <section class="ggc-split-view wb-view" aria-labelledby="wb-view-h">
-              <div class="wb-view-head">
-                <button class="ggc-btn ggc-btn--ghost ggc-btn--sm ggc-split-back" type="button" data-ggc-split-show="list"><svg class="ggc-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>목록으로</button>
-                <h3 id="wb-view-h">2025년 하반기 업무 정보시스템 만족도 조사 결과</h3>
-                <span class="wb-gap"></span>
-                <button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button" data-ggc-split-step="-80">목록 좁게</button>
-                <button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button" data-ggc-split-step="80">목록 넓게</button>
-                <button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button" data-ggc-split-toggle aria-controls="wb-list" aria-expanded="true"><svg class="ggc-icon" aria-hidden="true"><use href="#i-panel-left"/></svg><span class="label">목록 접기</span></button>
+              <span class="group">
+                <button class="ggc-btn ggc-btn--ghost ggc-btn--sm ggc-btn--icon" type="button" data-ggc-viewer-page="prev" aria-label="이전 쪽"><svg class="ggc-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+                <span class="page"><output>1</output> / 2</span>
+                <button class="ggc-btn ggc-btn--ghost ggc-btn--sm ggc-btn--icon" type="button" data-ggc-viewer-page="next" aria-label="다음 쪽"><svg class="ggc-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+                <span class="ggc-segmented ggc-segmented--sm" role="group" aria-label="맞춤">
+                  <button type="button" data-ggc-viewer-fit="page" aria-pressed="true">쪽 맞춤</button>
+                  <button type="button" data-ggc-viewer-fit="width" aria-pressed="false">폭 맞춤</button>
+                  <button type="button" data-ggc-viewer-fit="spread" aria-pressed="false">두 쪽</button>
+                </span>
+              </span>
+              <div class="end">
+                <button class="ggc-btn ggc-btn--ghost ggc-btn--sm ggc-btn--icon" type="button" data-ggc-modal-open="#wb-info"><svg class="ggc-icon" aria-hidden="true"><use href="#i-info"/></svg><span class="label">상세보기</span></button>
+                <a class="ggc-btn ggc-btn--ghost ggc-btn--sm ggc-btn--icon download" href="#wb-viewer"><svg class="ggc-icon" aria-hidden="true"><use href="#i-download"/></svg><span class="label">내려받기</span></a>
+                <button class="ggc-btn ggc-btn--primary ggc-btn--sm" type="button">검토 완료</button>
               </div>
-              <figure class="ggc-viewer" data-ggc-viewer data-state="ready" id="d-viewer">
-                <div class="ggc-viewer-tools" role="group" aria-label="문서 도구">
-                  <span class="group">
-                    <button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button" data-ggc-viewer-page="prev"><svg class="ggc-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>이전 쪽</button>
-                    <span class="page"><output>1</output> / 2쪽</span>
-                    <button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button" data-ggc-viewer-page="next">다음 쪽<svg class="ggc-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
-                  </span>
-                  <span class="group">
-                    <button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button" data-ggc-viewer-zoom="out" aria-label="작게"><svg class="ggc-icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
-                    <output class="zoom" aria-live="polite">100%</output>
-                    <button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button" data-ggc-viewer-zoom="in" aria-label="크게"><svg class="ggc-icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
-                  </span>
-                  <button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button" data-ggc-viewer-zoom="fit" aria-pressed="true">폭 맞춤</button>
-                  <a class="ggc-btn ggc-btn--secondary ggc-btn--sm download" href="#d-viewer"><svg class="ggc-icon" aria-hidden="true"><use href="#i-download"/></svg>내려받기</a>
-                </div>
-                <div class="ggc-viewer-body" tabindex="0" role="region" aria-label="문서 쪽">
-                  <div class="ggc-viewer-pages">
-                <div class="ggc-viewer-page"><div class="wb-page"><h4 id="wb-doc-t">2025년 하반기 업무 정보시스템 만족도 조사 결과</h4><p>□ 조사 개요</p><p>○ 조사기간 : 2025. 12. 1.(월) ~ 12. 12.(금) &lt;12일간&gt;</p><p>○ 조사방법 : 온라인 설문조사</p><p>□ 조사 결과</p><p>○ 전반적 만족도 상승, 사용자 편의성 개선 요구 지속 제기</p></div></div>
+            </div>
+            <div class="ggc-viewer-body" tabindex="0" role="region" aria-label="문서 쪽">
+              <div class="ggc-viewer-pages">
+                <div class="ggc-viewer-page"><div class="wb-page"><h3 id="wb-doc-t">하반기 업무 정보시스템 만족도 조사 결과</h3><p>□ 조사 개요</p><p>○ 조사기간 : 12. 1.(월) ~ 12. 12.(금)</p><p>○ 조사방법 : 온라인 설문조사</p><p>□ 조사 결과</p><p>○ 전반적 만족도 상승, 사용자 편의성 개선 요구 지속 제기</p></div></div>
                 <div class="ggc-viewer-page"><div class="wb-page"><p>□ 향후 계획</p><p>○ 개선 요구 반영 과제 선정 : 다음 주 과별 의견 반영 후 확정</p><p>○ 결과 공유 : 사무처 게시판 게시</p></div></div>
-                  </div>
-                  <div class="ggc-viewer-state" id="wb-doc-state"></div>
-                </div>
-                <figcaption class="ggc-viewer-note">글꼴이 달라 줄바꿈이 원본과 조금 다를 수 있습니다 · 정확한 모양은 내려받아 한글에서 확인하십시오.</figcaption>
-              </figure>
-            </section>
-          </div>
-        </div>
-        <details class="ex-reveal" data-src="#wb-screen"><summary>마크업</summary><pre class="ex-code"></pre></details>
-        <div class="ex-note">
-          <p><b>두 칸 규칙.</b> 기본 목록 폭 400 · 최소 240 · 최대 560(그리고 화면의 45%). 큰 모니터에서 남는 폭은 오른쪽 보기 칸이 가진다.
-          폭은 기억하지만 <b>접힘은 기억하지 않는다</b> — 다음에 열었을 때 목록이 사라져 있지 않게. 1100px 이하에서는 한 칸씩 보이고 「목록으로」가 나온다.
-          오른쪽 제목은 언제나 왼쪽에서 고른 것이다 — 고른 것과 보이는 것이 어긋나면 사용자는 무엇을 보고 있는지 모른다.</p>
-        </div>
-      </section>
+              </div>
+              <div class="ggc-viewer-state"></div>
+            </div>
+          </figure>
+        </section>
+      </div>
 
-      <section class="ex-section">
-        <h2>긴 작업 진행 <span class="cls">.ggc-job</span></h2>
-        <p>시스템이 이 화면에서 3초 넘게 돌리는 일 하나에만 쓴다. <b>의안·보고의 처리 단계(접수 → 심사)는 배지 하나</b>다 — 단계 막대로 그리지 않는다(덜어내기 R4).
-        1초 안에 끝나는 일은 아무것도 그리지 않고(누른 것은 바로 받는다 — 단추를 잠가 두 번 실행을 막는다), 1~3초는 스피너, 그보다 길면 이 부품.
-        막대는 센 값(6건 중 4건)이 있을 때만 — 단계 수(2/3단계)를 %로 바꾸지 않는다. 연결이 끊기면 <b>실패가 아니라 「확인할 수 없음」</b>이다.</p>
-        <div class="wb-jobs" id="d-job">
-          <div class="ggc-job" data-state="queued">
-            <div class="head"><span class="ggc-spinner ggc-spinner--sm when-busy" aria-hidden="true"></span><strong class="now">차례를 기다리는 중</strong><span class="step">앞에 2건</span></div>
-          </div>
-          <div class="ggc-job" data-state="running">
-            <div class="head"><span class="ggc-spinner ggc-spinner--sm when-busy" aria-hidden="true"></span><strong class="now">마무리하는 중</strong><span class="elapsed">경과 <time>3분 12초</time></span></div>
-            <p class="msg">마지막 단계는 진행률을 알 수 없어 막대를 거뒀다.</p>
-          </div>
-          <div class="ggc-job" data-state="done">
-            <div class="head"><strong class="now">합본을 만들었습니다</strong><span class="step">6건</span><span class="ggc-badge ggc-badge--approved when-ended"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>완료</span></div>
-          </div>
-          <div class="ggc-job" data-state="partial">
-            <div class="head"><strong class="now">12건 중 10건 완료</strong><span class="ggc-badge ggc-badge--pending when-ended"><svg class="ggc-icon" aria-hidden="true"><use href="#i-triangle-alert"/></svg>일부 실패</span></div>
-            <p class="msg">2건은 한글 파일이 손상돼 건너뛰었습니다 — 그 2건만 다시 올리면 됩니다.</p>
-          </div>
-          <div class="ggc-job" data-state="failed">
-            <div class="head"><strong class="now">합본을 만들지 못했습니다</strong><span class="ggc-badge ggc-badge--rejected when-ended"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-x"/></svg>실패</span></div>
-            <p class="msg">문서 변환 서버가 응답하지 않았습니다. 입력한 내용은 그대로 있습니다 — 잠시 뒤 다시 시도하십시오.</p>
-          </div>
-          <div class="ggc-job" data-state="unknown">
-            <div class="head"><strong class="now">진행 상태를 확인할 수 없습니다</strong></div>
-            <p class="msg">연결이 끊겼습니다. 작업은 서버에서 계속되고 있을 수 있습니다 — 다시 연결되면 상태를 다시 불러옵니다.</p>
-          </div>
-          <div class="ggc-job" data-state="stopping">
-            <div class="head"><span class="ggc-spinner ggc-spinner--sm when-busy" aria-hidden="true"></span><strong class="now">중지를 요청했습니다</strong><span class="step">지금 단계를 마치면 멈춥니다</span></div>
-          </div>
-          <div class="ggc-job" data-state="stopped">
-            <div class="head"><strong class="now">중지했습니다</strong><span class="ggc-badge ggc-badge--recess when-ended"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-minus"/></svg>중지됨</span></div>
-          </div>
-        </div>
-        <details class="ex-reveal" data-src="#d-job"><summary>마크업</summary><pre class="ex-code"></pre></details>
-      </section>
+      <dialog class="ggc-modal ggc-modal--sheet" id="wb-info" aria-labelledby="wb-info-t">
+        <div class="head"><h2 class="title" id="wb-info-t">보고 상세</h2><button class="close" type="button" data-ggc-modal-close aria-label="닫기"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="body"><dl><dt>보고</dt><dd><span id="wb-i-t">하반기 업무 정보시스템 만족도 조사 결과</span></dd><dt>작성자</dt><dd><span id="wb-i-w">이○○</span></dd><dt>마지막 저장</dt><dd><span id="wb-i-a">2026-10-22 16:40</span></dd><dt>원본 모양</dt><dd>글꼴이 달라 줄바꿈이 원본과 조금 다를 수 있다. 정확한 모양은 내려받아 한글에서 확인한다.</dd></dl></div>
+      </dialog>
 
     </main>
   </div>
 
-  <footer class="ggc-footer">
-    <div class="inner">
-      예시 데이터다 · 보고 제목 · 이름은 전부 가상 ·
-      정본 <code style="font-family:var(--ggc-font-mono)">design/ggc-components.css</code> v4.0
-    </div>
-  </footer>
 </div>
 
 <script src="../ggc-behaviors.js"></script>
 <script src="examples.js"></script>
 <script>
-/* workbench.html — 작업·문서 상태 바꾸기. 상태는 data-state 하나씩이다 */
+/* 고른 보고와 보이는 문서가 어긋나지 않게 — 제목 · 상세를 함께 바꾼다 */
 (function () {
-  var job = document.getElementById('wb-job'), badge = document.getElementById('wb-job-badge'), msg = document.getElementById('wb-job-msg'), now = job.querySelector('.now');
-  var viewer = document.getElementById('d-viewer'), docState = document.getElementById('wb-doc-state');
-  function press(sel, b) { document.querySelectorAll(sel).forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); }
-  document.querySelectorAll('[data-wb-job]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var k = b.getAttribute('data-wb-job');
-      /* 새 작업을 시작하면 시작 시각을 바꾼다 — '오래 걸림' 예시는 시작 시각을 30초 전으로 둔다 */
-      if (k === 'running' || k === 'slow') {
-        job.setAttribute('data-ggc-job-start', new Date(Date.now() - (k === 'slow' ? 30000 : 0)).toISOString());
-        job.setAttribute('data-state', 'running'); now.textContent = '합본 한글 파일을 만드는 중'; msg.textContent = '';
-      } else if (k === 'done') { job.setAttribute('data-state', 'done'); now.textContent = '합본을 만들었습니다'; badge.className = 'ggc-badge ggc-badge--approved when-ended'; badge.lastChild.textContent = '완료'; msg.textContent = ''; }
-      else { job.setAttribute('data-state', 'failed'); now.textContent = '합본을 만들지 못했습니다'; badge.className = 'ggc-badge ggc-badge--rejected when-ended'; badge.lastChild.textContent = '실패'; msg.textContent = '문서 변환 서버가 응답하지 않았습니다. 보고는 그대로 있습니다 — 잠시 뒤 다시 시도하십시오.'; }
-      press('[data-wb-job]', b);
-    });
-  });
-  var states = {
-    loading: '<div class="ggc-spinner-block"><span class="ggc-spinner" aria-hidden="true"></span><span>쪽을 그리는 중 · 1 / 3</span></div>',
-    partial: '<div class="ggc-alert ggc-alert--info"><span class="title">앞 2쪽만 보입니다</span>나머지는 내려받아 확인하십시오.</div>',
-    failed: '<div class="ggc-empty ggc-empty--error" role="alert"><span class="icon"><svg class="ggc-icon ggc-icon--lg" aria-hidden="true"><use href="#i-circle-alert"/></svg></span><p class="title">문서를 그리지 못했습니다</p><p class="desc">내려받아 한글에서 열 수 있습니다.</p><div class="actions"><button class="ggc-btn ggc-btn--secondary" type="button">다시 시도</button><a class="ggc-btn ggc-btn--primary" href="#d-viewer">내려받기</a></div></div>',
-    ready: ''
-  };
-  document.querySelectorAll('[data-wb-doc]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var k = b.getAttribute('data-wb-doc');
-      viewer.setAttribute('data-state', k); docState.innerHTML = states[k];
-      press('[data-wb-doc]', b);
-    });
-  });
-  document.querySelectorAll('.wb-rows button').forEach(function (r) {
+  var rows = [].slice.call(document.querySelectorAll('.wb-rows button'));
+  function set(id, text) { document.getElementById(id).textContent = text; }
+  rows.forEach(function (r) {
     r.addEventListener('click', function () {
-      document.querySelectorAll('.wb-rows button').forEach(function (o) { if (o === r) o.setAttribute('aria-current', 'true'); else o.removeAttribute('aria-current'); });
-      var t = r.firstChild.textContent.trim();   /* 오른쪽 제목 = 고른 보고 — 선택과 보이는 문서가 어긋나지 않게 */
-      document.getElementById('wb-view-h').textContent = t; document.getElementById('wb-doc-t').textContent = t;
+      rows.forEach(function (o) { if (o === r) o.setAttribute('aria-current', 'true'); else o.removeAttribute('aria-current'); });
+      var t = r.querySelector('.t').textContent;
+      set('wb-t', t); set('wb-doc-t', t); set('wb-i-t', t); set('wb-i-w', r.dataset.who); set('wb-i-a', r.dataset.at);
+      document.querySelector('#wb-viewer .ggc-viewer-body').scrollTop = 0;   /* 다른 문서는 첫 쪽부터 */
     });
+  });
+  document.querySelectorAll('[name="wb-s"]').forEach(function (f) {
+    f.addEventListener('change', function () { rows.forEach(function (r) { var li = r.parentNode; li.hidden = !!f.value && li.dataset.state !== f.value; }); });
   });
 })();
 </script>

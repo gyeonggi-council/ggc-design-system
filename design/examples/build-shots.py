@@ -42,17 +42,18 @@ MANIFEST = os.path.join(OUT_DIR, "manifest.json")
 #   key · 갤러리 쪽 · 잘라낼 요소(없으면 뷰포트 전체) · 뷰포트 폭×높이 · README 캡션
 SHOTS = [
     # 실물 화면 — 셸이 붙은 모습
-    ("screen-dashboard", "dashboard.html", None,          (1440, 720), "Monitor — 대시보드 · 본문 h1 + KPI + 큐 (v3.0 밀도)"),
-    ("screen-explore",   "explore.html",   None,          (1440, 900), "Explore — 의안 목록 · 검색 + 표 15행 + 페이지네이션"),
-    ("screen-wizard",    "wizard.html",    None,          (1440, 640), "Configure — 조례 초안 위저드 · 브레드크럼(헤더) + h1(본문) + 단계 표시"),
+    ("screen-dashboard", "dashboard.html", None,          (1440, 720), "대시보드 — 지금 할 일 하나를 크게 · 숫자는 한 줄"),
+    ("screen-explore",   "explore.html",   None,          (1440, 900), "의안 목록 — 거르기 · 찾기 · 정렬이 한 줄, 표 15행"),
+    ("screen-wizard",    "wizard.html",    None,          (1440, 640), "조례 초안 — 지금 단계만"),
     ("screen-public",    "public/index.html", None,       (1440, 720), "대민 셸 — 마스트헤드 · 헤더 · 주 메뉴 (KRDS 패턴)"),
-    ("mobile-dashboard", "dashboard.html", None,          (390, 844), "모바일 — 통계 2열 · 결재/일정 전환"),
-    ("mobile-explore",   "explore.html", None,            (390, 844), "모바일 — 검색 · 카드/표 전환 · 전체 정보"),
-    ("mobile-wizard",    "wizard.html", None,             (390, 844), "모바일 — 단계별 작성 · 참고 전환 · 하단 작업"),
+    ("mobile-dashboard", "dashboard.html", None,          (390, 844), "휴대폰 대시보드"),
+    ("mobile-explore",   "explore.html", None,            (390, 844), "휴대폰 의안 목록"),
+    ("mobile-wizard",    "wizard.html", None,             (390, 844), "휴대폰 조례 초안"),
     ("screen-less-before", "less.html?state=before&annot=on", "#lx-screen", (1440, 900), "덜어내기 전 — 사용자가 빼라고 한 군더더기(번호는 표와 짝)"),
     ("screen-less-after",  "less.html?state=after",           "#lx-screen", (1440, 900), "덜어내기 후 — 같은 자료 · 같은 일 · 기능은 그대로"),
-    ("screen-operate",     "operate.html",                    "#op-screen", (1440, 900), "Operate 실시간 시청 — 영상 아래 자막 · 탭으로 나눠 쓰기 · 지금 발언"),
-    ("screen-workbench",   "workbench.html",                  "#wb-screen", (1440, 900), "두 칸 작업대(v3.2) — 왼쪽 목록 + 긴 작업 진행 · 오른쪽 한글 보기 틀"),
+    ("screen-operate",     "operate.html",                    None, (1440, 900), "실시간 회의 — 영상 · 지금 발언 · 지난 자막이 한 장에"),
+    ("screen-process",     "process.html",                    None, (1440, 900), "발언 영상 추출 — 고르고, 확인하고, 맨 아래에서 실행"),
+    ("screen-workbench",   "workbench.html",                  None, (1440, 900), "주간 보고 — 목록과 문서, 문서가 세로 전부를 쓴다"),
     ("mobile-solo",        "public/solo.html",                None,         (390, 844),  "휴대폰 1인 링크 화면(v3.2) — 한 화면 작성 · 바닥 띠(진행 · 다음 칸)"),
     # 컴포넌트 — 갤러리 데모 상자를 그대로 잘라낸다
     ("gnb-page",   "components-nav.html",     "#d-gnbpage",   (1440, 900), "GNB 경로부 `.ggc-gnb-page` (브레드크럼 — 제목은 본문)"),

@@ -26,10 +26,10 @@ GGC.toast({ title: "발송하지 못했다", desc: "SMTP 421 · 14:35", variant:
 
 ```html
 <div class="ggc-toast ggc-toast--success">
-  <span class="icon" aria-hidden="true">✓</span>
+  <span class="icon" aria-hidden="true"><svg class="ggc-icon ggc-icon--sm" aria-hidden="true" viewBox="0 0 24 24">…</svg></span>   <!-- lucide check · triangle-alert · x · info (v4.1) -->
   <div class="body"><b class="title">임시저장됨</b><span class="desc">14:32 · 자동 저장</span></div>
   <button class="action" type="button">실행 취소</button>
-  <button class="close" type="button" aria-label="닫기">✕</button>
+  <button class="close" type="button" aria-label="닫기"><svg class="ggc-icon" aria-hidden="true" viewBox="0 0 24 24">…</svg></button>
 </div>
 ```
 
@@ -37,7 +37,7 @@ GGC.toast({ title: "발송하지 못했다", desc: "SMTP 421 · 14:35", variant:
 
 | 무엇 | 어떻게 |
 |---|---|
-| 상태 | `variant`: `success` `warning` `danger` `info` — 왼쪽 띠 + 기호 + 아이콘 배경. 없으면 중립 |
+| 상태 | `variant`: `success` `warning` `danger` `info` — 왼쪽 띠 + 아이콘(lucide 선 그림) + 아이콘 배경. 없으면 중립. v4.1 부터 문자(✓ ⚠ ✕ ⓘ)가 아니다 — 스크립트가 그림을 직접 싣는다 |
 | 시간 | 기본 5초 · `action` 이 있으면 8초 · `duration: 0` 은 수동 닫기 · 마우스/포커스가 있는 동안 정지 |
 | 상한 | 3개 — 넘치면 가장 오래된 것을 닫는다 |
 | 위치 | 오른쪽 아래 고정. ≤480px 은 가로 가득 |

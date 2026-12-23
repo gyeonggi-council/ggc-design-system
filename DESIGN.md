@@ -1,5 +1,5 @@
 <!-- 생성물 — 손으로 고치지 말 것. python tools/build-design-md.py -->
-<!-- 원천: design/ggc-tokens.css (c6130e5a) · design/components.tsv (3a499624) -->
+<!-- 원천: design/ggc-tokens.css (6e8fc0f8) · design/components.tsv (8160344a) -->
 
 # 경기도의회 공통 디자인 시스템 — DESIGN.md
 
@@ -128,7 +128,7 @@ Tier 1 = CSS 클래스(`design/ggc-components.css`, 전 스택 공용) · Tier 2
 | QR 로그인 블록 | `.ggc-qr .ggc-qr-install .ggc-login .ggc-login-credentials` | `ggc-qr-login` | work | P1 | 있음 |
 | 본문 조판 | `.ggc-prose` | `ggc-prose` | both | P1 | 있음 |
 | 하단 스티키 액션바 | `.ggc-actionbar` | `ggc-actionbar` | work | P0 | 있음 |
-| 모달 / 다이얼로그 | `.ggc-modal (<dialog>, --sm --lg --alert --full)` | `dialog alert-dialog` | both | P0 | 있음 |
+| 모달 / 다이얼로그 | `.ggc-modal (<dialog>, --sm --lg --alert --full --sheet)` | `dialog alert-dialog` | both | P0 | 있음 |
 | 탭 | `.ggc-tabs .ggc-tablist .ggc-tab .ggc-tabpanel` | `tabs` | both | P0 | 있음 |
 | 셀렉트 (네이티브) | `.ggc-select` | `select` | both | P0 | 있음 |
 | 체크박스 · 라디오 · 칩 | `.ggc-check .ggc-radio .ggc-check-group(--column) .ggc-chip` | `checkbox radio-group` | both | P0 | 있음 |
@@ -168,7 +168,7 @@ Tier 1 = CSS 클래스(`design/ggc-components.css`, 전 스택 공용) · Tier 2
 | 상세 배치 (본문 + 결재 레일) | `—` | `ggc-detail-layout` | work | P1 | 있음 |
 | 위저드 배치 | `—` | `ggc-wizard-layout` | work | P1 | 있음 |
 | 반응형 업무 배치 | `.ggc-work .ggc-work-grid .ggc-work-switch .ggc-work-filter .ggc-work-results .ggc-work-actions` | `—` | work | P0 | 있음 |
-| 업무 전체메뉴 서랍(오른쪽) | `.ggc-drawer-backdrop .ggc-drawer-head .ggc-gnb-menu` | `—` | work | P0 | 있음 |
+| 업무 전체메뉴 서랍(오른쪽 · 메뉴 전용 — 정보는 sheet) | `.ggc-drawer-backdrop .ggc-drawer-head .ggc-gnb-menu` | `—` | work | P0 | 있음 |
 | 진행 막대 | `.ggc-progress (네이티브 <progress>)` | `progress` | both | P1 | 있음 |
 | 긴 작업 진행 | `.ggc-job (--compact · data-state queued/running/stopping/unknown/done/failed/partial/stopped)` | `—` | both | P1 | 있음 |
 | 휴대폰 1인 링크 화면 | `.ggc-solo .ggc-solo-head .ggc-solo-main .ggc-solo-bar` | `—` | public | P1 | 있음 |
@@ -178,6 +178,12 @@ Tier 1 = CSS 클래스(`design/ggc-components.css`, 전 스택 공용) · Tier 2
 | 세그먼트 컨트롤 (같은 판의 표현 바꾸기) | `.ggc-segmented (--block --sm · <button aria-pressed> 또는 radio label)` | `toggle-group` | both | P1 | 있음 |
 | 아바타 (사람 · 기관 · AI) | `.ggc-avatar (--sm --lg --square --ai --member/--staff/--policy/--other) .ggc-avatar-row .ggc-avatar-group` | `avatar` | both | P1 | 있음 |
 | AI 작업 상태 (생각 중 · 자료 찾는 중 · 쓰는 중 · 확인 필요 · 완료 · 오류) | `.ggc-agent (data-state thinking/tool/streaming/waiting/done/error/stopped · --inline) .ggc-agent-head .ggc-agent-steps .ggc-agent-body .ggc-agent-sources .ggc-agent-actions` | `—` | work | P1 | 있음 |
+| 오른쪽 정보 서랍 (한 건의 부가 정보) | `.ggc-modal--sheet` | `sheet` | both | P1 | 있음 |
+| 토글팁 (누르면 열리는 짧은 설명) | `.ggc-toggletip .ggc-toggletip-body (--end)` | `popover` | both | P1 | 있음 |
+| 업무 작업 셸 (머리 48 · 한 장 화면 · 휴대폰 3칸 메뉴) | `.ggc-shell--work .ggc-gnb-now .ggc-shell-main--fill .ggc-fill` | `—` | work | P0 | 있음 |
+| 한 줄 도구 줄 | `.ggc-toolbar (--pane --foot) .ggc-btn--icon .ggc-table--lead` | `—` | work | P0 | 있음 |
+| 높이를 묶은 갱신 칸 (자막) | `.ggc-lines` | `—` | work | P1 | 있음 |
+| 요약 숫자 띠 | `.ggc-stat-strip` | `—` | work | P1 | 있음 |
 
 핵심 규칙:
 

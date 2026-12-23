@@ -24,7 +24,7 @@ python tools/ggc.py docs principles --dense   # 이 파일의 원칙 · 철칙
 python tools/ggc.py docs tokens --dense       # 토큰 이름 = 값 (정본에서 실시간 — 다른 곳에 옮겨 적지 않는다)
 python tools/ggc.py docs profile --dense      # 대민 프로필이 덮어쓰는 치수
 python tools/ggc.py component --list          # 부품 인벤토리 → 문서 경로
-python tools/ggc.py template --list           # 화면 틀 14종 → 갤러리 · 처방
+python tools/ggc.py template --list           # 화면 틀 15종 → 갤러리 · 처방
 ```
 
 그리고 **갤러리를 브라우저로 연다** — `design/examples/index.html`(빌드 없음). 화면을 짜기 전에 무엇이 나오는지 본다.
@@ -45,7 +45,10 @@ python tools/ggc.py template --list           # 화면 틀 14종 → 갤러리 �
 - **프로필(`[data-ggc-profile="public"]`)은 치수만** 바꾼다. 색 · 포커스 · 서체가 프로필 블록에 들어가면 D6 FAIL.
 - **아이콘은 lucide 전용** — 이모지 · 유니코드 기호를 UI 아이콘으로 쓰지 않는다. Tier 1 은 `design/ggc-icons.svg` 스프라이트(생성물), Tier 2 는 `lucide-react`. (vibe `no-emoji`)
 - **화면의 h1 은 본문 첫 줄** `.ggc-page-head` 에 하나. 헤더(GNB)에는 브레드크럼만(ADR 0010). (vibe `h1=1`)
-- **덜어내기가 기본** — 설명 줄 · 인사말 · 되풀이되는 건수 · 상시 단계 막대는 없고, 오류 사유 · 저장 상태 · 출처 · 외부 발송 미리보기는 남긴다(ADR 0012, `docs/guides/less.md`).
+- **덜어내기가 기본** — 설명 줄 · 경로 줄 · 바닥 글 · 인사말 · 되풀이되는 건수 · 상시 단계 막대는 없고, 오류 사유 · 저장 상태 · 출처 · 외부 발송 미리보기는 남긴다(ADR 0012, `docs/guides/less.md`).
+  쓰고 싶은 문장이 있으면 먼저 묻는다 — **가리면 판단이 달라지나?** 아니면 지우거나 토글팁 · 정보 서랍으로 옮긴다. 화면에 "이 화면은 …입니다" 를 쓰지 않는다.
+- **업무 화면은 한 줄 · 한 장 · 제자리**(ADR 0018) — 새 화면은 `.ggc-shell--work`, 도구는 `.ggc-toolbar` 한 줄, 작업대 · 실시간은 `--fill` 한 장, 바뀌는 칸은 높이를 묶는다. 진한 단추는 하나.
+- **시안 · 예시는 최종 화면 하나만** — 설명 띠 · 번호 · 전후 비교 · 시연 단추를 화면에 넣지 않는다.
 - **생성물은 손으로 고치지 않는다**: `DESIGN.md` · `design/examples/examples-standalone.html` · `design/examples/preview-*.svg` · `design/examples/shots/` · `public/r/*.json` · `registry.json` · `design/ggc-icons.svg` · 갤러리의 인라인 스프라이트 · `design/ppt/dist/`. 정본을 고치고 생성기를 돌린다. (D6 gen)
 - **기록은 등록된 것만, current 만 지배한다** — `docs/records.tsv`. 새 문서를 만들기 전에 같은 주제의 기록을 늘릴 수 없는지 본다. (K1~K6)
 - 접근성: 색 단독 의미 전달 금지 · `:focus-visible` 링 제거 금지 · `forced-colors` 보강 유지 · WCAG AA 4.5:1. (D5)
@@ -84,13 +87,13 @@ python tools/ggc.py template --list           # 화면 틀 14종 → 갤러리 �
 
 ## 지도
 
-- `design/` — 정본 6파일(tokens · components · public · behaviors · fonts · icons) + 검사기 `check_design.py` + 인벤토리 `components.tsv` + 틀 `templates.tsv` + 갤러리 18쪽 + `ppt/`
+- `design/` — 정본 6파일(tokens · components · public · behaviors · fonts · icons) + 검사기 `check_design.py` + 인벤토리 `components.tsv` + 틀 `templates.tsv` + 갤러리 19쪽 + `ppt/`
 - `registry/ggc/` + `public/r/` — Tier 2 shadcn 레지스트리 74항목(생성 `tools/build-registry-json.py` · 검사 `tools/check-registry.py`)
 - `docs/` — 지식 기록(레지스트리 `records.tsv`): `contract.md`(AUTHORITATIVE) · `architecture/` · `families/` · `guides/` · `components/` · `decisions/`(ADR) · `contributing/` · `specs/` · `quickstart/` · `migration/` · `templates/knowledge/`
 - `skills/ggc-design/` — 화면을 만드는 절차(스킬) + references 11종
 - `tools/` — `ggc.py`(CLI) · `check-all.sh` · `check-knowledge.py` · `check-links.py` · `check-registry.py` · `sync-canon.py`(재복사) · `build-*` · `vibe-test/`(에이전트 생성 평가)
 - 브랜드 아이덴티티 원본(CI 색 · 로고)은 **별도 저장소 `ggc-design-guide`** — 색 결정은 그쪽에서 나고 여기로 내려온다(ADR 0007)
-- 결정 기록 — v3 는 0009(밀도 · 타이포 · 아이콘) · 0010(제목 위치) · 0011(Tier 2 = 공식 소스) · 0012(덜어내기) · 0013(흰 바탕 + 테두리 · 부품 5종) · 0014(휴대폰 메뉴 오른쪽) · 0015(사람과 에이전트가 같은 시스템) · **0016(Astryx 식 모양 · 잉크 강조 · 부품 셋)**
+- 결정 기록 — v3 는 0009(밀도 · 타이포 · 아이콘) · 0010(제목 위치) · 0011(Tier 2 = 공식 소스) · 0012(덜어내기) · 0013(흰 바탕 + 테두리 · 부품 5종) · 0014(휴대폰 메뉴 오른쪽) · 0015(사람과 에이전트가 같은 시스템) · 0016(Astryx 식 모양 · 잉크 강조 · 부품 셋) · 0017(보조 정보는 한 번 눌러서) · **0018(업무 화면의 기본값)**
 
 ## 명령 한 장
 

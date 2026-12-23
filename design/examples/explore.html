@@ -16,7 +16,7 @@
 <!-- ggc-icons:end -->
 <a class="ggc-skip-link" href="#main">본문 바로가기</a>
 
-<div class="ggc-shell">
+<div class="ggc-shell ggc-shell--work">
 
   <div class="ggc-utility-bar">
     <div class="inner">
@@ -39,11 +39,8 @@
         <span class="svc">의안관리</span>
       </span>
     </a>
-    <div class="ggc-gnb-page">
-      <nav class="ggc-breadcrumb" aria-label="현재 경로">
-        <ol><li><a href="dashboard.html">홈</a></li><li><a href="explore.html">의안</a></li><li aria-current="page">의안 목록</li></ol>
-      </nav>
-    </div>
+    <strong class="ggc-gnb-now" aria-hidden="true">의안 목록</strong>
+    <span class="ggc-gnb-spacer"></span>
     <div class="ggc-search">
       <svg class="ggc-icon" aria-hidden="true"><use href="#i-search"/></svg>
       <label for="q" class="ggc-sr">의안 · 조례 검색</label>
@@ -55,169 +52,109 @@
   </header>
 
   <div class="ggc-shell-body">
-    <nav class="ggc-lnb ggc-scroll" aria-label="예제 목록">
+    <nav class="ggc-lnb ggc-scroll" aria-label="예제 목록" data-ggc-lnb-collapse="hide">
       <div class="ggc-lnb-group">갤러리</div>
       <a class="ggc-lnb-item" href="index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-house"/></svg><span class="label">개요</span></a>
       <a class="ggc-lnb-item" href="tokens.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="label">토큰 · 팔레트</span></a>
       <a class="ggc-lnb-item" href="components.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-columns-3"/></svg><span class="label">컴포넌트 카탈로그</span></a>
       <a class="ggc-lnb-item" href="components-forms.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-square-check"/></svg><span class="label">폼 컨트롤</span></a>
       <a class="ggc-lnb-item" href="components-nav.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-list"/></svg><span class="label">내비게이션 · 탭</span></a>
-      <a class="ggc-lnb-item" href="components-overlay.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-message-square"/></svg><span class="label">오버레이 · 상태 · 본문</span></a>
+      <a class="ggc-lnb-item" href="components-overlay.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-message-square"/></svg><span class="label">오버레이 · 상태</span></a>
       <div class="ggc-lnb-divider"></div>
-      <div class="ggc-lnb-group">실물 화면</div>
-      <a class="ggc-lnb-item" href="dashboard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="label">대시보드 · Monitor</span></a>
-      <a class="ggc-lnb-item" href="explore.html" aria-current="page"><svg class="ggc-icon" aria-hidden="true"><use href="#i-table-2"/></svg><span class="label">의안 목록 · Explore</span></a>
-      <a class="ggc-lnb-item" href="wizard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-file-text"/></svg><span class="label">위저드 · Configure</span></a>
-      <a class="ggc-lnb-item" href="login.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-qr-code"/></svg><span class="label">QR 로그인 · Entry</span></a>
-      <a class="ggc-lnb-item" href="less.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-eye-off"/></svg><span class="label">덜어내기 전/후 · Less</span></a>
-      <a class="ggc-lnb-item" href="operate.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg><span class="label">실시간 회의 · Operate</span></a>
-      <a class="ggc-lnb-item" href="workbench.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-panel-left"/></svg><span class="label">두 칸 작업대 · Workbench</span></a>
-      <a class="ggc-lnb-item" href="public/solo.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-smartphone"/></svg><span class="label">휴대폰 링크 · Solo</span></a>
-      <a class="ggc-lnb-item" href="public/index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="label">대민 셸 · Public</span></a>
+      <div class="ggc-lnb-group">업무 화면</div>
+      <a class="ggc-lnb-item" href="dashboard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="label">대시보드</span></a>
+      <a class="ggc-lnb-item" href="explore.html" aria-current="page"><svg class="ggc-icon" aria-hidden="true"><use href="#i-table-2"/></svg><span class="label">의안 목록</span></a>
+      <a class="ggc-lnb-item" href="workbench.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-panel-left"/></svg><span class="label">주간 보고</span></a>
+      <a class="ggc-lnb-item" href="operate.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg><span class="label">실시간 회의</span></a>
+      <a class="ggc-lnb-item" href="process.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-download"/></svg><span class="label">영상 추출</span></a>
+      <a class="ggc-lnb-item" href="wizard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-file-text"/></svg><span class="label">조례 초안</span></a>
+      <a class="ggc-lnb-item" href="login.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-qr-code"/></svg><span class="label">QR 로그인</span></a>
+      <a class="ggc-lnb-item" href="less.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-eye-off"/></svg><span class="label">덜어내기</span></a>
+      <div class="ggc-lnb-divider"></div>
+      <div class="ggc-lnb-group">밖에서 여는 화면</div>
+      <a class="ggc-lnb-item" href="public/solo.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-smartphone"/></svg><span class="label">휴대폰 링크</span></a>
+      <a class="ggc-lnb-item" href="public/index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="label">대민 화면</span></a>
     </nav>
 
     <main class="ggc-shell-main ggc-shell-main--wide ggc-work ggc-work-explore" id="main" aria-labelledby="page-title">
 
-      <div class="ex-note" style="margin-top:0">
-        <p><b>Explore archetype 이다.</b> 업무 시스템에서 가장 많은 화면 — 필터 스트립 + 표 + 페이지네이션.
-        담당자는 스크롤보다 대조를 하므로 첫 화면에 15행 안팎을 <b>참고 목표</b>로 둔다(v3.0 밀도: 셀 8×12 · 14px). 건수는 결과 요약 「총 N건」 한 곳에만 쓴다(v3.1 덜어내기 R3).
-        식별자(의안번호)는 왼쪽 첫 열, 숫자는 우정렬, 날짜는 <code>YYYY-MM-DD</code>, 상태는 배지 + 텍스트. 예시 데이터다.</p>
-      </div>
-
       <div class="ggc-page-head">
         <div class="row">
-          <div>
+          <div class="lead">
             <h1 class="ggc-page-title" id="page-title">의안 목록</h1>
-            <p class="desc">제12대 · 제380회 정례회</p>
+            <span class="count" role="status" data-work-count>21건</span>
           </div>
           <div class="actions">
-            <button class="ggc-btn ggc-btn--secondary" type="button" data-work-export><svg class="ggc-icon" aria-hidden="true"><use href="#i-download"/></svg>CSV 내려받기</button>
+            <button class="ggc-btn ggc-btn--secondary" type="button" data-work-export><svg class="ggc-icon" aria-hidden="true"><use href="#i-download"/></svg><span class="label">내려받기</span></button>
             <a class="ggc-btn ggc-btn--primary" href="wizard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-plus"/></svg>의안 등록</a>
           </div>
         </div>
       </div>
 
-      <!-- ── 필터 스트립 (Explore 슬롯 2) ─────────────────────────────── -->
-      <form class="ggc-card ggc-card--pad ggc-work-filter" role="search" aria-label="의안 검색 조건">
-        <div class="ggc-work-tools">
-          <div class="ggc-field">
-            <label for="work-q">의안명 · 의안번호</label>
-            <input id="work-q" type="search" placeholder="의안명 또는 의안번호 검색">
+      <!-- 거르기 · 찾기 · 정렬은 한 줄. 치는 대로 걸러지므로 검색 단추를 두지 않는다 -->
+      <form class="ggc-work-filter" role="search" aria-label="의안 거르기">
+        <div class="ggc-toolbar">
+          <div class="ggc-segmented ggc-segmented--sm" role="radiogroup" aria-label="상태">
+            <label><input type="radio" name="work-s" value="전체" checked>전체 <span class="count"></span></label>
+            <label><input type="radio" name="work-s" value="접수">접수 <span class="count"></span></label>
+            <label><input type="radio" name="work-s" value="심사 중">심사 중 <span class="count"></span></label>
+            <label><input type="radio" name="work-s" value="검토 대기">검토 대기 <span class="count"></span></label>
           </div>
-          <button class="ggc-btn ggc-btn--primary" type="submit">검색</button>
+          <div class="ggc-search">
+            <svg class="ggc-icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <label class="ggc-sr" for="work-q">의안명 또는 의안번호</label>
+            <input id="work-q" type="search" placeholder="의안명 · 의안번호">
+          </div>
+          <button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button" data-work-more aria-expanded="false" aria-controls="work-more"><svg class="ggc-icon" aria-hidden="true"><use href="#i-funnel"/></svg><span class="label">조건</span><span data-work-filter-count></span></button>
+          <div class="end">
+            <label class="ggc-sr" for="work-sort">정렬</label>
+            <div class="ggc-select ggc-select--sm"><select id="work-sort"><option value="recent">최근 접수순</option><option value="oldest">오래된 접수순</option><option value="title">의안명순</option></select></div>
+          </div>
         </div>
-        <details>
-          <summary>상세 필터 <span data-work-filter-count></span></summary>
-          <div class="ggc-work-filter-grid">
-          <div class="ggc-field">
-            <label for="work-c">소관위원회</label>
-            <div class="ggc-select"><select id="work-c"><option>내 소관</option><option>전체</option><option>기획재정위원회</option><option>경제노동위원회</option><option>문화체육관광위원회</option><option>보건복지위원회</option><option>건설교통위원회</option></select></div>
-          </div>
-          <div class="ggc-field">
-            <label for="work-s">처리 상태</label>
-            <div class="ggc-select"><select id="work-s"><option>처리 대기</option><option>전체</option><option>접수</option><option>회부</option><option>심사</option><option>의결</option></select></div>
-          </div>
-          <div class="ggc-field">
-            <label for="work-t">회기</label>
-            <div class="ggc-select"><select id="work-t"><option>제380회 (정례회)</option><option>제379회 (임시회)</option><option>제12대 전체</option></select></div>
-          </div>
+        <div class="ggc-work-filter-grid" id="work-more" hidden>
+          <div class="ggc-field"><label for="work-c">소관위원회</label><div class="ggc-select"><select id="work-c"><option>전체</option><option>기획재정위원회</option><option>경제노동위원회</option><option>문화체육관광위원회</option><option>보건복지위원회</option><option>건설교통위원회</option></select></div></div>
+          <div class="ggc-field"><label for="work-k">의안 종류</label><div class="ggc-select"><select id="work-k"><option>전체</option><option>조례안</option><option>동의안</option></select></div></div>
+          <div class="ggc-field"><label for="work-t">회기</label><div class="ggc-select"><select id="work-t"><option>제380회 (정례회)</option><option>제379회 (임시회)</option><option>제12대 전체</option></select></div></div>
           <button class="ggc-btn ggc-btn--ghost" type="reset"><svg class="ggc-icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg>초기화</button>
         </div>
-        <fieldset class="ggc-check-group" style="gap:var(--ggc-space-2);margin-top:var(--ggc-space-3)">
-          <legend class="ggc-sr">의안 종류</legend>
-          <label class="ggc-chip"><input type="checkbox" checked><span class="text">조례안</span></label>
-          <label class="ggc-chip"><input type="checkbox" checked><span class="text">동의안</span></label>
-          <label class="ggc-chip"><input type="checkbox"><span class="text">결의안</span></label>
-          <label class="ggc-chip"><input type="checkbox"><span class="text">건의안</span></label>
-          <label class="ggc-chip"><input type="checkbox"><span class="text">청원</span></label>
-        </fieldset>
-        </details>
       </form>
 
-      <!-- ── 결과 요약 (슬롯 3) + 표 (슬롯 4) ───────────────────────────── -->
       <div class="ggc-card ggc-work-results">
-        <div class="ggc-card-head">
-          <div>
-            <div class="title">의안 검색 결과</div>
-            <div class="sub" role="status" data-work-count>총 21건 · 최근 접수순</div>
-          </div>
-          <div class="ggc-work-tools">
-            <label class="ggc-sr" for="work-sort">정렬</label>
-            <select id="work-sort" aria-label="정렬"><option value="recent">최근 접수순</option><option value="oldest">오래된 접수순</option><option value="title">의안명순</option></select>
-            <button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button" data-work-view aria-pressed="false">카드 보기</button>
-          </div>
-        </div>
         <div class="ggc-table-wrap">
-          <table class="ggc-table">
-            <caption class="ggc-sr">처리 대기 의안 목록 — 의안번호 · 의안명 · 종류 · 소관위원회 · 제안자 · 접수일 · 처리기한 · 상태</caption>
-            <thead>
-              <tr>
-                <th scope="col" style="padding-left:var(--ggc-space-5)">의안번호</th>
-                <th scope="col">의안명</th>
-                <th scope="col">종류</th>
-                <th scope="col">소관위원회</th>
-                <th scope="col" class="nowrap">제안자</th>
-                <th scope="col" class="nowrap">접수일</th>
-                <th scope="col" class="num">경과(일)</th>
-                <th scope="col">상태</th>
-                <th scope="col">동작</th>
-              </tr>
-            </thead>
+          <table class="ggc-table ggc-table--lead">
+            <caption class="ggc-sr">의안 목록. 종류 · 제안자 · 경과일은 의안명을 누르면 열린다</caption>
+            <thead><tr><th scope="col">의안번호</th><th scope="col" class="lead">의안명</th><th scope="col">소관위원회</th><th scope="col">접수일</th><th scope="col">상태</th><th scope="col">다음 할 일</th></tr></thead>
             <tbody>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0147</code></td><td><a href="#main">경기도 청년 기본조례 일부개정조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>기획재정위원회</td><td class="nowrap">김○○ 의원 외 12인</td><td class="nowrap">2026-09-04</td><td class="num">1</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>접수</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">회부</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0146</code></td><td><a href="#main">경기도 사회적경제 육성 지원 조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>경제노동위원회</td><td class="nowrap">박○○ 의원 외 8인</td><td class="nowrap">2026-09-03</td><td class="num">2</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>접수</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">회부</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0145</code></td><td><a href="#main">2026년도 제2회 추가경정예산안 동의안</a></td><td><span class="ggc-tag">동의안</span></td><td>기획재정위원회</td><td class="nowrap">경기도지사</td><td class="nowrap">2026-09-02</td><td class="num">3</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>회부</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">심사 배정</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0144</code></td><td><a href="#main">경기도 도시공원 및 녹지 등에 관한 조례 일부개정조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>건설교통위원회</td><td class="nowrap">최○○ 의원 외 5인</td><td class="nowrap">2026-09-01</td><td class="num">4</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>회부</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">심사 배정</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0143</code></td><td><a href="#main">경기도 평생교육 진흥 조례 전부개정조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>문화체육관광위원회</td><td class="nowrap">정○○ 의원 외 10인</td><td class="nowrap">2026-08-29</td><td class="num">7</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">검토보고</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0142</code></td><td><a href="#main">경기도 주차장 설치 및 관리 조례 일부개정조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>건설교통위원회</td><td class="nowrap">이○○ 의원 외 7인</td><td class="nowrap">2026-08-28</td><td class="num">8</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">검토보고</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0141</code></td><td><a href="#main">경기도 옥외광고물 등 관리 조례 일부개정조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>건설교통위원회</td><td class="nowrap">경기도지사</td><td class="nowrap">2026-08-27</td><td class="num">9</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>검토 대기</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">검토보고</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0140</code></td><td><a href="#main">경기도 장애인 이동권 보장 조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>보건복지위원회</td><td class="nowrap">한○○ 의원 외 15인</td><td class="nowrap">2026-08-27</td><td class="num">9</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">검토보고</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0139</code></td><td><a href="#main">경기도 공공기관 임원 보수 기준 조례 일부개정조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>기획재정위원회</td><td class="nowrap">오○○ 의원 외 6인</td><td class="nowrap">2026-08-26</td><td class="num">10</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>검토 대기</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">검토보고</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0138</code></td><td><a href="#main">경기도 소상공인 지원 조례 일부개정조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>경제노동위원회</td><td class="nowrap">윤○○ 의원 외 9인</td><td class="nowrap">2026-08-25</td><td class="num">11</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">검토보고</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0137</code></td><td><a href="#main">경기도 문화예술진흥 조례 일부개정조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>문화체육관광위원회</td><td class="nowrap">서○○ 의원 외 4인</td><td class="nowrap">2026-08-25</td><td class="num">11</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">검토보고</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0136</code></td><td><a href="#main">경기도 재난기본소득 지급 조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>보건복지위원회</td><td class="nowrap">경기도지사</td><td class="nowrap">2026-08-22</td><td class="num">14</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>계속심사</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">심사 일정</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0135</code></td><td><a href="#main">경기도 도시계획 조례 일부개정조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>건설교통위원회</td><td class="nowrap">강○○ 의원 외 11인</td><td class="nowrap">2026-08-21</td><td class="num">15</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">검토보고</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0134</code></td><td><a href="#main">경기도교육청 학교급식 지원 조례 일부개정조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>교육기획위원회</td><td class="nowrap">조○○ 의원 외 13인</td><td class="nowrap">2026-08-20</td><td class="num">16</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>검토 대기</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">검토보고</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0133</code></td><td><a href="#main">경기도 공유재산 관리 조례 일부개정조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>기획재정위원회</td><td class="nowrap">경기도지사</td><td class="nowrap">2026-08-19</td><td class="num">17</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">검토보고</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0132</code></td><td><a href="#main">경기도 청년 주거 지원 조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>건설교통위원회</td><td class="nowrap">임○○ 의원 외 18인</td><td class="nowrap">2026-08-18</td><td class="num">18</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>계속심사</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">심사 일정</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0131</code></td><td><a href="#main">경기도 농어업인 기본소득 지원 조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>농정해양위원회</td><td class="nowrap">배○○ 의원 외 9인</td><td class="nowrap">2026-08-14</td><td class="num">22</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">검토보고</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0130</code></td><td><a href="#main">경기도 감염병 예방 및 관리 조례 일부개정조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>보건복지위원회</td><td class="nowrap">경기도지사</td><td class="nowrap">2026-08-12</td><td class="num">24</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>검토 대기</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">검토보고</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0129</code></td><td><a href="#main">경기도 기후위기 대응 기본조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>도시환경위원회</td><td class="nowrap">문○○ 의원 외 21인</td><td class="nowrap">2026-08-11</td><td class="num">25</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">검토보고</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0128</code></td><td><a href="#main">경기도 공공산후조리원 설치 및 운영 조례 일부개정조례안</a></td><td><span class="ggc-tag ggc-tag--primary">조례안</span></td><td>보건복지위원회</td><td class="nowrap">신○○ 의원 외 7인</td><td class="nowrap">2026-08-08</td><td class="num">28</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>계속심사</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">심사 일정</button></td></tr>
-              <tr><td class="nowrap" style="padding-left:var(--ggc-space-5)"><code class="mono">2026-0127</code></td><td><a href="#main">경기도 국제교류 협력 증진 동의안</a></td><td><span class="ggc-tag">동의안</span></td><td>기획재정위원회</td><td class="nowrap">경기도지사</td><td class="nowrap">2026-08-07</td><td class="num">29</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button">검토보고</button></td></tr>
+              <tr data-kind="조례안" data-proposer="김○○ 의원 외 12인" data-days="1"><td><code class="mono">2026-0147</code></td><td class="lead"><a href="#main">경기도 청년 기본조례 일부개정조례안</a></td><td>기획재정위원회</td><td>2026-09-04</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>접수</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">회부</button></td></tr>
+              <tr data-kind="조례안" data-proposer="박○○ 의원 외 8인" data-days="2"><td><code class="mono">2026-0146</code></td><td class="lead"><a href="#main">경기도 사회적경제 육성 지원 조례안</a></td><td>경제노동위원회</td><td>2026-09-03</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>접수</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">회부</button></td></tr>
+              <tr data-kind="동의안" data-proposer="경기도지사" data-days="3"><td><code class="mono">2026-0145</code></td><td class="lead"><a href="#main">2026년도 제2회 추가경정예산안 동의안</a></td><td>기획재정위원회</td><td>2026-09-02</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>회부</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">심사 배정</button></td></tr>
+              <tr data-kind="조례안" data-proposer="최○○ 의원 외 5인" data-days="4"><td><code class="mono">2026-0144</code></td><td class="lead"><a href="#main">경기도 도시공원 및 녹지 등에 관한 조례 일부개정조례안</a></td><td>건설교통위원회</td><td>2026-09-01</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>회부</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">심사 배정</button></td></tr>
+              <tr data-kind="조례안" data-proposer="정○○ 의원 외 10인" data-days="7"><td><code class="mono">2026-0143</code></td><td class="lead"><a href="#main">경기도 평생교육 진흥 조례 전부개정조례안</a></td><td>문화체육관광위원회</td><td>2026-08-29</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">검토보고</button></td></tr>
+              <tr data-kind="조례안" data-proposer="이○○ 의원 외 7인" data-days="8"><td><code class="mono">2026-0142</code></td><td class="lead"><a href="#main">경기도 주차장 설치 및 관리 조례 일부개정조례안</a></td><td>건설교통위원회</td><td>2026-08-28</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">검토보고</button></td></tr>
+              <tr data-kind="조례안" data-proposer="경기도지사" data-days="9"><td><code class="mono">2026-0141</code></td><td class="lead"><a href="#main">경기도 옥외광고물 등 관리 조례 일부개정조례안</a></td><td>건설교통위원회</td><td>2026-08-27</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>검토 대기</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">검토보고</button></td></tr>
+              <tr data-kind="조례안" data-proposer="한○○ 의원 외 15인" data-days="9"><td><code class="mono">2026-0140</code></td><td class="lead"><a href="#main">경기도 장애인 이동권 보장 조례안</a></td><td>보건복지위원회</td><td>2026-08-27</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">검토보고</button></td></tr>
+              <tr data-kind="조례안" data-proposer="오○○ 의원 외 6인" data-days="10"><td><code class="mono">2026-0139</code></td><td class="lead"><a href="#main">경기도 공공기관 임원 보수 기준 조례 일부개정조례안</a></td><td>기획재정위원회</td><td>2026-08-26</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>검토 대기</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">검토보고</button></td></tr>
+              <tr data-kind="조례안" data-proposer="윤○○ 의원 외 9인" data-days="11"><td><code class="mono">2026-0138</code></td><td class="lead"><a href="#main">경기도 소상공인 지원 조례 일부개정조례안</a></td><td>경제노동위원회</td><td>2026-08-25</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">검토보고</button></td></tr>
+              <tr data-kind="조례안" data-proposer="서○○ 의원 외 4인" data-days="11"><td><code class="mono">2026-0137</code></td><td class="lead"><a href="#main">경기도 문화예술진흥 조례 일부개정조례안</a></td><td>문화체육관광위원회</td><td>2026-08-25</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">검토보고</button></td></tr>
+              <tr data-kind="조례안" data-proposer="경기도지사" data-days="14"><td><code class="mono">2026-0136</code></td><td class="lead"><a href="#main">경기도 재난기본소득 지급 조례안</a></td><td>보건복지위원회</td><td>2026-08-22</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>계속심사</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">심사 일정</button></td></tr>
+              <tr data-kind="조례안" data-proposer="강○○ 의원 외 11인" data-days="15"><td><code class="mono">2026-0135</code></td><td class="lead"><a href="#main">경기도 도시계획 조례 일부개정조례안</a></td><td>건설교통위원회</td><td>2026-08-21</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">검토보고</button></td></tr>
+              <tr data-kind="조례안" data-proposer="조○○ 의원 외 13인" data-days="16"><td><code class="mono">2026-0134</code></td><td class="lead"><a href="#main">경기도교육청 학교급식 지원 조례 일부개정조례안</a></td><td>교육기획위원회</td><td>2026-08-20</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>검토 대기</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">검토보고</button></td></tr>
+              <tr data-kind="조례안" data-proposer="경기도지사" data-days="17"><td><code class="mono">2026-0133</code></td><td class="lead"><a href="#main">경기도 공유재산 관리 조례 일부개정조례안</a></td><td>기획재정위원회</td><td>2026-08-19</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">검토보고</button></td></tr>
+              <tr data-kind="조례안" data-proposer="임○○ 의원 외 18인" data-days="18"><td><code class="mono">2026-0132</code></td><td class="lead"><a href="#main">경기도 청년 주거 지원 조례안</a></td><td>건설교통위원회</td><td>2026-08-18</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>계속심사</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">심사 일정</button></td></tr>
+              <tr data-kind="조례안" data-proposer="배○○ 의원 외 9인" data-days="22"><td><code class="mono">2026-0131</code></td><td class="lead"><a href="#main">경기도 농어업인 기본소득 지원 조례안</a></td><td>농정해양위원회</td><td>2026-08-14</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">검토보고</button></td></tr>
+              <tr data-kind="조례안" data-proposer="경기도지사" data-days="24"><td><code class="mono">2026-0130</code></td><td class="lead"><a href="#main">경기도 감염병 예방 및 관리 조례 일부개정조례안</a></td><td>보건복지위원회</td><td>2026-08-12</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>검토 대기</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">검토보고</button></td></tr>
+              <tr data-kind="조례안" data-proposer="문○○ 의원 외 21인" data-days="25"><td><code class="mono">2026-0129</code></td><td class="lead"><a href="#main">경기도 기후위기 대응 기본조례안</a></td><td>도시환경위원회</td><td>2026-08-11</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">검토보고</button></td></tr>
+              <tr data-kind="조례안" data-proposer="신○○ 의원 외 7인" data-days="28"><td><code class="mono">2026-0128</code></td><td class="lead"><a href="#main">경기도 공공산후조리원 설치 및 운영 조례 일부개정조례안</a></td><td>보건복지위원회</td><td>2026-08-08</td><td><span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>계속심사</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">심사 일정</button></td></tr>
+              <tr data-kind="동의안" data-proposer="경기도지사" data-days="29"><td><code class="mono">2026-0127</code></td><td class="lead"><a href="#main">경기도 국제교류 협력 증진 동의안</a></td><td>기획재정위원회</td><td>2026-08-07</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>심사</span></td><td><button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button">검토보고</button></td></tr>
             </tbody>
           </table>
         </div>
-        <div class="ggc-card-foot ggc-card-foot--inset" style="justify-content:center">
-          <nav class="ggc-pagination" aria-label="페이지" style="width:100%">
-            <span class="summary">1 / 2쪽</span>
-            <a class="nav" href="#main" aria-disabled="true" tabindex="-1"><svg class="ggc-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>이전</a>
-            <ol class="pages">
-              <li><a href="#main" aria-current="page"><span class="ggc-sr">현재 페이지 </span>1</a></li>
-              <li><a href="#main">2</a></li>
-            </ol>
-            <a class="nav" href="#main">다음<svg class="ggc-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
-          </nav>
-        </div>
-      </div>
-
-      <div class="ex-note" style="margin-top:var(--ggc-space-7)">
-        <p><b>세 상태를 함께 만든다.</b> 빈 상태는 <b>필터 때문인지 데이터가 없는 건지 구분</b>해 문구를 다르게 한다
-        ("조건에 맞는 의안이 없습니다 — 필터를 바꿔 보세요" / "접수된 의안이 없습니다. 의안 등록으로 시작합니다").
-        오류는 표 자리에 재시도 버튼, 로딩은 <code>.ggc-skeleton</code> 으로 행 높이를 유지한다 —
-        <a href="components-overlay.html">오버레이 · 상태</a> 쪽에 실물이 있다.
-        React 라면 <code>@ggc/ggc-data-table</code>(TanStack) 이 정렬 · 열 표시 · 쪽 이동 · 빈 상태 구분까지 한 번에 준다.</p>
+        <div class="ggc-card-foot"><nav class="ggc-pagination" aria-label="페이지"></nav></div>
       </div>
 
     </main>
   </div>
 
-  <footer class="ggc-footer">
-    <div class="inner">
-      예시 데이터다 · 의안명 · 숫자 · 이름은 전부 가상 ·
-      정본 <code style="font-family:var(--ggc-font-mono)">design/ggc-components.css</code> v4.0
-    </div>
-  </footer>
 </div>
 
 <script src="../ggc-behaviors.js"></script>

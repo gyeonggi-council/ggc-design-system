@@ -26,9 +26,9 @@
 
 ```html
 <li><span class="name">검토보고서.hwpx</span><span class="size">184KB</span>
-    <button class="remove" type="button" aria-label="검토보고서.hwpx 삭제">✕</button></li>
+    <button class="remove" type="button" aria-label="검토보고서.hwpx 삭제"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button></li>
 <li class="is-error"><span class="name">비용추계서.xlsx</span><span class="size">2.1MB</span>
-    <button class="remove" type="button" aria-label="비용추계서.xlsx 삭제">✕</button>
+    <button class="remove" type="button" aria-label="비용추계서.xlsx 삭제"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     <span class="error">허용되지 않는 형식이다 — HWP · PDF 만</span></li>
 ```
 

@@ -17,10 +17,14 @@
 | 브레드크럼 `.ggc-breadcrumb` | [breadcrumb.md](breadcrumb.md) | components-nav | 있음 |
 | 탭 `.ggc-tabs` | [tabs.md](tabs.md) | components-nav | 있음 |
 | 페이지네이션 `.ggc-pagination` | [pagination.md](pagination.md) | components-nav | 있음 |
+| 한 줄 도구 줄 `.ggc-toolbar` (아이콘 단추 · 이름 열이 넓은 표) | [toolbar.md](toolbar.md) | explore · workbench · process | 있음 (v4.1) |
+| 높이를 묶은 갱신 칸 `.ggc-lines` | [lines.md](lines.md) | operate | 있음 (v4.1) |
+| 업무 작업 셸 `.ggc-shell--work` (한 장 화면 `--fill`) | [shell.md](shell.md) | 업무 화면 전부 | 있음 (v4.1) |
 | 셀렉트 `.ggc-select` | [select.md](select.md) | [components-forms](../../design/examples/components-forms.html) | 있음 |
 | 체크박스 · 라디오 · 칩 `.ggc-check` `.ggc-radio` `.ggc-chip` | [check-radio.md](check-radio.md) | components-forms | 있음 |
 | 알림 `.ggc-alert` | [alert.md](alert.md) | [components-overlay](../../design/examples/components-overlay.html) | 있음 |
 | 모달 `.ggc-modal` (전체 화면 `--full` — 서명 · 제출 전 확인 · 문서 크게 보기) | [modal.md](modal.md) | components-overlay · [public/solo](../../design/examples/public/solo.html) | 있음 (`--full` v3.2) |
+| 정보 서랍 `.ggc-modal--sheet` (오른쪽 · 한 건의 담당 · 소관 · 시각 · 이력 요약) | [sheet.md](sheet.md) | components-overlay · explore · dashboard | 있음 (v4.1) |
 | 하단 액션바 `.ggc-actionbar` | [actionbar.md](actionbar.md) | components-overlay | 있음 |
 | 스피너 `.ggc-spinner` | [spinner.md](spinner.md) | components-overlay | 있음 |
 | 스켈레톤 `.ggc-skeleton` | [skeleton.md](skeleton.md) | components-overlay | 있음 |
@@ -36,6 +40,7 @@
 | 페이지 내 내비 `.ggc-in-page-nav` | [in-page-nav.md](in-page-nav.md) | components-nav | 있음 |
 | 토스트 `.ggc-toast` | [toast.md](toast.md) | components-overlay | 있음 |
 | 툴팁 `.ggc-tooltip` | [tooltip.md](tooltip.md) | components-overlay | 있음 |
+| 토글팁 `.ggc-toggletip` (누르면 열리는 짧은 설명) | [toggletip.md](toggletip.md) | components-overlay · dashboard | 있음 (v4.1) |
 | 빈 상태 `.ggc-empty` | [empty.md](empty.md) | components-overlay | 있음 |
 | 버튼 `.ggc-btn` | [button.md](button.md) | [components](../../design/examples/components.html) | 있음 |
 | 배지 · 태그 `.ggc-badge` `.ggc-tag` | [badge.md](badge.md) | components | 있음 |
@@ -49,7 +54,7 @@
 | 타이포 스케일 · 아이콘 `.ggc-h1/h2/h3` `.ggc-icon` | [../guides/typography.md](../guides/typography.md) · [../guides/icons.md](../guides/icons.md) | tokens · 전 쪽 | 있음 (v3) |
 | QR 로그인 `.ggc-qr` | [qr-login.md](qr-login.md) | login | 있음 |
 | 진행 막대 (센 값이 있을 때만) `.ggc-progress` | [progress.md](progress.md) | [workbench](../../design/examples/workbench.html) · public/solo | 있음 (v3.2) |
-| 긴 작업 진행 (3초 넘는 시스템 작업) `.ggc-job` | [job.md](job.md) | workbench | 있음 (v3.2) |
+| 긴 작업 진행 (3초 넘는 시스템 작업) `.ggc-job` | [job.md](job.md) | workbench · components-overlay | 있음 (v3.2) |
 | 휴대폰 1인 링크 화면 (대민 셸 생략) `.ggc-solo` | [solo.md](solo.md) | public/solo | 있음 (v3.2) |
 | 서명 패드 `.ggc-signature` | [signature.md](signature.md) | public/solo | 있음 (v3.2) |
 | 문서 미리보기 틀 (렌더러는 서비스) `.ggc-viewer` | [viewer.md](viewer.md) | workbench | 있음 (v3.2) |

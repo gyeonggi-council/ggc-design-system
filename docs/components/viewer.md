@@ -29,6 +29,40 @@
 </figure>
 ```
 
+## 맞춤 — `data-fit` (기본)
+
+새 화면은 배율 단추 대신 맞춤을 고르게 한다([ADR 0018](../decisions/0018-work-screen-defaults.md)). 처음은 **쪽 맞춤**이다 — 첫 쪽 전체가 칸 안에 보인다.
+
+```html
+<figure class="ggc-viewer" data-ggc-viewer data-fit="page" data-state="ready">
+  <div class="ggc-viewer-tools" role="group" aria-label="문서 도구">
+    <div class="start"><h2 class="title">하반기 만족도 조사 결과</h2></div>
+    <span class="group">
+      <button class="ggc-btn ggc-btn--ghost ggc-btn--sm ggc-btn--icon" type="button" data-ggc-viewer-page="prev" aria-label="이전 쪽">…</button>
+      <span class="page"><output>1</output> / 2</span>
+      <button class="ggc-btn ggc-btn--ghost ggc-btn--sm ggc-btn--icon" type="button" data-ggc-viewer-page="next" aria-label="다음 쪽">…</button>
+      <span class="ggc-segmented ggc-segmented--sm" role="group" aria-label="맞춤">
+        <button type="button" data-ggc-viewer-fit="page" aria-pressed="true">쪽 맞춤</button>
+        <button type="button" data-ggc-viewer-fit="width" aria-pressed="false">폭 맞춤</button>
+        <button type="button" data-ggc-viewer-fit="spread" aria-pressed="false">두 쪽</button>
+      </span>
+    </span>
+    <div class="end">…상세보기 · 내려받기 · 주 단추…</div>
+  </div>
+```
+
+| 값 | 보이는 것 |
+|---|---|
+| `page` | 한 쪽 전체 |
+| `width` | 칸 폭에 맞춘 쪽 |
+| `spread` | 두 쪽을 나란히. 휴대폰에서는 고를 수 없다 |
+
+- 이름(`.start`) · 도구(`.group`) · 할 일(`.end`)이 한 줄이고 도구가 늘 가운데다. 이름을 문서 위에 한 번 더 쓰지 않는다.
+- 맞춤을 바꿔도 보던 쪽에 머문다. 더 크게 · 작게는 문서 위에서 Ctrl+휠, 초점이 문서에 있을 때 `+` `-` `0` 이다.
+- 휴대폰은 폭에 맞춘 쪽을 밀어서 읽는다. 맞춤과 쪽 단추는 숨는다.
+- 다른 문서를 고르면 첫 쪽부터 보인다 — 서비스가 `.ggc-viewer-body` 의 `scrollTop` 을 0 으로 돌린다.
+- `data-fit` 이 없는 옛 마크업은 배율 단추로 그대로 동작한다.
+
 ## 변형 — iframe 렌더러 `--frame`
 
 ```html

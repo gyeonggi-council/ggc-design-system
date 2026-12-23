@@ -46,7 +46,7 @@ CANON_FILES = ("ggc-tokens.css", "ggc-components.css", "ggc-public.css",
                "ggc-fonts.css", "ggc-behaviors.js", "ggc-icons.svg")   # v3.0: 아이콘 스프라이트(생성물)도 정본 사본 대조
 # 프로필별로 기대하는 공통 셸 (D3). 대민은 계약 §9 — 업무 GNB/LNB 를 쓰지 않는다.
 SHELL_EXPECT = {
-    "work":   (("ggc-utility-bar", "유틸리티 바"), ("ggc-footer", "공통 푸터")),
+    "work":   (("ggc-utility-bar", "유틸리티 바"),),   # v4.1(ADR 0018): 업무 화면에는 바닥 글을 두지 않는다
     "public": (("ggc-skip-link", "스킵 링크"), ("ggc-masthead", "마스트헤드"),
                ("ggc-footer--public", "공개 푸터"), ("ggc-identifier", "아이덴티파이어")),
 }

@@ -9,6 +9,15 @@
 <link rel="stylesheet" href="../ggc-tokens.css">
 <link rel="stylesheet" href="../ggc-components.css">
 <link rel="stylesheet" href="examples.css">
+<style>
+/* dashboard.html 전용 — 지금 할 일 하나를 크게. 값은 전부 정본 토큰 var() */
+.db-now { padding-top: var(--ggc-space-4); padding-bottom: var(--ggc-space-4); background: var(--ggc-surface-inset); }
+.db-now .title { font-size: var(--ggc-text-lg); }
+.db-due { font-variant-numeric: tabular-nums; }
+@media (min-width: 601px) { .ggc-work-dashboard .ggc-list-row .ggc-btn { min-width: calc(var(--ggc-space-11) + var(--ggc-space-6)); } }
+@media (max-width: 600px) { .ggc-work-dashboard .ggc-btn--ghost { padding-right: 0; } }
+.ggc-work-dashboard .count { font-variant-numeric: tabular-nums; color: var(--ggc-text-muted); font-weight: 600; }
+</style>
 </head>
 <body class="ex-body">
 <!-- ggc-icons:begin — 생성물. design/build-icons.py 가 갈아 끼운다. 손으로 고치지 말 것 -->
@@ -16,7 +25,7 @@
 <!-- ggc-icons:end -->
 <a class="ggc-skip-link" href="#main">본문 바로가기</a>
 
-<div class="ggc-shell">
+<div class="ggc-shell ggc-shell--work">
 
   <div class="ggc-utility-bar">
     <div class="inner">
@@ -39,7 +48,8 @@
         <span class="svc">의정지원 플랫폼</span>
       </span>
     </a>
-    <div class="ggc-gnb-page"><!-- 홈(Monitor)은 경로가 없다 — 비워 둔다(ADR 0010) --></div>
+    <strong class="ggc-gnb-now" aria-hidden="true">대시보드</strong>
+    <span class="ggc-gnb-spacer"></span>
     <div class="ggc-search">
       <svg class="ggc-icon" aria-hidden="true"><use href="#i-search"/></svg>
       <label for="q" class="ggc-sr">의안 · 조례 검색</label>
@@ -51,294 +61,195 @@
   </header>
 
   <div class="ggc-shell-body">
-    <nav class="ggc-lnb ggc-scroll" aria-label="예제 목록">
+    <nav class="ggc-lnb ggc-scroll" aria-label="예제 목록" data-ggc-lnb-collapse="hide">
       <div class="ggc-lnb-group">갤러리</div>
       <a class="ggc-lnb-item" href="index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-house"/></svg><span class="label">개요</span></a>
       <a class="ggc-lnb-item" href="tokens.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="label">토큰 · 팔레트</span></a>
       <a class="ggc-lnb-item" href="components.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-columns-3"/></svg><span class="label">컴포넌트 카탈로그</span></a>
       <a class="ggc-lnb-item" href="components-forms.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-square-check"/></svg><span class="label">폼 컨트롤</span></a>
       <a class="ggc-lnb-item" href="components-nav.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-list"/></svg><span class="label">내비게이션 · 탭</span></a>
-      <a class="ggc-lnb-item" href="components-overlay.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-message-square"/></svg><span class="label">오버레이 · 상태 · 본문</span></a>
+      <a class="ggc-lnb-item" href="components-overlay.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-message-square"/></svg><span class="label">오버레이 · 상태</span></a>
       <div class="ggc-lnb-divider"></div>
-      <div class="ggc-lnb-group">실물 화면</div>
-      <a class="ggc-lnb-item" href="dashboard.html" aria-current="page"><svg class="ggc-icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="label">대시보드 · Monitor</span></a>
-      <a class="ggc-lnb-item" href="explore.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-table-2"/></svg><span class="label">의안 목록 · Explore</span></a>
-      <a class="ggc-lnb-item" href="wizard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-file-text"/></svg><span class="label">위저드 · Configure</span></a>
-      <a class="ggc-lnb-item" href="login.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-qr-code"/></svg><span class="label">QR 로그인 · Entry</span></a>
-      <a class="ggc-lnb-item" href="less.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-eye-off"/></svg><span class="label">덜어내기 전/후 · Less</span></a>
-      <a class="ggc-lnb-item" href="operate.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg><span class="label">실시간 회의 · Operate</span></a>
-      <a class="ggc-lnb-item" href="workbench.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-panel-left"/></svg><span class="label">두 칸 작업대 · Workbench</span></a>
-      <a class="ggc-lnb-item" href="public/solo.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-smartphone"/></svg><span class="label">휴대폰 링크 · Solo</span></a>
-      <a class="ggc-lnb-item" href="public/index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="label">대민 셸 · Public</span></a>
+      <div class="ggc-lnb-group">업무 화면</div>
+      <a class="ggc-lnb-item" href="dashboard.html" aria-current="page"><svg class="ggc-icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="label">대시보드</span></a>
+      <a class="ggc-lnb-item" href="explore.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-table-2"/></svg><span class="label">의안 목록</span></a>
+      <a class="ggc-lnb-item" href="workbench.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-panel-left"/></svg><span class="label">주간 보고</span></a>
+      <a class="ggc-lnb-item" href="operate.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg><span class="label">실시간 회의</span></a>
+      <a class="ggc-lnb-item" href="process.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-download"/></svg><span class="label">영상 추출</span></a>
+      <a class="ggc-lnb-item" href="wizard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-file-text"/></svg><span class="label">조례 초안</span></a>
+      <a class="ggc-lnb-item" href="login.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-qr-code"/></svg><span class="label">QR 로그인</span></a>
+      <a class="ggc-lnb-item" href="less.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-eye-off"/></svg><span class="label">덜어내기</span></a>
+      <div class="ggc-lnb-divider"></div>
+      <div class="ggc-lnb-group">밖에서 여는 화면</div>
+      <a class="ggc-lnb-item" href="public/solo.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-smartphone"/></svg><span class="label">휴대폰 링크</span></a>
+      <a class="ggc-lnb-item" href="public/index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="label">대민 화면</span></a>
     </nav>
 
     <main class="ggc-shell-main ggc-work ggc-work-dashboard" id="main" aria-labelledby="page-title">
 
-      <div class="ex-note" style="margin-top:0">
-        <p><b>이 화면은 예시 데이터다.</b> Monitor archetype 이 실제 업무 화면으로
-        조립되면 어떻게 되는지 보여 주려고 만들었고, 여기 나오는 숫자·의안명·이름은
-        전부 가상이다. 업무 배치는 정본의 <code>.ggc-work</code>를 사용하며,
-        좁은 화면에서도 전환 버튼으로 결재·일정·정비 현황을 모두 확인할 수 있다.</p>
-      </div>
-
-      <!-- h1 은 본문 첫 줄(ADR 0010). Monitor 는 화면 이름이 제목이고 인사말·회기 맥락이 .desc 다 -->
       <div class="ggc-page-head">
         <div class="row">
-          <div>
+          <div class="lead">
             <h1 class="ggc-page-title" id="page-title">대시보드</h1>
-            <p class="desc">
-              제12대 제3차 정례회 2026-08-18 ~ 2026-09-05 · 18일차
-              <span class="ggc-badge ggc-badge--session" style="margin-left:8px"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>회기 중</span>
-            </p>
+            <span>제3차 정례회</span>
+            <details class="ggc-toggletip">
+              <summary aria-label="회기 기간"><svg class="ggc-icon" aria-hidden="true"><use href="#i-info"/></svg></summary>
+              <div class="ggc-toggletip-body">제12대 · 2026-08-18 ~ 2026-09-05 · 오늘 18일차</div>
+            </details>
           </div>
           <div class="actions">
-            <button class="ggc-btn ggc-btn--secondary" type="button">회기 전환</button>
-            <button class="ggc-btn ggc-btn--primary" type="button"><svg class="ggc-icon" aria-hidden="true"><use href="#i-plus"/></svg>의안 등록</button>
+            <button class="ggc-btn ggc-btn--secondary" type="button"><svg class="ggc-icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="label">의안 등록</span></button>
           </div>
         </div>
       </div>
 
-      <!-- ── 통계 4종 (Monitor 최상단 고정) ───────────────────────────── -->
-      <div class="ggc-stat-grid">
-        <div class="ggc-stat">
-          <div class="label-row">
-            <span class="label">접수 의안</span>
-            <span class="icon icon--info" aria-hidden="true"><svg class="ggc-icon ggc-icon--lg" aria-hidden="true"><use href="#i-clipboard-list"/></svg></span>
-          </div>
-          <div class="value">147<span class="unit">건</span></div>
-          <div class="trend trend--up"><svg class="ggc-icon" aria-hidden="true"><use href="#i-trending-up"/></svg>전 회기 대비 12건</div>
-        </div>
-        <div class="ggc-stat">
-          <div class="label-row">
-            <span class="label">가결</span>
-            <span class="icon icon--success" aria-hidden="true"><svg class="ggc-icon ggc-icon--lg" aria-hidden="true"><use href="#i-check"/></svg></span>
-          </div>
-          <div class="value">118<span class="unit">건</span></div>
-          <div class="trend trend--up"><svg class="ggc-icon" aria-hidden="true"><use href="#i-trending-up"/></svg>처리율 80.3%</div>
-        </div>
-        <div class="ggc-stat">
-          <div class="label-row">
-            <span class="label">계속심사</span>
-            <span class="icon icon--warning" aria-hidden="true"><svg class="ggc-icon ggc-icon--lg" aria-hidden="true"><use href="#i-clock"/></svg></span>
-          </div>
-          <div class="value">21<span class="unit">건</span></div>
-          <div class="trend trend--warn">기한 임박 4건</div>
-        </div>
-        <div class="ggc-stat">
-          <div class="label-row">
-            <span class="label">부결 · 폐기</span>
-            <span class="icon icon--danger" aria-hidden="true"><svg class="ggc-icon ggc-icon--lg" aria-hidden="true"><use href="#i-x"/></svg></span>
-          </div>
-          <div class="value">8<span class="unit">건</span></div>
-          <div class="trend trend--down"><svg class="ggc-icon" aria-hidden="true"><use href="#i-trending-down"/></svg>전 회기 대비 3건</div>
-        </div>
+      <!-- 요약 숫자는 한 줄 띠. 누르면 그 목록으로 간다 -->
+      <div class="ggc-stat-strip">
+        <a href="explore.html"><span class="label">접수</span><strong>147</strong></a>
+        <a href="explore.html"><span class="label">가결</span><strong>118</strong></a>
+        <a href="explore.html"><span class="label">계속심사</span><strong>21</strong><span class="note">기한 임박 4</span></a>
+        <a href="explore.html"><span class="label">부결 · 폐기</span><strong>8</strong></a>
       </div>
 
-      <!-- ── 2단 격자 ─────────────────────────────────────────────────── -->
-      <div class="ggc-work-switch" aria-label="대시보드 보기">
-        <button class="ggc-btn ggc-btn--secondary" type="button" data-work-pane="primary" aria-pressed="true">결재 · 처리 현황</button>
-        <button class="ggc-btn ggc-btn--secondary" type="button" data-work-pane="secondary" aria-pressed="false">일정 · 조례 정비</button>
+      <div class="ggc-work-switch" role="group" aria-label="대시보드 영역">
+        <button class="ggc-btn ggc-btn--secondary" type="button" data-work-pane="primary" aria-pressed="true">내 차례 8</button>
+        <button class="ggc-btn ggc-btn--secondary" type="button" data-work-pane="secondary" aria-pressed="false">일정 · 정비</button>
       </div>
+
       <div class="ggc-work-grid">
-
-        <!-- 좌: 결재 흐름 — flex:1 1 560px 는 "560px 아래로는 접는다" 는 뜻이다 -->
         <div class="ggc-work-stack ggc-work-primary">
-
-          <div class="ggc-card">
-            <div class="ggc-card-head">
-              <div>
-                <div class="title">입법검토보고서 결재 흐름</div>
-                <div class="sub">최근 7일 · 12건</div>
-              </div>
-              <a class="action" href="#main">전체 보기</a>
+          <!-- 지금 할 일 하나만 크게(db-now) — 진한 단추도 거기 하나 -->
+          <section class="ggc-card" aria-labelledby="db-task">
+            <div class="ggc-card-head"><h2 class="title" id="db-task">내 차례 <span class="count">8</span></h2></div>
+            <div class="ggc-list-row db-now">
+              <div class="body"><div class="title"><a class="ggc-link ggc-link--quiet" href="#rv-1" data-ggc-modal-open="#rv-1">경기도 사회적경제 육성 지원 조례안 검토보고</a></div></div>
+              <div class="end"><span class="ggc-tag ggc-tag--danger">오늘 마감</span><a class="ggc-btn ggc-btn--primary ggc-btn--sm" href="wizard.html">검토보고 작성</a></div>
             </div>
             <div class="ggc-list-row">
-              <div class="body">
-                <div class="title">경기도 청년 기본조례 일부개정조례안 검토보고</div>
-                <div class="meta">기획재정위원회 · 정책지원관 이○○ <span class="ggc-tag ggc-tag--primary">본회의</span></div>
-              </div>
-              <div class="end">
-                <span class="ggc-badge ggc-badge--approved"><svg class="ggc-icon" aria-hidden="true"><use href="#i-check"/></svg>승인</span>
-                <span>08-21 16:40</span>
-              </div>
+              <div class="body"><div class="title"><a class="ggc-link ggc-link--quiet" href="#rv-2" data-ggc-modal-open="#rv-2">경기도 도시공원 및 녹지 등에 관한 조례 일부개정조례안 검토보고</a></div></div>
+              <div class="end"><span class="ggc-tag ggc-tag--danger">오늘 마감</span><a class="ggc-btn ggc-btn--ghost ggc-btn--sm" href="wizard.html">반려 사유 확인</a></div>
             </div>
             <div class="ggc-list-row">
-              <div class="body">
-                <div class="title">경기도 사회적경제 육성 지원 조례안 검토보고</div>
-                <div class="meta">경제노동위원회 · 정책지원관 박○○ <span class="ggc-tag ggc-tag--info">상임위</span></div>
-              </div>
-              <div class="end">
-                <span class="ggc-badge ggc-badge--pending"><svg class="ggc-icon" aria-hidden="true"><use href="#i-clock"/></svg>대기</span>
-                <span>08-21 11:02</span>
-              </div>
+              <div class="body"><div class="title"><a class="ggc-link ggc-link--quiet" href="#rv-3" data-ggc-modal-open="#rv-3">경기도 평생교육 진흥 조례 전부개정조례안 검토보고</a></div></div>
+              <div class="end"><span class="db-due">08-24</span><a class="ggc-btn ggc-btn--ghost ggc-btn--sm" href="wizard.html">결재</a></div>
             </div>
             <div class="ggc-list-row">
-              <div class="body">
-                <div class="title">경기도 도시공원 및 녹지 등에 관한 조례 일부개정조례안 검토보고</div>
-                <div class="meta">건설교통위원회 · 정책지원관 최○○ <span class="ggc-tag ggc-tag--info">상임위</span></div>
-              </div>
-              <div class="end">
-                <span class="ggc-badge ggc-badge--rejected"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg>반려</span>
-                <span>08-20 17:25</span>
-              </div>
+              <div class="body"><div class="title"><a class="ggc-link ggc-link--quiet" href="#rv-4" data-ggc-modal-open="#rv-4">경기도 청년 기본조례 일부개정조례안 검토보고</a></div></div>
+              <div class="end"><span class="db-due">08-24</span><a class="ggc-btn ggc-btn--ghost ggc-btn--sm" href="wizard.html">결재</a></div>
             </div>
             <div class="ggc-list-row">
-              <div class="body">
-                <div class="title">경기도 평생교육 진흥 조례 전부개정조례안 검토보고</div>
-                <div class="meta">문화체육관광위원회 · 정책지원관 정○○ <span class="ggc-tag ggc-tag--primary">본회의</span></div>
-              </div>
-              <div class="end">
-                <span class="ggc-badge ggc-badge--approved"><svg class="ggc-icon" aria-hidden="true"><use href="#i-check"/></svg>승인</span>
-                <span>08-20 09:14</span>
-              </div>
+              <div class="body"><div class="title"><a class="ggc-link ggc-link--quiet" href="#rv-5" data-ggc-modal-open="#rv-5">경기도 공공기관 임원 보수 기준 조례 일부개정조례안 검토보고</a></div></div>
+              <div class="end"><span class="db-due">08-25</span><a class="ggc-btn ggc-btn--ghost ggc-btn--sm" href="wizard.html">결재</a></div>
             </div>
-            <div class="ggc-card-foot ggc-card-foot--inset ggc-card-foot--center">
-              <a class="action" href="#main">8건 더 보기</a>
+            <div class="ggc-list-row">
+              <div class="body"><div class="title"><a class="ggc-link ggc-link--quiet" href="#rv-6" data-ggc-modal-open="#rv-6">경기도 문화예술진흥 조례 일부개정조례안 검토보고</a></div></div>
+              <div class="end"><span class="db-due">08-26</span><a class="ggc-btn ggc-btn--ghost ggc-btn--sm" href="wizard.html">결재</a></div>
             </div>
-          </div>
-
-          <div class="ggc-card">
-            <div class="ggc-card-head">
-              <div>
-                <div class="title">위원회별 처리 현황</div>
-                <div class="sub">제12대 제3차 정례회 기준</div>
-              </div>
-              <a class="action" href="#main">내려받기</a>
+            <div class="ggc-list-row">
+              <div class="body"><div class="title"><a class="ggc-link ggc-link--quiet" href="#rv-7" data-ggc-modal-open="#rv-7">경기도 재난기본소득 지급 조례안 검토보고</a></div></div>
+              <div class="end"><span class="db-due">08-27</span><a class="ggc-btn ggc-btn--ghost ggc-btn--sm" href="wizard.html">결재</a></div>
             </div>
-            <div class="ggc-table-wrap" style="padding:0 var(--ggc-space-5) var(--ggc-space-5)">
-              <table class="ggc-table">
-                <caption class="ggc-sr">위원회별 의안 처리 현황</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">위원회</th>
-                    <th scope="col" class="num">접수</th>
-                    <th scope="col" class="num">가결</th>
-                    <th scope="col" class="num">계속심사</th>
-                    <th scope="col" class="num">처리율</th>
-                    <th scope="col">상태</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td>기획재정위원회</td><td class="num">38</td><td class="num">31</td><td class="num">5</td><td class="num">81.6%</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>회기 중</span></td></tr>
-                  <tr><td>경제노동위원회</td><td class="num">29</td><td class="num">24</td><td class="num">4</td><td class="num">82.8%</td><td><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>회기 중</span></td></tr>
-                  <tr><td>문화체육관광위원회</td><td class="num">22</td><td class="num">19</td><td class="num">2</td><td class="num">86.4%</td><td><span class="ggc-badge ggc-badge--meeting"><svg class="ggc-icon" aria-hidden="true"><use href="#i-calendar-check"/></svg>회의일</span></td></tr>
-                  <tr><td>보건복지위원회</td><td class="num">34</td><td class="num">28</td><td class="num">6</td><td class="num">82.4%</td><td><span class="ggc-badge ggc-badge--recess"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle"/></svg>비회기</span></td></tr>
-                  <tr><td>건설교통위원회</td><td class="num">24</td><td class="num">16</td><td class="num">4</td><td class="num">66.7%</td><td><span class="ggc-badge ggc-badge--recess"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle"/></svg>비회기</span></td></tr>
-                </tbody>
-                <tfoot>
-                  <tr><td>합계</td><td class="num">147</td><td class="num">118</td><td class="num">21</td><td class="num">80.3%</td><td></td></tr>
-                </tfoot>
-              </table>
+            <div class="ggc-list-row">
+              <div class="body"><div class="title"><a class="ggc-link ggc-link--quiet" href="#rv-8" data-ggc-modal-open="#rv-8">경기도 도시계획 조례 일부개정조례안 검토보고</a></div></div>
+              <div class="end"><span class="db-due">08-28</span><a class="ggc-btn ggc-btn--ghost ggc-btn--sm" href="wizard.html">결재</a></div>
             </div>
-          </div>
-
+          </section>
         </div>
 
-        <!-- 우: 일정 · 정비 필요 -->
         <div class="ggc-work-stack ggc-work-secondary">
-
-          <div class="ggc-card">
-            <div class="ggc-card-head">
-              <div><div class="title">이번 주 일정</div><div class="sub">08-24 ~ 08-30</div></div>
+          <section class="ggc-card" aria-labelledby="db-cal">
+            <div class="ggc-card-head"><h2 class="title" id="db-cal">이번 주 일정</h2></div>
+            <div class="ggc-list-row">
+              <div class="body"><div class="title"><a class="ggc-link ggc-link--quiet" href="#sc-1" data-ggc-modal-open="#sc-1">제3차 본회의</a></div></div>
+              <div class="end">08-25 (월) 10:00</div>
             </div>
             <div class="ggc-list-row">
-              <div class="body">
-                <div class="title">제3차 본회의</div>
-                <div class="meta">08-25 (월) 10:00 · 본회의장</div>
-              </div>
-              <div class="end"><span class="ggc-badge ggc-badge--meeting"><svg class="ggc-icon" aria-hidden="true"><use href="#i-calendar-check"/></svg>회의일</span></div>
+              <div class="body"><div class="title"><a class="ggc-link ggc-link--quiet" href="#sc-2" data-ggc-modal-open="#sc-2">기획재정위원회 제2차</a></div></div>
+              <div class="end">08-26 (화) 14:00</div>
             </div>
             <div class="ggc-list-row">
-              <div class="body">
-                <div class="title">기획재정위원회 제2차</div>
-                <div class="meta">08-26 (화) 14:00 · 제1회의실</div>
-              </div>
-              <div class="end"><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>회기 중</span></div>
+              <div class="body"><div class="title"><a class="ggc-link ggc-link--quiet" href="#sc-3" data-ggc-modal-open="#sc-3">행정사무감사 계획 보고</a></div></div>
+              <div class="end">08-28 (목) 10:00</div>
+            </div>
+          </section>
+          <section class="ggc-card" aria-labelledby="db-fix">
+            <div class="ggc-card-head"><h2 class="title" id="db-fix">정비 필요 조례
+              <details class="ggc-toggletip">
+                <summary aria-label="정비 필요 조례란"><svg class="ggc-icon" aria-hidden="true"><use href="#i-info"/></svg></summary>
+                <div class="ggc-toggletip-body">상위법이 바뀌었는데 아직 고치지 않은 조례. 날짜는 상위법 시행일부터 센다.</div>
+              </details></h2></div>
+            <div class="ggc-list-row">
+              <div class="body"><div class="title">경기도 옥외광고물 등 관리 조례</div></div>
+              <div class="end">161일<span class="ggc-tag ggc-tag--danger">시급</span></div>
             </div>
             <div class="ggc-list-row">
-              <div class="body">
-                <div class="title">행정사무감사 계획 보고</div>
-                <div class="meta">08-28 (목) 10:00 · 제2회의실</div>
-              </div>
-              <div class="end"><span class="ggc-badge ggc-badge--session"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>회기 중</span></div>
-            </div>
-            <div class="ggc-card-foot ggc-card-foot--center">
-              <a class="action" href="#main">전체 일정</a>
-            </div>
-          </div>
-
-          <div class="ggc-card">
-            <div class="ggc-card-head">
-              <div><div class="title">정비 필요 조례</div><div class="sub">상위법 개정 미반영</div></div>
-              <a class="action" href="#main">전체 3건</a>
+              <div class="body"><div class="title">경기도 주차장 설치 및 관리 조례</div></div>
+              <div class="end">81일<span class="ggc-tag ggc-tag--warning">주의</span></div>
             </div>
             <div class="ggc-list-row">
-              <span class="sev-bar sev-bar--danger" aria-hidden="true"></span>
-              <div class="body">
-                <div class="title">경기도 옥외광고물 등 관리 조례</div>
-                <div class="meta">경과 <b style="color:var(--ggc-danger)">161일</b></div>
-              </div>
-              <div class="end"><span class="ggc-tag ggc-tag--danger">시급</span></div>
+              <div class="body"><div class="title">경기도 도시계획 조례</div></div>
+              <div class="end">25일<span class="ggc-tag ggc-tag--info">확인</span></div>
             </div>
-            <div class="ggc-list-row">
-              <span class="sev-bar sev-bar--warning" aria-hidden="true"></span>
-              <div class="body">
-                <div class="title">경기도 주차장 설치 및 관리 조례</div>
-                <div class="meta">경과 81일</div>
-              </div>
-              <div class="end"><span class="ggc-tag ggc-tag--warning">주의</span></div>
-            </div>
-            <div class="ggc-list-row">
-              <span class="sev-bar sev-bar--info" aria-hidden="true"></span>
-              <div class="body">
-                <div class="title">경기도 도시계획 조례</div>
-                <div class="meta">경과 25일</div>
-              </div>
-              <div class="end"><span class="ggc-tag ggc-tag--info">확인</span></div>
-            </div>
-          </div>
-
-          <div class="ggc-card ggc-card--pad">
-            <div style="font-size:13px;font-weight:700;color:var(--ggc-text-muted);margin-bottom:var(--ggc-space-3)">예산 심사 진행</div>
-            <div class="ggc-wizard-mini">
-              <span class="step is-done"><span class="dot"></span><span class="line"></span></span>
-              <span class="step is-done"><span class="dot"></span><span class="line"></span></span>
-              <span class="step is-current"><span class="dot"></span><span class="line"></span></span>
-              <span class="step"><span class="dot"></span><span class="line"></span></span>
-              <span class="stage">3 / 4 · 계수조정</span>
-            </div>
-            <div class="ggc-table-wrap" style="margin-top:var(--ggc-space-4)">
-              <table class="ggc-table ggc-table--flat">
-                <caption class="ggc-sr">예산 심사 계수조정 요약</caption>
-                <thead><tr><th scope="col">구분</th><th scope="col" class="num">금액(백만원)</th></tr></thead>
-                <tbody>
-                  <tr><td>제출액</td><td class="num">1,284,000</td></tr>
-                  <tr><td>증액</td><td class="num">41,020</td></tr>
-                  <tr><td>감액</td><td class="num">987,300</td></tr>
-                </tbody>
-                <tfoot><tr><td>조정 후</td><td class="num">337,720</td></tr></tfoot>
-              </table>
-            </div>
-          </div>
-
+          </section>
         </div>
       </div>
 
-      <div class="ex-note" style="margin-top:var(--ggc-space-7)">
-        <p><b>업무·참고 자료는 <code>.ggc-work-grid</code>로 배치한다.</b>
-        PC에서는 두 영역을 나란히 보여주며, 좁은 화면에서는 선택한 영역을 보여준다.
-        영역을 전환해도 정보와 기능은 유지된다. 통계는 모바일에서 두 열을 유지한다.</p>
-      </div>
+      <dialog class="ggc-modal ggc-modal--sheet" id="rv-1" aria-labelledby="rv-1-t">
+        <div class="head"><h2 class="title" id="rv-1-t">경기도 사회적경제 육성 지원 조례안 검토보고</h2><button class="close" type="button" data-ggc-modal-close aria-label="닫기"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="body"><dl><dt>소관</dt><dd>경제노동위원회</dd><dt>담당</dt><dd>정책지원관 박○○</dd><dt>다음 할 일</dt><dd>검토보고 작성</dd><dt>마감</dt><dd>2026-08-21</dd><dt>받은 시각</dt><dd>2026-08-21 11:02</dd></dl></div>
+        <div class="foot"><a class="ggc-btn ggc-btn--secondary" href="wizard.html">상세 화면 열기</a></div>
+      </dialog>
+      <dialog class="ggc-modal ggc-modal--sheet" id="rv-2" aria-labelledby="rv-2-t">
+        <div class="head"><h2 class="title" id="rv-2-t">경기도 도시공원 및 녹지 등에 관한 조례 일부개정조례안 검토보고</h2><button class="close" type="button" data-ggc-modal-close aria-label="닫기"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="body"><dl><dt>소관</dt><dd>건설교통위원회</dd><dt>담당</dt><dd>정책지원관 최○○</dd><dt>다음 할 일</dt><dd>반려 사유 확인</dd><dt>마감</dt><dd>2026-08-21</dd><dt>받은 시각</dt><dd>2026-08-20 17:25</dd></dl></div>
+        <div class="foot"><a class="ggc-btn ggc-btn--secondary" href="wizard.html">상세 화면 열기</a></div>
+      </dialog>
+      <dialog class="ggc-modal ggc-modal--sheet" id="rv-3" aria-labelledby="rv-3-t">
+        <div class="head"><h2 class="title" id="rv-3-t">경기도 평생교육 진흥 조례 전부개정조례안 검토보고</h2><button class="close" type="button" data-ggc-modal-close aria-label="닫기"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="body"><dl><dt>소관</dt><dd>문화체육관광위원회</dd><dt>담당</dt><dd>정책지원관 정○○</dd><dt>다음 할 일</dt><dd>결재</dd><dt>마감</dt><dd>2026-08-24</dd><dt>받은 시각</dt><dd>2026-08-20 09:14</dd></dl></div>
+        <div class="foot"><a class="ggc-btn ggc-btn--secondary" href="wizard.html">상세 화면 열기</a></div>
+      </dialog>
+      <dialog class="ggc-modal ggc-modal--sheet" id="rv-4" aria-labelledby="rv-4-t">
+        <div class="head"><h2 class="title" id="rv-4-t">경기도 청년 기본조례 일부개정조례안 검토보고</h2><button class="close" type="button" data-ggc-modal-close aria-label="닫기"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="body"><dl><dt>소관</dt><dd>기획재정위원회</dd><dt>담당</dt><dd>정책지원관 이○○</dd><dt>다음 할 일</dt><dd>결재</dd><dt>마감</dt><dd>2026-08-24</dd><dt>받은 시각</dt><dd>2026-08-21 16:40</dd></dl></div>
+        <div class="foot"><a class="ggc-btn ggc-btn--secondary" href="wizard.html">상세 화면 열기</a></div>
+      </dialog>
+      <dialog class="ggc-modal ggc-modal--sheet" id="rv-5" aria-labelledby="rv-5-t">
+        <div class="head"><h2 class="title" id="rv-5-t">경기도 공공기관 임원 보수 기준 조례 일부개정조례안 검토보고</h2><button class="close" type="button" data-ggc-modal-close aria-label="닫기"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="body"><dl><dt>소관</dt><dd>기획재정위원회</dd><dt>담당</dt><dd>정책지원관 한○○</dd><dt>다음 할 일</dt><dd>결재</dd><dt>마감</dt><dd>2026-08-25</dd><dt>받은 시각</dt><dd>2026-08-21 09:30</dd></dl></div>
+        <div class="foot"><a class="ggc-btn ggc-btn--secondary" href="wizard.html">상세 화면 열기</a></div>
+      </dialog>
+      <dialog class="ggc-modal ggc-modal--sheet" id="rv-6" aria-labelledby="rv-6-t">
+        <div class="head"><h2 class="title" id="rv-6-t">경기도 문화예술진흥 조례 일부개정조례안 검토보고</h2><button class="close" type="button" data-ggc-modal-close aria-label="닫기"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="body"><dl><dt>소관</dt><dd>문화체육관광위원회</dd><dt>담당</dt><dd>정책지원관 서○○</dd><dt>다음 할 일</dt><dd>결재</dd><dt>마감</dt><dd>2026-08-26</dd><dt>받은 시각</dt><dd>2026-08-21 10:10</dd></dl></div>
+        <div class="foot"><a class="ggc-btn ggc-btn--secondary" href="wizard.html">상세 화면 열기</a></div>
+      </dialog>
+      <dialog class="ggc-modal ggc-modal--sheet" id="rv-7" aria-labelledby="rv-7-t">
+        <div class="head"><h2 class="title" id="rv-7-t">경기도 재난기본소득 지급 조례안 검토보고</h2><button class="close" type="button" data-ggc-modal-close aria-label="닫기"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="body"><dl><dt>소관</dt><dd>보건복지위원회</dd><dt>담당</dt><dd>정책지원관 윤○○</dd><dt>다음 할 일</dt><dd>결재</dd><dt>마감</dt><dd>2026-08-27</dd><dt>받은 시각</dt><dd>2026-08-21 13:45</dd></dl></div>
+        <div class="foot"><a class="ggc-btn ggc-btn--secondary" href="wizard.html">상세 화면 열기</a></div>
+      </dialog>
+      <dialog class="ggc-modal ggc-modal--sheet" id="rv-8" aria-labelledby="rv-8-t">
+        <div class="head"><h2 class="title" id="rv-8-t">경기도 도시계획 조례 일부개정조례안 검토보고</h2><button class="close" type="button" data-ggc-modal-close aria-label="닫기"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="body"><dl><dt>소관</dt><dd>건설교통위원회</dd><dt>담당</dt><dd>정책지원관 강○○</dd><dt>다음 할 일</dt><dd>결재</dd><dt>마감</dt><dd>2026-08-28</dd><dt>받은 시각</dt><dd>2026-08-21 15:20</dd></dl></div>
+        <div class="foot"><a class="ggc-btn ggc-btn--secondary" href="wizard.html">상세 화면 열기</a></div>
+      </dialog>
+      <dialog class="ggc-modal ggc-modal--sheet" id="sc-1" aria-labelledby="sc-1-t">
+        <div class="head"><h2 class="title" id="sc-1-t">제3차 본회의</h2><button class="close" type="button" data-ggc-modal-close aria-label="닫기"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="body"><dl><dt>일시</dt><dd>2026-08-25 (월) 10:00</dd><dt>장소</dt><dd>본회의장</dd><dt>안건</dt><dd>의안 12건 상정</dd></dl></div>
+      </dialog>
+      <dialog class="ggc-modal ggc-modal--sheet" id="sc-2" aria-labelledby="sc-2-t">
+        <div class="head"><h2 class="title" id="sc-2-t">기획재정위원회 제2차</h2><button class="close" type="button" data-ggc-modal-close aria-label="닫기"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="body"><dl><dt>일시</dt><dd>2026-08-26 (화) 14:00</dd><dt>장소</dt><dd>제1회의실</dd><dt>안건</dt><dd>조례안 3건 심사</dd></dl></div>
+      </dialog>
+      <dialog class="ggc-modal ggc-modal--sheet" id="sc-3" aria-labelledby="sc-3-t">
+        <div class="head"><h2 class="title" id="sc-3-t">행정사무감사 계획 보고</h2><button class="close" type="button" data-ggc-modal-close aria-label="닫기"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="body"><dl><dt>일시</dt><dd>2026-08-28 (목) 10:00</dd><dt>장소</dt><dd>제2회의실</dd><dt>안건</dt><dd>감사 대상 기관 보고</dd></dl></div>
+      </dialog>
 
     </main>
   </div>
 
-  <footer class="ggc-footer">
-    <div class="inner">
-      예시 데이터다 · 의안명 · 숫자 · 이름은 전부 가상 ·
-      정본 <code style="font-family:var(--ggc-font-mono)">design/ggc-components.css</code> v4.0
-    </div>
-  </footer>
 </div>
 
 <script src="../ggc-behaviors.js"></script>

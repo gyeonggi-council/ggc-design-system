@@ -229,6 +229,15 @@
     return node;
   }
   function workLink(name) { return document.querySelector('main[data-page]') ? '#' + name : name + '.html'; }
+  // 부품 쪽의 이유 설명은 접어 둔다 — 보러 온 것은 견본이다(less.md R2). 주의(warn · danger)도 같은 규칙이고 머리말로 구별한다
+  function foldNotes() {
+    document.querySelectorAll('main:not(.ggc-work) .ex-note').forEach(function (note) {
+      if (note.closest('details, .ex-demo')) return;
+      var box = el('details', 'ex-why'), warn = note.matches('.ex-note--warn, .ex-note--danger');
+      box.appendChild(el('summary', '', warn ? '주의할 점' : '이렇게 정한 이유')); note.before(box); box.appendChild(note);
+    });
+  }
+  foldNotes();
   function workNotice(title, content) {
     var old = document.querySelector('#work-dialog');
     if (old) old.remove();
@@ -257,9 +266,11 @@
     document.querySelectorAll('main.ggc-work').forEach(function (main) {
       if (main.__work) return; main.__work = true;
       var notes = [].slice.call(main.querySelectorAll(':scope > .ex-note'));
-      var guide = el('details', 'ex-work-guide');
-      guide.appendChild(el('summary', '', '화면 가이드 · 예시 데이터'));
-      notes.forEach(function (note) { guide.appendChild(note); }); main.appendChild(guide);
+      if (notes.length) {
+        var guide = el('details', 'ex-work-guide');
+        guide.appendChild(el('summary', '', '설명'));
+        notes.forEach(function (note) { guide.appendChild(note); }); main.appendChild(guide);
+      }
       main.dataset.pane = 'primary';
       main.querySelectorAll('[data-work-pane]').forEach(function (button) {
         button.addEventListener('click', function () { setPane(main, button.dataset.workPane); });
@@ -269,23 +280,6 @@
       if (main.classList.contains('ggc-work-dashboard')) {
         main.querySelectorAll('.ggc-page-head button').forEach(function (b) {
           b.addEventListener('click', function () { location.href = workLink(b.textContent.includes('등록') ? 'wizard' : 'explore'); });
-        });
-        main.querySelectorAll('a[href="#main"]').forEach(function (a) {
-          a.href = workLink('explore');
-          if (/일정|3건/.test(a.textContent)) {
-            a.addEventListener('click', function (e) {
-              e.preventDefault();
-              var card = a.closest('.ggc-card');
-              var content = el('div');
-              card.querySelectorAll('.ggc-list-row').forEach(function (row) { content.appendChild(row.cloneNode(true)); });
-              workNotice(card.querySelector('.title').textContent, content);
-            });
-          }
-          if (a.textContent.includes('내려받기')) a.addEventListener('click', function (e) {
-            e.preventDefault();
-            var table = a.closest('.ggc-card').querySelector('table');
-            download('위원회-처리현황.csv', '\uFEFF' + [].map.call(table.rows, function (r) { return [].map.call(r.cells, function (c) { return '"' + c.textContent.trim().replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n'), 'text/csv;charset=utf-8');
-          });
         });
       }
     });
@@ -310,88 +304,84 @@
   }
   function initExplore(main) {
     var form = main.querySelector('form'), table = main.querySelector('table'), tbody = table.tBodies[0];
-    var rows = [].slice.call(tbody.rows), labels = [].map.call(table.tHead.rows[0].cells, function (c) { return c.textContent.trim(); });
-    var records = rows.map(function (row) { return { row: row, values: [].map.call(row.cells, function (c) { return c.textContent.trim(); }) }; });
-    var q = form.querySelector('#work-q'), committee = form.querySelector('#work-c'), status = form.querySelector('#work-s'), term = form.querySelector('#work-t');
-    // There is no signed-in user's committee in this offline example. Default to all records.
-    committee.options[0].remove(); committee.options[0].selected = true;
-    status.options[1].selected = true;
-    form.querySelectorAll('input[type="checkbox"]').forEach(function (c) { c.checked = false; c.defaultChecked = false; });
+    // 표에는 비교 · 실행에 쓰는 열만 있다. 종류 · 제안자 · 경과는 행의 data-* 에 있고 정보 서랍 · 내려받기에 나온다
+    var labels = ['의안번호', '의안명', '종류', '소관위원회', '제안자', '접수일', '경과(일)', '상태'];
+    var records = [].map.call(tbody.rows, function (row) {
+      var c = [].map.call(row.cells, function (td) { return td.textContent.trim(); });
+      return { row: row, action: c[5], values: [c[0], c[1], row.dataset.kind, c[2], row.dataset.proposer, c[3], row.dataset.days, c[4]] };
+    });
+    var q = form.querySelector('#work-q'), committee = form.querySelector('#work-c'), kind = form.querySelector('#work-k'), term = form.querySelector('#work-t'), sort = form.querySelector('#work-sort');
+    var states = [].slice.call(form.querySelectorAll('[name="work-s"]')), more = form.querySelector('[data-work-more]'), panel = form.querySelector('#work-more');
+    // 상태 묶음 — 회부 · 심사 · 계속심사는 모두 「심사 중」이다(행의 배지는 그대로 정확한 말)
+    function inState(r, s) { var v = r.values[7]; return s === '전체' || v === s || (s === '심사 중' && /^(회부|심사|계속심사)$/.test(v)); }
+    states.forEach(function (s) { s.parentNode.querySelector('.count').textContent = records.filter(function (r) { return inState(r, s.value); }).length; });
     var known = [].map.call(committee.options, function (o) { return o.text; });
     records.forEach(function (r) { if (!known.includes(r.values[3])) { committee.add(new Option(r.values[3])); known.push(r.values[3]); } });
-    var cards = el('div', 'ggc-work-records'); table.parentElement.after(cards);
-    var empty = el('div', 'ggc-empty'); empty.appendChild(el('p', '', '조건에 맞는 의안이 없습니다. 검색어와 필터를 변경해 주세요.'));
-    var reset = el('button', 'ggc-btn ggc-btn--secondary', '검색 조건 초기화'); reset.type = 'button'; reset.addEventListener('click', function () { form.reset(); }); empty.appendChild(reset); cards.after(empty);
-    var pager = main.querySelector('.ggc-pagination'); pager.replaceChildren();
-    var summary = el('span', 'summary'); var prev = el('button', 'ggc-btn ggc-btn--secondary ggc-btn--sm', '이전'); var next = el('button', 'ggc-btn ggc-btn--secondary ggc-btn--sm', '다음');
-    prev.type = next.type = 'button';
-    var size = el('select'); size.setAttribute('aria-label', '페이지당 의안 수');
-    [5, 10, 15, 20].forEach(function (n) { size.add(new Option(n + '건씩', n)); });
-    var mobile = window.matchMedia('(max-width: 600px)'), cardMode = mobile.matches, pageSize = cardMode ? 5 : 15, pageIndex = 0, filtered = records.slice();
-    size.value = String(pageSize); pager.append(summary, prev, size, next);
-    var view = main.querySelector('[data-work-view]'), sort = main.querySelector('#work-sort');
-    function recordDetails(record) {
-      var dl = el('dl', 'ggc-work-detail');
-      record.values.slice(0, 8).forEach(function (v, i) { dl.append(el('dt', '', labels[i]), el('dd', '', v)); });
-      return dl;
-    }
-    function openRecord(record) {
-      var content = el('div'); content.appendChild(recordDetails(record));
-      content.appendChild(el('p', '', '예시 데이터입니다. 실제 의안 처리나 제출은 수행하지 않습니다.'));
-      var write = el('a', 'ggc-btn ggc-btn--primary', '초안 작성 화면'); write.href = workLink('wizard');
-      write.addEventListener('click', function () { var d = document.querySelector('#work-dialog'); if (d) d.close(); });
-      content.appendChild(write); workNotice(record.values[0] + ' · 의안 상세', content);
+    var cards = el('div', 'ggc-work-list'); table.parentElement.after(cards);
+    var empty = el('div', 'ggc-empty'); empty.appendChild(el('p', '', '조건에 맞는 의안이 없습니다.'));
+    var reset = el('button', 'ggc-btn ggc-btn--secondary', '조건 지우기'); reset.type = 'button'; reset.addEventListener('click', function () { form.reset(); }); empty.appendChild(reset); cards.after(empty);
+    var pager = main.querySelector('.ggc-pagination');
+    var summary = el('span', 'summary'), prev = el('button', 'ggc-btn ggc-btn--secondary ggc-btn--sm', '이전'), next = el('button', 'ggc-btn ggc-btn--secondary ggc-btn--sm', '다음');
+    prev.type = next.type = 'button'; pager.append(summary, prev, next);
+    // 표냐 줄이냐는 화면 폭이 정한다 — 사람에게 고르게 하지 않는다
+    var mobile = window.matchMedia('(max-width: 600px)'), pageIndex = 0, filtered = records.slice();
+    function openRecord(record, opener) {
+      var old = document.querySelector('#bill-sheet'); if (old) old.remove();
+      var sheet = el('dialog', 'ggc-modal ggc-modal--sheet'); sheet.id = 'bill-sheet'; sheet.setAttribute('aria-labelledby', 'bill-sheet-title');
+      var head = el('div', 'head'), heading = el('h2', 'title', record.values[1]); heading.id = 'bill-sheet-title';
+      var close = el('button', 'close'); close.type = 'button'; close.setAttribute('data-ggc-modal-close', ''); close.setAttribute('aria-label', '닫기');
+      close.innerHTML = '<svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg>'; head.append(heading, close);
+      var body = el('div', 'body'), dl = el('dl');
+      record.values.forEach(function (v, i) { if (i !== 1) dl.append(el('dt', '', labels[i]), el('dd', '', v)); });
+      body.append(dl);
+      var foot = el('div', 'foot'), write = el('a', 'ggc-btn ggc-btn--secondary', '초안 작성 화면'); write.href = workLink('wizard');
+      write.addEventListener('click', function () { sheet.close(); }); foot.appendChild(write);
+      sheet.append(head, body, foot); document.body.appendChild(sheet);
+      window.GGC.initModals(); window.GGC.openModal(sheet, opener);
     }
     records.forEach(function (r) {
-      [].forEach.call(r.row.cells, function (c) { c.title = c.textContent.trim(); });
-      r.row.querySelectorAll('a, button').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); openRecord(r); }); });
+      r.row.cells[1].title = r.values[1];
+      r.row.querySelectorAll('a, button').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); openRecord(r, b); }); });
     });
     function render() {
-      var count = Math.max(1, Math.ceil(filtered.length / pageSize)); pageIndex = Math.min(pageIndex, count - 1);
-      var visible = filtered.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize);
+      var size = mobile.matches ? 10 : 15, count = Math.max(1, Math.ceil(filtered.length / size)); pageIndex = Math.min(pageIndex, count - 1);
       tbody.replaceChildren(); cards.replaceChildren();
-      visible.forEach(function (r) {
+      filtered.slice(pageIndex * size, (pageIndex + 1) * size).forEach(function (r) {
         tbody.appendChild(r.row);
-        // 카드도 목록 행과 같은 구조(v3.2) — 왼쪽 본문 · 오른쪽 칸(상태 배지 위 · 동작 단추 아래 · 오른쪽 끝)
-        var card = el('article', 'ggc-work-record ggc-list-row'), body = el('div', 'body'), end = el('div', 'end');
-        body.appendChild(el('code', '', r.values[0]));
-        var title = el('h2', 'title'); var link = el('a', '', r.values[1]); link.href = '#'; link.addEventListener('click', function (e) { e.preventDefault(); openRecord(r); }); title.appendChild(link); body.appendChild(title);
-        body.appendChild(el('p', 'meta', r.values[3] + ' · ' + r.values[5]));
-        var details = el('details'); details.appendChild(el('summary', '', '모든 정보')); details.appendChild(recordDetails(r)); body.appendChild(details);
-        var action = el('button', 'ggc-btn ggc-btn--secondary ggc-btn--sm', r.values[8]); action.type = 'button'; action.addEventListener('click', function () { openRecord(r); });
-        end.append(r.row.cells[7].firstElementChild.cloneNode(true), action); card.append(body, end); cards.appendChild(card);
+        // 휴대폰은 카드 안에 카드를 두지 않는다 — 구분선만 있는 줄, 제목이 폭을 갖는다
+        var line = el('article', 'ggc-list-row'), body = el('div', 'body'), end = el('div', 'end');
+        var title = el('h2', 'title'), link = el('a', 'ggc-link ggc-link--quiet', r.values[1]); link.href = '#';
+        link.addEventListener('click', function (e) { e.preventDefault(); openRecord(r, link); }); title.appendChild(link);
+        body.append(title, el('p', 'meta', r.values[3] + ' · ' + r.values[5].slice(5)));
+        end.append(r.row.cells[4].firstElementChild.cloneNode(true)); line.dataset.no = r.values[0]; line.append(body, end); cards.appendChild(line);
       });
-      table.parentElement.hidden = cardMode || !filtered.length; cards.hidden = !cardMode || !filtered.length; empty.hidden = !!filtered.length;
-      main.querySelector('[data-work-count]').textContent = '총 ' + filtered.length + '건 · ' + sort.selectedOptions[0].text;
+      table.parentElement.hidden = mobile.matches || !filtered.length; cards.hidden = !mobile.matches || !filtered.length; empty.hidden = !!filtered.length;
+      main.querySelector('[data-work-count]').textContent = filtered.length + '건';
       summary.textContent = (pageIndex + 1) + ' / ' + count + '쪽'; prev.disabled = pageIndex === 0; next.disabled = pageIndex >= count - 1;
-      view.textContent = cardMode ? '표 보기' : '카드 보기'; view.setAttribute('aria-pressed', String(cardMode));
-      table.parentElement.scrollTop = 0;
+      pager.parentElement.hidden = count === 1;
     }
     function filter() {
-      var query = q.value.trim().toLowerCase(), kinds = [].map.call(form.querySelectorAll('input[type="checkbox"]:checked'), function (c) { return c.parentElement.textContent.trim(); });
+      var query = q.value.trim().toLowerCase(), state = states.filter(function (s) { return s.checked; })[0].value;
       filtered = records.filter(function (r) {
-        return (!query || r.values.slice(0, 2).join(' ').toLowerCase().includes(query)) &&
-          (committee.value === '전체' || r.values[3] === committee.value) &&
-          (status.value === '전체' || (status.value === '처리 대기' ? r.values[7] !== '의결' : r.values[7] === status.value)) &&
-          (!kinds.length || kinds.includes(r.values[2])) && term.selectedIndex !== 1;
+        return (!query || r.values.slice(0, 2).join(' ').toLowerCase().includes(query)) && inState(r, state) &&
+          (committee.value === '전체' || r.values[3] === committee.value) && (kind.value === '전체' || r.values[2] === kind.value) && term.selectedIndex !== 1;
       });
       filtered.sort(function (a, b) { return sort.value === 'title' ? a.values[1].localeCompare(b.values[1], 'ko') : sort.value === 'oldest' ? a.values[5].localeCompare(b.values[5]) : b.values[5].localeCompare(a.values[5]); });
-      var n = Number(committee.value !== '전체') + Number(status.value !== '전체') + Number(term.selectedIndex !== 0) + kinds.length;
-      main.querySelector('[data-work-filter-count]').textContent = n ? '· ' + n + '개 적용' : '· 전체';
+      var n = [committee, kind, term].filter(function (s) { return s.selectedIndex > 0; }).length;
+      form.querySelector('[data-work-filter-count]').textContent = n || '';
       pageIndex = 0; render();
     }
+    more.addEventListener('click', function () { panel.hidden = !panel.hidden; more.setAttribute('aria-expanded', String(!panel.hidden)); });
     form.addEventListener('submit', function (e) { e.preventDefault(); filter(); });
     // Search already updates on input. Re-rendering again on blur would remove the
     // result link between pointerdown and click, swallowing the user's first click.
     form.addEventListener('change', function (e) { if (e.target !== q) filter(); });
-    q.addEventListener('input', filter); sort.addEventListener('change', filter);
-    form.addEventListener('reset', function (e) { e.preventDefault(); q.value = ''; committee.value = '전체'; status.value = '전체'; term.selectedIndex = 0; form.querySelectorAll('input[type="checkbox"]').forEach(function (c) { c.checked = false; }); filter(); });
+    q.addEventListener('input', filter);
+    form.addEventListener('reset', function (e) { e.preventDefault(); q.value = ''; states[0].checked = true; [committee, kind, term].forEach(function (s) { s.selectedIndex = 0; }); filter(); });
     prev.addEventListener('click', function () { pageIndex--; render(); }); next.addEventListener('click', function () { pageIndex++; render(); });
-    size.addEventListener('change', function () { pageSize = Number(size.value); pageIndex = 0; render(); });
-    view.addEventListener('click', function () { cardMode = !cardMode; render(); });
-    mobile.addEventListener('change', function (e) { cardMode = e.matches; pageSize = cardMode ? 5 : 15; size.value = String(pageSize); pageIndex = 0; render(); });
+    mobile.addEventListener('change', function () { pageIndex = 0; render(); });
     main.querySelector('[data-work-export]').addEventListener('click', function () {
-      var csv = [labels.slice(0, 8)].concat(filtered.map(function (r) { return r.values.slice(0, 8); })).map(function (row) { return row.map(function (v) { return '"' + (/^[=+\-@]/.test(v) ? "'" : '') + v.replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+      var csv = [labels].concat(filtered.map(function (r) { return r.values; })).map(function (row) { return row.map(function (v) { return '"' + (/^[=+\-@]/.test(v) ? "'" : '') + v.replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
       download('의안목록.csv', '\uFEFF' + csv, 'text/csv;charset=utf-8');
     });
     q.value = new URLSearchParams(location.search).get('q') || ''; filter();
