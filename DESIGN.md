@@ -58,7 +58,7 @@
 | `--ggc-text-body` | #3C4047 | 카드 안 긴 본문 단락 · 표 td | 10.41:1 | 9.19:1 |
 | `--ggc-text-muted` | #535860 | 보조 · 라벨 · 표 헤더 | 7.16:1 | 6.32:1 |
 | `--ggc-text-subtle` | #646971 | 메타 · 시각 · 힌트 | 5.52:1 | 4.88:1 |
-| `--ggc-text-faint` | #8F949C | **텍스트 금지** — 아이콘 stroke · 구분 · 장식 (3:1 대상) | 3.05:1 | — |
+| `--ggc-text-faint` | #8F949C | **텍스트 금지** — 아이콘 stroke · 구분 · 장식 · 입력칸 선 (3:1 대상) | 3.05:1 | — |
 
 ### 면 · 선
 
@@ -70,7 +70,7 @@
 | `--ggc-control-bg` | #F2F3F7 | 검색창 · 입력 컨트롤 · 아이콘 박스 |
 | `--ggc-row-hover` | #F9FAFC | 목록 행 hover |
 | `--ggc-border` | #DDE0E5 | 카드 테두리 |
-| `--ggc-border-strong` | #D6D9DF | 버튼 · 입력 테두리 |
+| `--ggc-border-strong` | #D6D9DF | 버튼 · 비활성 입력 테두리 |
 | `--ggc-shell-border` | #DDE0E5 | GNB 하단선 · LNB 우측선 |
 | `--ggc-hairline` | #EEF0F4 | 표 행 구분선 |
 
@@ -189,7 +189,7 @@ Tier 1 = CSS 클래스(`design/ggc-components.css`, 전 스택 공용) · Tier 2
 
 - 버튼: 기본 높이 `--ggc-control-h` 36px · radius 10px · primary 만 그림자
   (`--ggc-shadow-primary`). sm 32px / lg 40px. 대민은 40px/48px/56px.
-- 입력: 높이 `--ggc-input-h` 36px · 1px `--ggc-border-strong` · radius 10px · 포커스는 공통 링.
+- 입력: 높이 `--ggc-input-h` 36px · 1px `--ggc-text-faint` · radius 10px · 포커스는 공통 링.
   placeholder 를 유일한 라벨로 쓰지 않는다. 오류는 색 + 문구 + 아이콘.
 - 배지: 알약형, 텍스트·기호 병기(✓ 승인 · ◷ 대기 · ✕ 반려 · ● 회기 중 · ◆ 회의일 · ○ 비회기).
 - 카드: 흰 면 · 1px `--ggc-border` · radius 16px · 그림자 없음. 헤더는 제목 + 우측 액션 슬롯.

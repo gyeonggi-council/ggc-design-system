@@ -69,12 +69,12 @@
 - text `#1C1F25`
 - text-muted `#535860`
 - text-subtle `#646971`
-- text-faint `#8F949C` — **비텍스트 전용**(아이콘·구분·장식). 텍스트에 쓰지 않는다
+- text-faint `#8F949C` — **비텍스트 전용**(아이콘·구분·장식·입력칸 선). 텍스트에 쓰지 않는다
 - text-body `#3C4047` — 카드 안 긴 본문 단락(흰 위 10.41:1). v2.0 에서 컴포넌트 레이어로부터 승격
 - 형태·깊이(v4.0): radius-sm 6 · radius 10 · radius-lg 12 · radius-full · shadow-low/-med/-high · hover-tint/-pressed-tint · motion-fast/-medium/-slow — 값은 토큰 파일
 - 타이포 스케일(v3.0, 값은 토큰 파일): `--ggc-text-xs` ~ `-3xl`(12/13/14/16/18/20/24/30) · `--ggc-h1-size` = 2xl · `--ggc-h2-size` = lg · `--ggc-h3-size` = md · `--ggc-kpi-size` = 3xl · `--ggc-leading-tight/normal`. 대민 프로필은 KRDS 스텝(17 · 20/24/32)으로 덮어쓴다
 - 아이콘 치수(v3.0): `--ggc-icon` 16 · `--ggc-icon-lg` 20 (대민 20/24) · `--ggc-icon-stroke` 2
-- border `#DDE0E5` · border-strong `#D6D9DF` (v4.0: 카드·상자 선은 한 단계 옅게, 버튼·입력 선은 그대로 또렷하게)
+- border `#DDE0E5` · border-strong `#D6D9DF` (v4.0: 카드·상자 선은 한 단계 옅게, 버튼 선은 그대로 또렷하게. v4.2.1: 입력칸 선은 text-faint — 흰 위 3:1)
 - shell-border `#DDE0E5` (= border)
 - bg `#FFFFFF` (v3.2: #EEF1F5)
 - surface `#FFFFFF`

@@ -161,7 +161,7 @@ def build():
     for n, role in (("text-strong", "제목 · 강조 수치"), ("text", "본문"), ("text-body", "카드 안 긴 본문 단락 · 표 td"),
                     ("text-muted", "보조 · 라벨 · 표 헤더"), ("text-subtle", "메타 · 시각 · 힌트")):
         a(f"| `--ggc-{n}` | {hx(n)} | {role} | {c(n)} | {c(n, BG)} |")
-    a(f"| `--ggc-text-faint` | {hx('text-faint')} | **텍스트 금지** — 아이콘 stroke · 구분 · 장식 (3:1 대상) | {c('text-faint')} | — |")
+    a(f"| `--ggc-text-faint` | {hx('text-faint')} | **텍스트 금지** — 아이콘 stroke · 구분 · 장식 · 입력칸 선 (3:1 대상) | {c('text-faint')} | — |")
     a("")
     a("### 면 · 선")
     a("")
@@ -169,7 +169,7 @@ def build():
     a("|---|---|---|")
     for n, role in (("bg", "페이지 배경"), ("surface", "카드 · 패널 · GNB · LNB"), ("surface-inset", "인셋 영역 · 표 합계행"),
                     ("control-bg", "검색창 · 입력 컨트롤 · 아이콘 박스"), ("row-hover", "목록 행 hover"),
-                    ("border", "카드 테두리"), ("border-strong", "버튼 · 입력 테두리"),
+                    ("border", "카드 테두리"), ("border-strong", "버튼 · 비활성 입력 테두리"),
                     ("shell-border", "GNB 하단선 · LNB 우측선"), ("hairline", "표 행 구분선")):
         a(f"| `--ggc-{n}` | {hx(n)} | {role} |")
     a("")
@@ -216,7 +216,7 @@ def build():
     a("")
     a(f"- 버튼: 기본 높이 `--ggc-control-h` {allv.get('control-h')} · radius 10px · primary 만 그림자")
     a(f"  (`--ggc-shadow-primary`). sm {allv.get('control-h-sm')} / lg {allv.get('control-h-lg')}. 대민은 {pub.get('control-h-sm')}/{pub.get('control-h')}/{pub.get('control-h-lg')}.")
-    a(f"- 입력: 높이 `--ggc-input-h` {allv.get('input-h')} · 1px `--ggc-border-strong` · radius 10px · 포커스는 공통 링.")
+    a(f"- 입력: 높이 `--ggc-input-h` {allv.get('input-h')} · 1px `--ggc-text-faint` · radius 10px · 포커스는 공통 링.")
     a("  placeholder 를 유일한 라벨로 쓰지 않는다. 오류는 색 + 문구 + 아이콘.")
     a("- 배지: 알약형, 텍스트·기호 병기(✓ 승인 · ◷ 대기 · ✕ 반려 · ● 회기 중 · ◆ 회의일 · ○ 비회기).")
     a("- 카드: 흰 면 · 1px `--ggc-border` · radius 16px · 그림자 없음. 헤더는 제목 + 우측 액션 슬롯.")

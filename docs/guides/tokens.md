@@ -16,9 +16,9 @@
 | 브랜드 | `--ggc-primary` / `-dark` / `-deep` / `-light` / `-light-strong` | **브랜드 자리에만**(v4.0): GNB 브랜드 · 링크 / 링크 hover / 유틸리티 바 · 역할 배지 / 히어로 바탕 / 납부 배지 |
 | 상태 | `--ggc-success` `--ggc-warning` `--ggc-danger` `--ggc-info` (+ `-tint`) | 승인·확정 / 대기·주의 / 반려·오류 / 정보·회기 중. 틴트는 배지·알림 배경 |
 | 텍스트 | `--ggc-text-strong` `--ggc-text` `--ggc-text-body` `--ggc-text-muted` `--ggc-text-subtle` | 제목·수치 / 본문 / 긴 단락·표 td / 보조·라벨·표 헤더 / 메타·힌트 |
-| ⚠ 텍스트 아님 | `--ggc-text-faint` | 아이콘 stroke · 구분 · 장식 (3:1 대상). **글자에 쓰면 AA 미달** |
+| ⚠ 텍스트 아님 | `--ggc-text-faint` | 아이콘 stroke · 구분 · 장식 · 입력칸 선 (3:1 대상). **글자에 쓰면 AA 미달** |
 | 면 | `--ggc-bg` `--ggc-surface` `--ggc-surface-inset` `--ggc-control-bg` `--ggc-row-hover` | 페이지 / 카드·패널 / 인셋·합계행 / 검색·입력·아이콘 박스 / 행 hover |
-| 선 | `--ggc-border` `--ggc-border-strong` `--ggc-shell-border` `--ggc-hairline` | 카드 / 버튼·입력 / GNB·LNB 경계 / 표 행 구분 |
+| 선 | `--ggc-border` `--ggc-border-strong` `--ggc-shell-border` `--ggc-hairline` | 카드 / 버튼·비활성 입력 / GNB·LNB 경계 / 표 행 구분 |
 | 역할(신원) | `--ggc-role-member` `-staff` `-policy` `-other` (+ `-tint`) | 의원 / 사무처 / 정책지원관 / 기타 — **상태와 다른 축**, 배지에서만 |
 
 ## 서체 · 간격 · 형태 · 포커스 · 셸
