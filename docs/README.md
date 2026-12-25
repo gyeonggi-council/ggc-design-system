@@ -34,6 +34,10 @@ python tools/ggc.py docs less --dense                       # 기록을 밀도 �
 업무 화면의 기본값(한 줄 · 한 장 · 제자리)은 [decisions/0018](decisions/0018-work-screen-defaults.md).
 같은 화면의 덜어내기 전/후는 갤러리 `design/examples/less.html`.
 
+## 어떤 모양으로 만들까 — 유형 셋
+
+[guides/looks.md](guides/looks.md) — 1 기본형 · 2 넓은 표형 · 3 한 건 집중형. 그림은 [README](../README.md) 첫머리.
+
 ## 업무용인가 대민용인가
 
 [guides/profiles.md](guides/profiles.md) — 판정 질문 3개, 무엇이 같고 무엇이 다른지 한 표. 대민이면 [guides/public-shell.md](guides/public-shell.md).
@@ -66,6 +70,7 @@ python tools/ggc.py docs less --dense                       # 기록을 밀도 �
 | [guides/brand-assets.md](guides/brand-assets.md) | 파비콘 · 마크 |
 | [guides/less.md](guides/less.md) | **덜어내기** — 필요한 정보부터, 언제 보여 주나 (v3.1) |
 | [guides/states.md](guides/states.md) | **상태 보이기** — 기다림 · 저장과 제출 · 폼 오류 · 빈 화면 · 기능 저하 · 알림 위치 · 상태 사전 (v3.2) |
+| [guides/looks.md](guides/looks.md) | **디자인 유형** — 고르는 두 물음 · 켜는 법 · 한계 |
 | [guides/layout-shell.md](guides/layout-shell.md) | 업무 셸 (헤더 · 사이드바 · 본문 · 아키타입) |
 | [guides/typography.md](guides/typography.md) | 타이포 스케일 — 위계는 크기·굵기로 (v3.0) |
 | [guides/icons.md](guides/icons.md) | 아이콘 — lucide 스프라이트, 이모지 금지 (v3.0) |

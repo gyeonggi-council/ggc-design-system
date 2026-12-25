@@ -47,6 +47,7 @@ python "$ROOT/tools/ggc.py" template --list           # 화면 틀 14종 → 갤
 ```
 요청
 ├─ ⓪ 프로필  — 로그인 없이 도민이 보는가?  예 → public   아니오 → work        (references/profiles.md)
+├─ ⓪' 유형   — 업무 화면만. 「2번」 「3번」이라고 했으면 그것, 말이 없으면 1번              (docs/guides/looks.md)
 ├─ ① 착지    — React/Next/Vite + Tailwind v4 인가?
 │               예 → Tier 2 레지스트리 (references/registry.md)
 │               아니오 (JSP · Jinja2 · FastAPI · 정적 HTML · Tailwind 없는 React) → Tier 1 CSS 복사 (references/porting.md)

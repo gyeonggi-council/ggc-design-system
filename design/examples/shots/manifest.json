@@ -1,6 +1,6 @@
 {
   "_": "생성물이다. design/examples/build-shots.py 가 만든다 — 직접 고치지 말 것.",
-  "sha256": "54eb5edaa1c8fa4975c331136e7f63655fbe085a2ea68031fdf11a541f303bae",
+  "sha256": "c8043b99427282a3245ea1acb1169016cf7bdff0abdd9f59e11a9aeeca119b58",
   "sources": [
     "design/ggc-tokens.css",
     "design/ggc-components.css",
@@ -12,6 +12,9 @@
     "design/examples/build-shots.py",
     "design/examples/gallery-fonts.css",
     "design/fonts/PretendardGOVVariable.subset.woff2",
+    "design/ggc-looks.css",
+    "design/examples/looks/looks.css",
+    "design/examples/looks/looks.js",
     "design/examples/components-forms.html",
     "design/examples/components-nav.html",
     "design/examples/components-overlay.html",
@@ -19,6 +22,10 @@
     "design/examples/dashboard.html",
     "design/examples/explore.html",
     "design/examples/less.html",
+    "design/examples/login.html",
+    "design/examples/looks/list.html",
+    "design/examples/looks/status.html",
+    "design/examples/looks/task.html",
     "design/examples/operate.html",
     "design/examples/process.html",
     "design/examples/public/index.html",
@@ -54,7 +61,19 @@
     "checks",
     "tabs",
     "pagination",
-    "alerts"
+    "alerts",
+    "pick-1",
+    "pick-2",
+    "pick-3",
+    "pick-dashboard",
+    "pick-explore",
+    "pick-workbench",
+    "pick-process",
+    "pick-wizard",
+    "pick-operate",
+    "pick-login",
+    "pick-solo",
+    "pick-public"
   ],
   "captions": {
     "screen-dashboard": "대시보드 — 지금 할 일 하나를 크게 · 숫자는 한 줄",
@@ -83,6 +102,18 @@
     "checks": "체크박스 · 라디오 `.ggc-check` `.ggc-radio`",
     "tabs": "탭 `.ggc-tabs`",
     "pagination": "페이지네이션 `.ggc-pagination`",
-    "alerts": "알림 · 콜아웃 `.ggc-alert`"
+    "alerts": "알림 · 콜아웃 `.ggc-alert`",
+    "pick-1": "1번 기본형 — 왼쪽 메뉴, 흰 바탕, 상자로 나눈 화면",
+    "pick-2": "2번 넓은 표형 — 남색 상단 줄 안에 메뉴, 화면 끝까지 이어지는 표",
+    "pick-3": "3번 한 건 집중형 — 가운데 흰 종이 한 장, 큰 글자와 단추",
+    "pick-dashboard": "현황 화면 — 숫자 한 줄과 내 할 일",
+    "pick-explore": "목록 화면 — 거르기 · 찾기 · 정렬 한 줄과 표",
+    "pick-workbench": "목록과 문서 화면 — 왼쪽 목록, 오른쪽 문서",
+    "pick-process": "반복 처리 화면 — 고르고 확인하고 실행",
+    "pick-wizard": "단계 입력 화면 — 지금 단계만",
+    "pick-operate": "실시간 화면 — 영상과 지금 발언, 지난 자막",
+    "pick-login": "로그인 화면 — QR 과 아이디",
+    "pick-solo": "휴대폰 링크 화면 — 서명 한 가지만",
+    "pick-public": "도민 화면 — 공개 누리집"
   }
 }

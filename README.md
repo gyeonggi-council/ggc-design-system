@@ -1,14 +1,71 @@
 # 경기도의회 공통 디자인 가이드
 
-경기도의회 사무처의 업무 웹 서비스(의안·자막·주간보고·지식창고 등)가 **같은 모양, 같은 규칙**으로 화면을 만들도록 돕는 안내서다.
-색과 글꼴을 맞추는 것뿐 아니라, **지금 필요 없는 정보를 덜어내** 담당자가 할 일을 바로 찾게 하는 것이 목표다.
+그림을 보고 고른 뒤, 고른 이름만 말하면 된다. 그림을 누르면 실제 화면이 열린다.
 
-- 현재 판: **v4.1** (2026-12-23) ⚠ — **업무 화면이 짧아졌다.** 설명 문장 · 경로 줄 · 바닥 글을 빼고, 단추와 찾기를 한 줄에 모았다. 자세한 정보는 이름이나 ⓘ 를 누르면 열린다
-- 직전 판 v4.0 (2026-11-07) — 주 단추 · 체크 · 선택 표시를 의회 남색에서 **검은 잉크**로 바꾸고 모서리를 조금 더 둥글게 했다
-- 그 전 v3.3 (2026-11-06) — 저장소가 사람과 AI 에게 같은 말로 설명되게 다시 짰다(AGENTS.md · CLI · 지식 기록). v3.2 (2026-10-24) — 화면 바탕을 흰색으로 바꾸고 칸은 선으로 나눴다(GitHub 처럼). 여러 서비스가 따로 만들던 부품 다섯을 공통으로 만들었다. v3.1 (2026-10-18) — 「덜어내기」 규칙.
-- 이 문서의 앞부분은 디자인을 몰라도 읽을 수 있게 썼다. 개발자용 내용은 [아래](#여기부터-개발자용)에 있다.
+## ① 디자인 고르기
 
-## 한눈에 보기 — 같은 화면, 덜어내기 전과 후
+<p>
+<a href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/looks/list.html"><img src="design/examples/shots/pick-1.png" width="264" alt="1번 기본형 — 왼쪽 메뉴, 흰 바탕, 상자로 나눈 화면"></a>
+<a href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/looks/list.html?look=wide"><img src="design/examples/shots/pick-2.png" width="264" alt="2번 넓은 표형 — 남색 상단 줄 안에 메뉴, 화면 끝까지 이어지는 표"></a>
+<a href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/looks/list.html?look=single"><img src="design/examples/shots/pick-3.png" width="264" alt="3번 한 건 집중형 — 가운데 흰 종이 한 장, 큰 글자와 단추"></a>
+</p>
+
+## ② 화면 고르기
+
+<p>
+<a href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/dashboard.html"><img src="design/examples/shots/pick-dashboard.png" width="264" alt="현황 화면 — 숫자 한 줄과 내 할 일"></a>
+<a href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/explore.html"><img src="design/examples/shots/pick-explore.png" width="264" alt="목록 화면 — 거르기 · 찾기 · 정렬 한 줄과 표"></a>
+<a href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/workbench.html"><img src="design/examples/shots/pick-workbench.png" width="264" alt="목록과 문서 화면 — 왼쪽 목록, 오른쪽 문서"></a>
+<a href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/process.html"><img src="design/examples/shots/pick-process.png" width="264" alt="반복 처리 화면 — 고르고 확인하고 실행"></a>
+<a href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/wizard.html"><img src="design/examples/shots/pick-wizard.png" width="264" alt="단계 입력 화면 — 지금 단계만"></a>
+<a href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/operate.html"><img src="design/examples/shots/pick-operate.png" width="264" alt="실시간 화면 — 영상과 지금 발언, 지난 자막"></a>
+<a href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/login.html"><img src="design/examples/shots/pick-login.png" width="264" alt="로그인 화면 — QR 과 아이디"></a>
+<a href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/public/solo.html"><img src="design/examples/shots/pick-solo.png" width="264" alt="휴대폰 링크 화면 — 서명 한 가지만"></a>
+<a href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/public/index.html"><img src="design/examples/shots/pick-public.png" width="264" alt="도민 화면 — 공개 누리집"></a>
+</p>
+
+## ③ 이렇게 말하기
+
+> **「2번, 목록 화면으로 만들어 주세요.」**
+
+번호를 말하지 않으면 1번이다. 로그인 · 휴대폰 링크 · 도민 화면은 번호와 관계없이 모양이 하나다.
+
+<details>
+<summary>인터넷이 안 되는 PC 에서 보기</summary>
+
+1. **파일 하나로** — [`examples-standalone.html`](design/examples/examples-standalone.html) 을 **Download raw file** 단추로 받아 브라우저로 연다. 1번 디자인의 업무 화면이 모두 들어 있다.
+2. **세 디자인을 모두** — 초록색 **Code → Download ZIP** 으로 받아 압축을 풀고 [`design/examples/index.html`](design/examples/index.html) 을 연다.
+
+GitHub 에서 HTML 파일을 그냥 누르면 화면이 아니라 글자로 보인다. 화면의 이름 · 숫자 · 의안은 모두 가상이다.
+
+</details>
+
+<details>
+<summary>고칠 곳을 말하는 법</summary>
+
+1. 맡은 화면에서 **가장 자주 하는 일**을 한 문장으로 적는다. 예: "이번 주 보고를 올리고 제출한다".
+2. 첫 화면에서 그 일에 필요한 **목록·문서·단추**를 찾아본다. 어디서 시작할지 바로 찾기 어렵다면, 찾으려던 일과 헷갈린 위치가 곧 의견이다.
+3. 헷갈리는 곳은 화면을 캡처해 번호를 매기고 "**어디에서 무엇을 하려 했는지**"와 함께 보낸다. 실제 개선은 대부분 이런 캡처에서 나왔다.
+
+색 이름이나 개발 용어를 몰라도 된다. "이건 뭐 하는 기능이야?", "이 줄은 필요 없어", "한 줄로"면 충분하다.
+
+</details>
+
+<details>
+<summary>화면을 만들 때 지키는 다섯 가지</summary>
+
+1. **이 화면을 누가, 무엇을 하러 여는지 한 줄로 정한다.** 누를 일이 있으면 가장 중요한 단추 하나만 강조한다(읽기·시청 화면에는 없어도 된다).
+2. **같은 정보는 한 번만.** 날짜·건수·상태를 제목, 띠, 목록, 오른쪽 칸에 되풀이하지 않는다. 단, 고른 문서가 무엇인지·무엇을 실행하는지 확인하는 표시는 남긴다.
+3. **설명 문장과 단계 그림은 꼭 필요할 때만.** "여기서 …을 확인합니다" 같은 문장은 빼고, 처음 쓰는 사람용 안내는 [사용 안내] 단추 뒤에 둔다.
+4. **화면 틀은 흔들리지 않는다.** 검색하거나 조건을 바꿔도 메뉴·검색창·단추 자리가 그대로다.
+5. **판단에 필요한 것은 덜어내지 않는다.** 오류가 난 이유와 해결 방법, 저장됐는지, 밖으로 보내기 전 미리보기, AI 답의 출처, 낯선 말의 한 줄 풀이는 남긴다.
+
+자세한 규칙 10개와 화면을 보고 판정하는 방법: [docs/guides/less.md](docs/guides/less.md) · 왜 이렇게 정했나: [ADR 0012](docs/decisions/0012-show-what-is-needed.md)
+
+</details>
+
+<details>
+<summary>덜어내기 전과 후</summary>
 
 같은 자료로 같은 일(이번 주 보고 제출)을 하는 화면이다. 왼쪽 그림의 빨간 번호가 사용자들이 실제로 "빼 달라"고 한 것들이다.
 오른쪽 그림에서 단추와 동작은 그대로 두고 **필요한 때, 한 곳으로 옮겼다**(옮긴 곳은 표에 있다).
@@ -21,50 +78,16 @@
 그림의 번호는 [`less.html`](design/examples/less.html) 아래 「무엇을 어디로 옮겼나」 표와 짝이고, 공통 규칙은 [덜어내기 가이드](docs/guides/less.md)의 R번호로 이어진다.
 브라우저로 직접 바꿔 보려면 [이 주소](https://gyeonggi-council.github.io/ggc-design-system/design/examples/less.html)를 누른다(인터넷이 되는 PC·휴대폰).
 
-## 이 저장소가 하는 일
+</details>
 
-- **화면 예제** — 버튼·표·메뉴·로그인 화면이 어떻게 생겼는지 실제 화면으로 보여 준다.
-- **규칙** — 화면에 무엇을 두고 무엇을 덜어낼지, 어떤 말을 쓸지 정한다. 사용자 의견에서 나온 규칙이다.
-- **복사해 쓰는 파일** — 서비스가 같은 색·글꼴·부품을 쓰도록 그대로 복사하는 파일 몇 개와, 잘 복사했는지 보는 검사기.
+---
 
-## 먼저 화면으로 보기
+## 여기부터 개발자용
 
-**가장 쉬운 방법 — 주소를 누른다**(인터넷이 되는 PC·휴대폰. 망분리 업무망 PC 에서는 열리지 않는다):
+화면을 직접 만드는 사람을 위한 내용이다. 용어는 아래 「말 풀이」를 본다.
+**사람이든 에이전트든 시작점은 [`AGENTS.md`](AGENTS.md) 하나다** — 원칙 · 철칙 · 부트스트랩 · 흐름이 거기 있고, 이 README 는 그것을 되풀이하지 않는다.
 
-- 화면 예제 처음: <https://gyeonggi-council.github.io/ggc-design-system/design/examples/index.html>
-- 덜어내기 전/후 바꿔 보기: <https://gyeonggi-council.github.io/ggc-design-system/design/examples/less.html>
-- 의안 목록: <https://gyeonggi-council.github.io/ggc-design-system/design/examples/explore.html>
-- 목록과 문서를 함께 보는 화면: <https://gyeonggi-council.github.io/ggc-design-system/design/examples/workbench.html>
-- 실시간 회의 화면: <https://gyeonggi-council.github.io/ggc-design-system/design/examples/operate.html>
-
-업무망 PC 처럼 인터넷이 안 되는 곳에서는 아래처럼 파일로 연다.
-
-1. **파일 하나만 받으려면** [`design/examples/examples-standalone.html`](design/examples/examples-standalone.html)(합본)을 내려받아 브라우저로 연다. 모든 업무 화면 예제가 한 파일에 들어 있다(약 1.4MB, 인터넷 연결 없이 열린다). GitHub 파일 화면의 **Download raw file** 단추로 받는다.
-2. **여러 파일로 된 원래 예제**를 보려면 저장소 전체를 내려받아(초록색 **Code → Download ZIP**) 압축을 풀고 [`design/examples/index.html`](design/examples/index.html)을 연다. 설치할 것은 없다.
-3. GitHub 웹에서 HTML 파일을 그냥 누르면 화면이 아니라 글자(소스)로 보인다 — 위 두 방법 중 하나로 연다.
-
-볼 만한 쪽: **의안 목록**(`explore.html`) · **주간 보고**(`workbench.html` — 목록과 문서) · **실시간 회의**(`operate.html`) · **발언 영상 추출**(`process.html`) · **덜어내기 전/후**(`less.html`).
-예제의 이름·숫자·의안은 전부 가상이다.
-
-## 화면을 만들 때 지키는 다섯 가지
-
-1. **이 화면을 누가, 무엇을 하러 여는지 한 줄로 정한다.** 누를 일이 있으면 가장 중요한 단추 하나만 강조한다(읽기·시청 화면에는 없어도 된다).
-2. **같은 정보는 한 번만.** 날짜·건수·상태를 제목, 띠, 목록, 오른쪽 칸에 되풀이하지 않는다. 단, 고른 문서가 무엇인지·무엇을 실행하는지 확인하는 표시는 남긴다.
-3. **설명 문장과 단계 그림은 꼭 필요할 때만.** "여기서 …을 확인합니다" 같은 문장은 빼고, 처음 쓰는 사람용 안내는 [사용 안내] 단추 뒤에 둔다.
-4. **화면 틀은 흔들리지 않는다.** 검색하거나 조건을 바꿔도 메뉴·검색창·단추 자리가 그대로다.
-5. **판단에 필요한 것은 덜어내지 않는다.** 오류가 난 이유와 해결 방법, 저장됐는지, 밖으로 보내기 전 미리보기, AI 답의 출처, 낯선 말의 한 줄 풀이는 남긴다.
-
-자세한 규칙 10개와 화면을 보고 판정하는 방법: [docs/guides/less.md](docs/guides/less.md) · 왜 이렇게 정했나: [ADR 0012](docs/decisions/0012-show-what-is-needed.md)
-
-## 담당자는 이렇게 확인하고 의견을 낸다
-
-1. 맡은 화면에서 **가장 자주 하는 일**을 한 문장으로 적는다. 예: "이번 주 보고를 올리고 제출한다".
-2. 첫 화면에서 그 일에 필요한 **목록·문서·단추**를 찾아본다. 어디서 시작할지 바로 찾기 어렵다면, 찾으려던 일과 헷갈린 위치가 곧 의견이다.
-3. 헷갈리는 곳은 화면을 캡처해 번호를 매기고 "**어디에서 무엇을 하려 했는지**"와 함께 보낸다. 실제 개선은 대부분 이런 캡처에서 나왔다.
-
-색 이름이나 개발 용어를 몰라도 된다. "이건 뭐 하는 기능이야?", "이 줄은 필요 없어", "한 줄로"면 충분하다.
-
-## 말 풀이
+### 말 풀이
 
 | 말 | 뜻 |
 |---|---|
@@ -75,13 +98,6 @@
 | 업무 / 대민 | 직원이 쓰는 화면 / 도민이 보는 공개 화면. 글자 크기와 화면 상단 구성이 다르다 |
 | 검사기 | 서비스가 원본 파일을 그대로 복사했는지, 정해진 색만 쓰는지 기계로 보는 도구(`check_design.py`) |
 | ADR | 결정 기록. "왜 그렇게 정했나"를 한 장씩 남긴 것(`docs/decisions/`) |
-
----
-
-## 여기부터 개발자용
-
-화면을 직접 만드는 사람을 위한 내용이다. 용어는 위 「말 풀이」를 본다.
-**사람이든 에이전트든 시작점은 [`AGENTS.md`](AGENTS.md) 하나다** — 원칙 · 철칙 · 부트스트랩 · 흐름이 거기 있고, 이 README 는 그것을 되풀이하지 않는다.
 
 ### 원칙 넷
 
@@ -112,6 +128,8 @@ python tools/ggc.py check [<서비스>]           # 검사 — 없으면 저장�
 
 표준 라이브러리만 쓴다 — 망분리 PC 에서도 돈다. 전체 목록은 `python tools/ggc.py help`.
 
+**v4.2 (2026-12-24)** — **디자인 유형 셋**. 신설 `design/ggc-looks.css`(선택) · `<html data-ggc-look="wide">`(2번 넓은 표형) · `"single"`(3번 한 건 집중형). 색 · 부품 파일은 **무변경**. `ggc-behaviors.js` 만 한 곳 고쳤다(⚠ D1 — 3번을 쓸 때 필요). 고르는 법 [docs/guides/looks.md](docs/guides/looks.md).
+
 **v4.1 (2026-12-23)** ⚠ D1 — **업무 화면의 기본값**. 신설 `.ggc-shell--work`(상단 한 줄 · 한 장 화면 `--fill` · 휴대폰 세 칸 메뉴) · `.ggc-toolbar` · `.ggc-lines` · `.ggc-stat-strip` · 정보 서랍 `.ggc-modal--sheet` · 토글팁 `.ggc-toggletip` · 문서 맞춤 `data-fit` · 서명 패드 안정화. 토큰 값은 그대로(파일 바이트는 바뀜). 결정 [0017](docs/decisions/0017-key-info-on-screen-details-on-demand.md) · [0018](docs/decisions/0018-work-screen-defaults.md).
 
 **v4.0 (2026-11-07)** ⚠ D1 — **Astryx 식 모양 · 깊이 · 중립색 · 잉크 강조 · 부품 셋**. 신설 `--ggc-accent` 계열(주 강조는 잉크, 남색은 브랜드 자리에만) · 중립 램프 OKLCH 재생성 · 모서리 10/6/12 · 그림자 low/med/high · `.ggc-segmented` · `.ggc-avatar` · `.ggc-agent`(AI 작업 상태). 치수 · 상태색 · 서체 무변경. 이전 안내 [v3.2→v4.0](docs/migration/v3.2-to-v4.md) · [ADR 0016](docs/decisions/0016-astryx-look-ink-accent.md).
@@ -139,6 +157,7 @@ v2 소비자는 [docs/migration/v2-to-v3.md](docs/migration/v2-to-v3.md) 대로 
 | [`components-overlay.html`](design/examples/components-overlay.html) | 알림 · 토스트 · 모달 · 툴팁 · 스피너 · 스켈레톤 · 빈 상태 · 액션바 |
 | [`dashboard.html`](design/examples/dashboard.html) · [`explore.html`](design/examples/explore.html) · [`wizard.html`](design/examples/wizard.html) · [`login.html`](design/examples/login.html) | 실물 업무 화면 — Monitor · Explore(v3 신설) · Configure · QR 로그인 |
 | [`operate.html`](design/examples/operate.html) · [`process.html`](design/examples/process.html) | 실시간 시청(영상 · 지금 발언 · 지난 자막) · 반복 처리(고르고 · 확인하고 · 실행) |
+| [`looks/list.html`](design/examples/looks/list.html) · [`status.html`](design/examples/looks/status.html) · [`task.html`](design/examples/looks/task.html) | 디자인 유형 견본 — 같은 세 쪽을 `?look=wide` · `?look=single` 로 |
 | [`less.html`](design/examples/less.html) | 같은 화면의 덜어내기 전/후 |
 | [`workbench.html`](design/examples/workbench.html) · [`public/solo.html`](design/examples/public/solo.html) | 두 칸 작업대(목록 + 문서, 한 장) · 휴대폰 1인 링크 화면(서명) |
 | [`public/index.html`](design/examples/public/index.html) 외 4쪽 | **대민 셸** — 마스트헤드 · 헤더 · 주 메뉴 · 공개 푸터 · 아이덴티파이어 (KRDS 패턴 + 기관 CI) |
@@ -204,6 +223,7 @@ npx shadcn add @ggc/ggc-shell @ggc/ggc-page-head @ggc/ggc-data-table   # 사이�
 |---|---|
 | `design/ggc-tokens.css` | **토큰 정본 v4.0** — 색(브랜드 남색 · **강조 잉크** · 상태 · OKLCH 중립 램프)·서체·간격·형태(10/6/12 · 알약)·깊이(low/med/high)·포커스·셸·컨트롤 치수(shadcn 기본 밀도)·타이포 스케일·아이콘 치수 + 대민 프로필 블록(KRDS) |
 | `design/ggc-components.css` | 컴포넌트 v4.1 — 셸(경로부 · 아이콘 사이드바 · 접힘)·페이지 헤더(h1 본문)·카드·버튼·표·폼·위저드 … §45 세그먼트 · §46 아바타 · §47 AI 작업 상태 |
+| `design/ggc-looks.css` | 디자인 유형 2번 · 3번(선택 파일). 1번이면 복사하지 않는다 |
 | `design/ggc-icons.svg` + `design/icons/lucide/` | **아이콘 정본 v3.0** — lucide 부분집합 90종 스프라이트(생성물, `build-icons.py`). 이모지 금지 |
 | `design/ppt/` | **대외 발표용 PPT 템플릿**(생성물 — 토큰에서 `build-ppt.py`) · 레이아웃 10종 · 샘플 12장 · [docs/guides/ppt.md](docs/guides/ppt.md) |
 | `design/ggc-fonts.css` + `design/fonts/` | **폰트 정본 v1.0** — @font-face 하나와 가변 woff2 하나. 두 파일을 같은 폴더에 나란히 두고 토큰보다 먼저 링크한다 |

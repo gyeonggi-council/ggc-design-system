@@ -41,9 +41,10 @@ CANON_TOKENS = os.path.join(HERE, "ggc-tokens.css")
 CANON_COMPONENTS = os.path.join(HERE, "ggc-components.css")
 CANON_BRAND = os.path.join(HERE, "brand")
 CANON_PUBLIC = os.path.join(HERE, "ggc-public.css")
+CANON_LOOKS = os.path.join(HERE, "ggc-looks.css")      # 디자인 유형(선택 파일, ADR 0019)
 # 정본 파일 집합 (v2.0) — D1 은 이 이름의 사본 전부를 바이트 대조하고, D2·D5 는 사본을 건너뛴다.
 CANON_FILES = ("ggc-tokens.css", "ggc-components.css", "ggc-public.css",
-               "ggc-fonts.css", "ggc-behaviors.js", "ggc-icons.svg")   # v3.0: 아이콘 스프라이트(생성물)도 정본 사본 대조
+               "ggc-looks.css", "ggc-fonts.css", "ggc-behaviors.js", "ggc-icons.svg")   # v3.0: 아이콘 스프라이트(생성물)도 정본 사본 대조
 # 프로필별로 기대하는 공통 셸 (D3). 대민은 계약 §9 — 업무 GNB/LNB 를 쓰지 않는다.
 SHELL_EXPECT = {
     "work":   (("ggc-utility-bar", "유틸리티 바"),),   # v4.1(ADR 0018): 업무 화면에는 바닥 글을 두지 않는다
@@ -900,6 +901,32 @@ def check_inventory(tokens, comps):
     return fails
 
 
+def check_looks(tokens, comps):
+    """유형 파일은 기존 토큰을 다시 가리키기만 한다(ADR 0019) — 색 · 크기 값, 상태색 · 서체 덮어쓰기, 정본에 없는 선택자를 막는다."""
+    src = read(CANON_LOOKS)
+    if not src:
+        print("D6 WARN  looks     ggc-looks.css 가 없다")
+        return 0
+    css = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
+    bad = []
+    for v in sorted(set(HEX_RE.findall(css)) | {m.group(0) for m in RGBA_RE.finditer(css)}):
+        bad.append(f"색 값 {v} — 토큰 이름으로 적는다")
+    body = re.sub(r"@media[^{]*\{", "", css)                # 화면 폭 기준은 값이 아니다
+    for v in sorted({m.group(0) for m in re.finditer(r"(?<![\w.-])\d+(?:\.\d+)?px", body) if float(m.group(0)[:-2]) > 3}):
+        bad.append(f"크기 값 {v} — 토큰 이름으로 적는다(선 굵기 3px 까지만)")
+    for k in sorted(set(re.findall(r"--ggc-((?:success|warning|danger|info|font(?!-)|focus)[\w-]*)\s*:", css))):
+        bad.append(f"--ggc-{k} 는 유형이 바꿀 수 없다(상태색 · 서체 · 초점 표시)")
+    known = css_classes(tokens) | css_classes(comps)
+    for c in sorted(css_classes(css) - known):
+        bad.append(f".{c} 는 정본에 없는 클래스다")
+    for m in bad:
+        print("D6 FAIL  looks     " + m)
+    if not bad:
+        names = sorted(set(re.findall(r'data-ggc-look="([\w-]+)"', css)))
+        print(f"D6 INFO  looks     유형 {len(names) + 1}개(기본 + {' · '.join(names)}) — 기존 토큰만 쓴다")
+    return len(bad)
+
+
 def check_canon(strict=False):
     print("=== D6 CANON — 정본 자체 검사 ===")
     tokens = read(CANON_TOKENS)
@@ -993,6 +1020,9 @@ def check_canon(strict=False):
         fails += bad
         if not bad:
             print(f"D6 INFO  profile   {pname:<8} {len(pv)}종 덮어씀 — 전부 치수 토큰")
+
+    print("\n--- 디자인 유형 (ggc-looks.css) ---")
+    fails += check_looks(tokens, comps)
 
     print("\n--- 컴포넌트 인벤토리 (components.tsv <-> CSS) ---")
     fails += check_inventory(tokens, comps)

@@ -104,6 +104,8 @@ def build():
                 "그러지 않으면 합본이 사실이 아닌 말을 하게 된다.")
             src = src.replace(CLAIM_OLD, CLAIM_NEW, 1)
             claim_hits += 1
+            # 유형 견본(looks/)은 합본에 없다 — 그리로 가는 그림도 뺀다
+            src = re.sub(r"\s*<!-- standalone:skip -->.*?<!-- /standalone:skip -->", "", src, flags=re.S)
         m = MAIN_RE.search(src)
         assert m, "%s: <main> 을 찾지 못했다" % fn
         head = HEAD_RE.search(src)
