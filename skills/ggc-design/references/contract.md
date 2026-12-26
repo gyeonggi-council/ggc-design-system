@@ -34,7 +34,7 @@
 | 브랜드 | `--ggc-primary` / `-dark` / `-deep` / `-light` / `-light-strong` | 주요 버튼·활성·링크 / hover / pressed·유틸리티바 / 선택 배경 |
 | 상태 | `--ggc-success` `--ggc-warning` `--ggc-danger` `--ggc-info` (+ `-tint`) | 승인·확정 / 대기·주의 / 반려·오류 / 정보·회기중 |
 | 텍스트 | `--ggc-text-strong` `--ggc-text` `--ggc-text-muted` `--ggc-text-subtle` | 제목 / 본문 / 보조 / 메타 |
-| ⚠ 텍스트 아님 | **`--ggc-text-faint`** | **아이콘 stroke·구분·장식 전용. 텍스트에 쓰면 AA 미달이다** |
+| ⚠ 텍스트 아님 | **`--ggc-text-faint`** | **아이콘 stroke·구분·장식·입력칸 선 전용. 텍스트에 쓰면 AA 미달이다** |
 | 면·선 | `--ggc-bg` `--ggc-surface` `--ggc-surface-inset` `--ggc-control-bg` `--ggc-row-hover` | 페이지 / 카드 / 인셋·합계행 / 검색·입력 / 행 hover |
 | 테두리 | `--ggc-border` `--ggc-border-strong` `--ggc-shell-border` `--ggc-hairline` | 카드 / 버튼 / GNB·LNB 경계 / 표 행 구분 |
 | 역할(신원) | `--ggc-role-member` `-staff` `-policy` `-other` (+ `-tint`) | 의원 / 사무처 / 정책지원관 / 기타 |

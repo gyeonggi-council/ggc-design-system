@@ -428,7 +428,7 @@
 
 /* ---- design/ggc-components.css (정본) ------------------------------------ */
 /* =============================================================================
- * ggc-components.css — 경기도의회 공통 컴포넌트 레이어 v4.1.0 (2026-12-23)
+ * ggc-components.css — 경기도의회 공통 컴포넌트 레이어 v4.2.1 (2026-12-25)
  * 전제: design/ggc-tokens.css v4.1 를 먼저 로드할 것 (--ggc-* 변수 의존)
  *
  * -- v4.0 에서 바뀐 것 (ADR 0016 — 잉크 강조 · 깊이는 조용히 · 새 부품 셋) -----------------
@@ -461,6 +461,11 @@
  *       갈렸다(Tailwind 유틸리티 / 서비스 자체 클래스 / 인라인). 색만 맞추는
  *       수렴으로는 다음에 또 갈라지므로 컴포넌트 자체를 고정한다.
  *       새 색·새 값은 없다 — 기존 토큰 조합이다.
+ *
+ * -- v4.2.1 에서 바뀐 것 (2026-12-25) ----------------------------------------
+ *   §7 · §9 · §16 · §27 · §32  빈 입력칸의 선을 진하게 — --ggc-border-strong(흰 위 1.41:1) → --ggc-text-faint(3.05:1, 체크박스와 같은 선).
+ *             글 · 여러 줄 · 셀렉트 · 날짜 · 검색 · 리스트박스 필터. 비활성 칸과 단추 · 카드의 선은 그대로다. 새 색은 없다.
+ *             대비 높이기(prefers-contrast)에서 오히려 옅어지지 않게 그쪽의 입력칸 줄은 지웠다(4.64:1).
  *
  * -- v4.1.0 에서 바뀐 것 (2026-12-23) — ① 핵심만 화면에, 보조 정보는 한 번 눌러서 (ADR 0017) ----
  *   §49       .ggc-modal--sheet — 오른쪽 정보 서랍. 한 건의 담당 · 소관 · 시각 · 이력 요약을 덮어서 보인다(모달과 같은 동작).
@@ -1062,10 +1067,12 @@
   color: var(--ggc-text-soft);
 }
 .ggc-field > label .req { color: var(--ggc-danger); margin-left: 2px; }
+/* 입력칸의 선은 --ggc-text-faint(흰 위 3:1, WCAG 1.4.11) — 흰 바탕의 흰 칸은 선이 곧 입력 영역 표시다 (v4.2.1).
+   날짜 · 셀렉트 · 검색 · 리스트박스 필터도 같다. 비활성은 옅은 선(--ggc-border-strong) 그대로 */
 .ggc-field input,
 .ggc-field select {
   height: var(--ggc-input-h);
-  border: 1px solid var(--ggc-border-strong);
+  border: 1px solid var(--ggc-text-faint);
   border-radius: var(--ggc-radius);
   padding: 0 14px;
   font-family: inherit;
@@ -1076,7 +1083,7 @@
 }
 .ggc-field textarea {
   min-height: var(--ggc-space-11);
-  border: 1px solid var(--ggc-border-strong);
+  border: 1px solid var(--ggc-text-faint);
   border-radius: var(--ggc-radius);
   padding: 10px 14px;
   font-family: inherit;
@@ -1087,6 +1094,7 @@
   resize: vertical;
   outline: none;
 }
+.ggc-field :is(input, select, textarea):disabled { border-color: var(--ggc-border-strong); }
 .ggc-field input:focus,
 .ggc-field select:focus,
 .ggc-field textarea:focus {
@@ -1279,7 +1287,7 @@
   height: var(--ggc-search-h); width: 300px; min-width: 120px;
   padding: 0 12px;
   background: var(--ggc-control-bg);
-  border: 1px solid var(--ggc-shell-border);
+  border: 1px solid var(--ggc-text-faint);
   border-radius: var(--ggc-radius);
 }
 .ggc-search input {
@@ -1485,10 +1493,7 @@
 @media (prefers-contrast: more) {
   .ggc-card,
   .ggc-stat,
-  .ggc-table th,
-  .ggc-field input,
-  .ggc-field textarea,
-  .ggc-field select { border-color: var(--ggc-border-strong); }
+  .ggc-table th { border-color: var(--ggc-border-strong); }
   .ggc-badge { border: 1px solid currentColor; }
   .ggc-lnb-item[aria-current],
   .ggc-lnb-item.is-active { outline: 1px solid var(--ggc-primary); }
@@ -2355,7 +2360,7 @@
   width: 100%;
   height: var(--ggc-input-h);
   padding: 0 38px 0 14px;
-  border: 1px solid var(--ggc-border-strong);
+  border: 1px solid var(--ggc-text-faint);
   border-radius: var(--ggc-radius);
   background: var(--ggc-surface);
   font-family: inherit;
@@ -2374,7 +2379,7 @@
   transform: translateY(-70%) rotate(45deg);
   pointer-events: none;
 }
-.ggc-select select:disabled { color: var(--ggc-text-subtle); background: var(--ggc-control-bg); cursor: default; }
+.ggc-select select:disabled { color: var(--ggc-text-subtle); background: var(--ggc-control-bg); border-color: var(--ggc-border-strong); cursor: default; }
 .ggc-select select:focus { border-color: var(--ggc-primary); box-shadow: var(--ggc-focus-ring); outline: none; }
 .ggc-field.is-error .ggc-select select { border-color: var(--ggc-danger); }
 .ggc-select--sm select { height: var(--ggc-control-h-sm); font-size: var(--ggc-control-font-sm); padding-right: 32px; }
@@ -3092,7 +3097,7 @@ html[data-ggc-modal-active] { overflow: hidden; }
   width: 100%;
   height: var(--ggc-input-h);
   padding: 0 12px;
-  border: 1px solid var(--ggc-border-strong);
+  border: 1px solid var(--ggc-text-faint);
   border-radius: var(--ggc-radius);
   background: var(--ggc-surface);
   font-family: inherit;
@@ -3100,7 +3105,7 @@ html[data-ggc-modal-active] { overflow: hidden; }
   color: var(--ggc-text);
   font-variant-numeric: tabular-nums;
 }
-.ggc-date input:disabled { background: var(--ggc-control-bg); color: var(--ggc-text-subtle); }
+.ggc-date input:disabled { background: var(--ggc-control-bg); color: var(--ggc-text-subtle); border-color: var(--ggc-border-strong); }
 .ggc-date input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .75; }
 .ggc-date input::-webkit-calendar-picker-indicator:hover { opacity: 1; }
 .ggc-date--inline { display: inline-block; width: auto; }
@@ -3347,7 +3352,7 @@ html[data-ggc-modal-active] { overflow: hidden; }
   height: var(--ggc-control-h-sm);
   margin-bottom: 6px;
   padding: 0 10px;
-  border: 1px solid var(--ggc-border-strong);
+  border: 1px solid var(--ggc-text-faint);
   border-radius: var(--ggc-radius-sm);
   background: var(--ggc-control-bg);
   font: inherit; font-size: var(--ggc-control-font-sm);
@@ -3578,7 +3583,7 @@ html[data-ggc-modal-active] { overflow: hidden; }
   .ggc-alert { border-left-width: 5px; }
   .ggc-modal { border-color: var(--ggc-border-strong); }
   .ggc-switch .track { border-color: var(--ggc-text-muted); }
-  .ggc-date input, .ggc-listbox [role="listbox"], .ggc-listbox .filter,
+  .ggc-listbox [role="listbox"],
   .ggc-accordion, .ggc-accordion-group, .ggc-file-list li, .ggc-toast { border-color: var(--ggc-border-strong); }
   .ggc-file .drop { border-color: var(--ggc-text-muted); }
 }
@@ -3942,8 +3947,6 @@ html:has(:is(.ggc-actionbar, .ggc-work-actions)) { scroll-padding-bottom: calc(v
 .ggc-solo .ggc-btn { height: auto; min-height: var(--ggc-control-h); white-space: normal; }
 .ggc-solo .ggc-btn--sm { min-height: var(--ggc-control-h-sm); }
 .ggc-solo .ggc-btn--lg { min-height: var(--ggc-control-h-lg); }   /* 크기 변형을 잃지 않게 — 주 행동은 큰 단추 */
-/* 흰 바탕 위 흰 입력칸 — 경계가 곧 입력 영역 표시다. 1인 링크 화면에서는 3:1(--ggc-text-faint)로 (WCAG 1.4.11). 초점이면 primary */
-.ggc-solo .ggc-field:not(.is-error) :is(input, select, textarea):not(:focus) { border-color: var(--ggc-text-faint); }   /* 오류 칸의 위험색은 그대로 */
 .ggc-solo-bar .ggc-btn small { margin-left: var(--ggc-space-2); font-size: var(--ggc-text-sm); font-weight: 400; }
 /* 초점 간 입력칸이 바닥 띠 뒤에 숨지 않게 · 브라우저 기본 body 여백(8px)에 기대지 않게(320 폭에서 넘친다) */
 html:has(.ggc-solo) { scroll-padding-bottom: calc(var(--ggc-control-h-lg) + var(--ggc-space-11)); }

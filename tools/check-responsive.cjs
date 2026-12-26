@@ -9,8 +9,8 @@ const baseline = process.argv.includes('--baseline');
 const out = path.join(root, 'docs/design-evidence', baseline ? 'before' : 'after');
 const pages = ['index', 'tokens', 'components', 'components-forms', 'components-nav', 'components-overlay', 'dashboard', 'explore', 'wizard', 'login', 'less', 'operate', 'process', 'workbench', 'public/index', 'public/list', 'public/detail', 'public/form', 'public/solo', ...(!baseline ? ['examples-standalone'] : [])];
 const sizes = [320, 390, 768, 1024, 1440, 1920];
-// 디자인 유형 견본 — 같은 세 쪽을 유형마다(ADR 0019)
-if (!baseline) for (const look of ['', '?look=wide', '?look=single']) for (const p of ['status', 'list', 'task']) pages.push('looks/' + p + look);
+// 디자인 유형 견본 — 같은 세 쪽을 유형마다(ADR 0019 · 0020)
+if (!baseline) for (const look of ['', '?look=wide', '?look=single', '?look=panes']) for (const p of ['status', 'list', 'task']) pages.push('looks/' + p + look);
 const url = name => { const [p, q] = name.split('?'); return pathToFileURL(path.join(root, 'design/examples', p + '.html')).href + (q ? '?' + q : ''); };
 (async () => {
   fs.mkdirSync(out, { recursive: true });
@@ -32,10 +32,10 @@ const url = name => { const [p, q] = name.split('?'); return pathToFileURL(path.
           const first = [...document.querySelectorAll('main .ggc-list-row, main table tbody tr, main .ggc-work-record, main .ggc-field input, main .ggc-field textarea')].find(e => e.getClientRects().length);
           const record = [...document.querySelectorAll('main .ggc-list-row, main table tbody tr, main .ggc-work-record')].find(e => e.getClientRects().length);
           const culprits = d.scrollWidth > d.clientWidth ? [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.right > d.clientWidth + 1 && r.width && !e.closest('.ggc-lnb, .ggc-main-menu, .ggc-table-wrap, .ex-code'); }).slice(0, 8).map(e => ({ tag: e.tagName, class: e.className, text: e.textContent.slice(0, 60), right: e.getBoundingClientRect().right })) : [];
-          // 2번 · 3번 유형(넓은 화면) — 메뉴가 잘리거나 이름 · 알림과 겹치지 않는다
+          // 2번 · 3번 유형(넓은 화면) — 메뉴가 잘리거나 이름 · 알림과 겹치지 않는다. 4번은 메뉴가 왼쪽 줄이라 본문과 겹치는지를 본다
           const nav = d.dataset.ggcLook && innerWidth > 900 && document.querySelector('.ggc-shell--work .ggc-lnb'), box = e => e.getBoundingClientRect();
           const items = nav ? [...nav.querySelectorAll('.ggc-lnb-item')] : [];
-          const navBad = !!nav && (nav.scrollWidth > nav.clientWidth || box(items[0]).left < box(document.querySelector('.ggc-gnb-title')).right || box(items.at(-1)).right > box(document.querySelector('.ggc-gnb > .ggc-icon-btn:not([data-ggc-lnb-toggle])')).left);
+          const navBad = !!nav && d.dataset.ggcLook === 'panes' ? nav.scrollWidth > nav.clientWidth || nav.scrollHeight > nav.clientHeight || box(nav).right > box(document.querySelector('.ggc-page-head, .ggc-split, .ggc-shell-main')).left + 1 : !!nav && (nav.scrollWidth > nav.clientWidth || box(items[0]).left < box(document.querySelector('.ggc-gnb-title')).right || box(items.at(-1)).right > box(document.querySelector('.ggc-gnb > .ggc-icon-btn:not([data-ggc-lnb-toggle])')).left);
           return { navBad, overflow: d.scrollWidth - d.clientWidth, height: d.scrollHeight, firstContentY: first ? Math.round(first.getBoundingClientRect().top) : null, firstRecordY: record ? Math.round(record.getBoundingClientRect().top) : null, ...(culprits.length ? { culprits } : {}) };
         });
         results.push({ page: name, width, ...metrics });
@@ -51,7 +51,7 @@ const url = name => { const [p, q] = name.split('?'); return pathToFileURL(path.
     console.log(JSON.stringify({ checks: results.length, overflow: results.filter(r => r.overflow > 0), errors, work: results.filter(r => ['dashboard', 'explore', 'wizard'].includes(r.page) && [390, 1440].includes(r.width)) }, null, 2));
     if (!baseline) {
       assert.equal(results.filter(r => r.overflow > 0).length, 0, 'Page overflow');
-      assert.deepEqual(results.filter(r => r.navBad).map(r => r.page + ' ' + r.width), [], 'Top menu clipped or overlapping');
+      assert.deepEqual(results.filter(r => r.navBad).map(r => r.page + ' ' + r.width), [], 'Menu clipped or overlapping');
       assert.equal(errors.length, 0, 'Browser errors');
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
       page.setDefaultTimeout(6000);
@@ -83,9 +83,9 @@ const url = name => { const [p, q] = name.split('?'); return pathToFileURL(path.
         const collapse = page.locator('.ggc-shell > .ggc-gnb [data-ggc-lnb-toggle]');
         assert.equal(await toggle.isVisible(), false, name + ' menu button hidden on desktop');
         // v4.1(ADR 0017): 갤러리 LNB 는 data-ggc-lnb-collapse="hide" — 누르면 완전히 숨고, 다시 누르면 보인다(상태는 localStorage)
-        if (name.includes('?look=')) {   // 메뉴가 상단 줄에 있으니 접기 단추는 없고 메뉴는 늘 보인다
+        if (name.includes('?look=')) {   // 메뉴가 상단 줄(4번은 왼쪽 좁은 줄)이라 접기 단추는 없고 메뉴는 늘 보인다
           assert.equal(await collapse.isVisible(), false, name + ' no collapse button');
-          assert.equal(await page.locator('.ggc-lnb-item').first().isVisible(), true, name + ' top menu visible');
+          assert.equal(await page.locator('.ggc-lnb-item').first().isVisible(), true, name + ' menu visible');
           await page.setViewportSize({ width: 390, height: 844 });
           continue;
         }
@@ -102,6 +102,16 @@ const url = name => { const [p, q] = name.split('?'); return pathToFileURL(path.
       await page.locator('.ggc-split-back').focus(); await page.keyboard.press('Enter'); assert.equal(await inPane('.ggc-split-list'), true, 'single: focus moves to list');
       await page.locator('.lk-rows button').nth(2).focus(); await page.keyboard.press('Enter'); assert.equal(await inPane('.ggc-split-view'), true, 'single: focus moves to view');
       interactions.push('single look: one pane at desktop width, focus follows the pane');
+      // 4번 유형의 목록 — 키보드로 행을 고르면 옆 판만 바뀐다. 거르면 옆 판도 목록에 있는 것으로 따라온다. 좁으면 링크가 답변 화면으로 간다(ADR 0020)
+      await page.goto(url('looks/list?look=panes'));
+      const row = page.locator('.lk-table tbody tr'), peek = page.locator('#pk-t');
+      await row.nth(4).locator('.lead a').focus(); await page.keyboard.press('Enter');
+      assert.equal(await peek.textContent(), (await row.nth(4).locator('.lead').textContent()), 'panes: side pane follows the row');
+      assert.equal(await row.nth(4).getAttribute('aria-current'), 'true'); assert.equal(await page.evaluate(() => document.activeElement.closest('tr') !== null), true, 'panes: focus stays on the row');
+      await page.locator('#lk-q').fill('도로'); assert.equal(await peek.textContent(), await page.locator('.lk-table tbody tr:not([hidden]) .lead').first().textContent(), 'panes: side pane follows the filter');
+      await page.setViewportSize({ width: 1024, height: 768 }); await page.locator('#lk-q').fill('');
+      await row.nth(1).locator('.lead a').click(); await page.waitForURL(/task\.html/);
+      interactions.push('panes look: side pane follows row and filter; below 1100 the row opens the page');
       for (const width of [390, 1440]) {
         await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
         await page.goto(url('explore'));

@@ -163,7 +163,7 @@ function Listbox(props: ListboxProps) {
           aria-label={filterPlaceholder}
           aria-controls={listId}
           autoComplete="off"
-          className="mb-1.5 h-(--ggc-control-h-sm) w-full rounded-(--ggc-radius-sm) border border-(--ggc-border-strong) bg-(--ggc-control-bg) px-2.5 text-(length:--ggc-control-font-sm) text-foreground outline-none placeholder:text-(--ggc-text-subtle) focus-visible:border-primary focus-visible:shadow-(--ggc-focus-ring)"
+          className="mb-1.5 h-(--ggc-control-h-sm) w-full rounded-(--ggc-radius-sm) border border-(--ggc-text-faint) bg-(--ggc-control-bg) px-2.5 text-(length:--ggc-control-font-sm) text-foreground outline-none placeholder:text-(--ggc-text-subtle) focus-visible:border-primary focus-visible:shadow-(--ggc-focus-ring)"
         />
       )}
       <ul

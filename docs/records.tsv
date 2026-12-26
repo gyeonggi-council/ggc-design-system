@@ -160,5 +160,6 @@ docs/decisions/0018-work-screen-defaults.md	decision	current	-	-
 docs/components/toolbar.md	component	current	class:.ggc-toolbar;class:.ggc-btn--icon	ADR 0018
 docs/components/lines.md	component	current	class:.ggc-lines	ADR 0018
 docs/migration/v3.2-to-v4.md	migration	current	-	ADR 0016
-docs/guides/looks.md	guide	current	design/ggc-looks.css;design/examples/looks/**	ADR 0019
+docs/guides/looks.md	guide	current	design/ggc-looks.css;design/examples/looks/**	ADR 0020
 docs/decisions/0019-three-looks.md	decision	current	-	-
+docs/decisions/0020-panes-look-and-visual-loop.md	decision	current	tools/visual-check.cjs	-
