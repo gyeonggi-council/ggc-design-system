@@ -21,7 +21,7 @@
 - 상단 GNB(헤더): 64px, 흰색, 하단 `--ggc-shell-border` 1px(v4.0: `#DDE0E5` — 선은 한 단계 옅게, 면은 낮은 그림자가 함께 가른다) — 화면마다 자리가 같은 것만: 브레드크럼(경로부) · 검색 · 알림. **제목은 헤더에 두지 않는다**
 - 페이지 제목(2026-09-05, ADR 0010 — 0008 대체): 본문 첫 줄 `.ggc-page-head` 의 `<h1 class="ggc-page-title">`, 크기 `--ggc-h1-size`(24) · 600(v3.2 — 위계는 위치·간격·크기·굵기를 함께 쓴다). 화면의 h1 은 이것 하나이고 `<main aria-labelledby="page-title">`. ~~설명 한 줄(`.desc`) + 주 액션 하나~~ → **v3.1(ADR 0012): 설명 줄은 기본 없음, 주 액션은 핵심 행동이 있을 때만. 제목 표시는 화면군마다 기본형(보임) 또는 간결형(h1 을 `.ggc-sr` 로 남김) — §11.** 900px 이하 브레드크럼 숨김(경로는 「전체메뉴」 서랍의 현재 항목)
 - 업무 작업 셸(ADR 0018): 새 업무 화면은 `.ggc-shell--work` 로 시작한다 — 상단 한 줄(높이 `--ggc-space-9`), 제목 `--ggc-text-xl`, **경로 줄 · 바닥 글 없음**, 휴대폰 전체메뉴 세 칸 격자. 작업대 · 실시간 화면은 `.ggc-shell-main--fill` 로 한 장이다. 클래스를 더하지 않은 화면은 이 절의 나머지 값 그대로다
-- 디자인 유형(ADR 0019): 업무 작업 셸의 뼈대는 셋이다 — 1번(기본, 이 절의 값) · 2번 `data-ggc-look="wide"` · 3번 `"single"`. 2번 · 3번은 메뉴가 상단 줄에 있고, 3번은 종이 바깥만 `--ggc-surface-inset` 이다. 색 · 글꼴 · 상태색 · 휴대폰 뼈대는 같다([guides/looks.md](guides/looks.md))
+- 디자인 유형(ADR 0019 · 0020): 업무 작업 셸의 뼈대는 넷이다 — 1번(기본, 이 절의 값) · 2번 `data-ggc-look="wide"` · 3번 `"single"` · 4번 `"panes"`. 2번 · 3번은 메뉴가 상단 줄에, 4번은 왼쪽 좁은 줄(`--ggc-space-11`)에 있다. 3번의 종이 바깥과 4번의 판 바깥만 `--ggc-surface-inset` 이다. 색 · 글꼴 · 상태색 · 휴대폰 뼈대는 같다([guides/looks.md](guides/looks.md))
 - 로고 슬롯/LNB(사이드바): 256px · 접힘 48px(`--ggc-lnb-w-icon`, Tier 2 sidebar collapsible=icon). 항목은 lucide 아이콘 + 라벨, 높이 32.
   PC(>900) 접기 단추 `[data-ggc-lnb-toggle]` 는 **GNB 맨 앞**의 아이콘 단추다(`aria-label` 「메뉴 접기」/「메뉴 펼치기」 · `aria-expanded`)(v3.2, ADR 0014).
   v4.1(ADR 0017): LNB 에 `data-ggc-lnb-collapse="hide"` 를 두면 같은 단추(「메뉴 숨기기」/「메뉴 표시」)가 메뉴를 완전히 숨긴다 — 새 화면은 이 방식이고, 메뉴를 숨길 수 있는 셸의 제목은 기본형(h1 보임)이다.

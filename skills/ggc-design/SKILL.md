@@ -1,9 +1,9 @@
 ---
 name: ggc-design
-description: 경기도의회 공통 디자인 시스템을 화면에 적용·검증하는 독립 스킬. "디자인 입혀줘", "화면 만들어줘", "대시보드 짜줘", "대민 사이트 만들어줘", "토큰 적용해줘", "shadcn 으로 붙여줘", "이 서비스만 색이 다르다", "디자인이 제각각이다", "KRDS 맞춰줘", "파비콘 넣어줘" 요청에 사용. 업무/대민 프로필 판정 → 착지 방식(Tier 1 CSS 복사 / Tier 2 shadcn 레지스트리) → 공통 셸 → 화면 패턴(업무 Archetype 6종 / 대민 패턴 6종) → 컴포넌트 → check_design.py 검증 순으로 진행한다. 배포 파이프라인·state.json 을 전제하지 않는다.
+description: 경기도의회 공통 디자인 시스템을 화면에 적용·검증하는 독립 스킬. 경기도의회 서비스의 화면(HTML·CSS·JSX·템플릿)을 만들거나 고칠 때마다 쓴다. "디자인 입혀줘", "화면 만들어줘", "대시보드 짜줘", "대민 사이트 만들어줘", "토큰 적용해줘", "shadcn 으로 붙여줘", "이 서비스만 색이 다르다", "디자인이 제각각이다", "KRDS 맞춰줘", "파비콘 넣어줘", "화면 깨진 데 없나 봐줘", "모바일에서 확인해줘" 요청에 사용. 업무/대민 프로필 판정 → 착지 방식(Tier 1 CSS 복사 / Tier 2 shadcn 레지스트리) → 공통 셸 → 화면 패턴(업무 Archetype 6종 / 대민 패턴 6종) → 컴포넌트 → 검증 순으로 진행한다. 검증은 폭 넷(휴대폰·태블릿 둘·데스크톱)으로 실제로 그려 재고, 그림을 보고, 고쳐서 결함 0 까지 되풀이한다. 배포 파이프라인·state.json 을 전제하지 않는다.
 ---
 
-# 경기도의회 공통 디자인 스킬 (v3.3)
+# 경기도의회 공통 디자인 스킬 (v4.3)
 
 **디자인 드리프트는 되돌리기가 가장 비싼 부채다.** 색은 전 화면·전 스크린샷·전 인수 증적을 함께 바꿔야 한다.
 이 조직의 주 색상이 한때 **9종**이었던 것은 "이번만" 이 아홉 번 쌓인 결과다. 이 스킬의 목적은 열 번째를 막는 것이고,
@@ -47,7 +47,7 @@ python "$ROOT/tools/ggc.py" template --list           # 화면 틀 14종 → 갤
 ```
 요청
 ├─ ⓪ 프로필  — 로그인 없이 도민이 보는가?  예 → public   아니오 → work        (references/profiles.md)
-├─ ⓪' 유형   — 업무 화면만. 「2번」 「3번」이라고 했으면 그것, 말이 없으면 1번              (docs/guides/looks.md)
+├─ ⓪' 유형   — 업무 화면만. 「2번」 「3번」 「4번」이라고 했으면 그것, 말이 없으면 1번      (docs/guides/looks.md)
 ├─ ① 착지    — React/Next/Vite + Tailwind v4 인가?
 │               예 → Tier 2 레지스트리 (references/registry.md)
 │               아니오 (JSP · Jinja2 · FastAPI · 정적 HTML · Tailwind 없는 React) → Tier 1 CSS 복사 (references/porting.md)
@@ -55,7 +55,7 @@ python "$ROOT/tools/ggc.py" template --list           # 화면 틀 14종 → 갤
 ├─ ③ 화면    — 먼저 "누가 · 무엇을 하러 오나" 한 줄 → work: archetypes.md 6종   public: public-patterns.md 6종
 ├─ ③' 덜어내기 — 각 정보가 언제 필요한가 (docs/guides/less.md R1~R10 · 군더더기 10가지)   ← v3.1
 ├─ ④ 컴포넌트 — references/components.md 색인 → docs/components/<name>.md → 마크업은 갤러리 DOM 에서 복사
-└─ ⑤ 검증    — check_design.py --gate  + 스크린샷 + 콘솔 0 + 오버플로 0   (references/verify.md)
+└─ ⑤ 검증    — check_design.py --gate  +  그리기 → 보기 → 고치기를 결함 0 까지   (references/verify.md)
 ```
 
 > **v3.1 (ADR 0012)** — 슬롯 표·셸 목록·예제 화면은 "넣을 것 목록"이 아니다. 예제의 인사말·요약 숫자·단계 막대·설명 줄을
@@ -164,9 +164,18 @@ work 는 `references/archetypes.md` 의 슬롯 순서를, public 은 `references
 python "$ROOT/design/check_design.py" --gate <서비스경로> --aa=observe     # 프로필은 마크업으로 자동 판정, --profile 로 강제
 ```
 
-증거 3종을 **`<서비스>/docs/design-evidence/`** 에 파일로 남긴다 — ① 검사기 출력 전문 ② 1440×900 · 390×844 스크린샷(확폭이면 1920×1080 추가)
-③ 브라우저 콘솔 0건. 가로 오버플로는 눈이 아니라 `references/verify.md` 의 5폭 스크립트로 잰다(기대값 0).
-실패 시 복귀 지점은 같은 문서의 표.
+그다음 **그려 보고 고친다**(v4.3, ADR 0020). 화면을 만들 때도, 한 줄만 고칠 때도 한다 — 그리지 않은 화면은 끝난 화면이 아니다.
+
+```bash
+node "$ROOT/tools/visual-check.cjs" <화면.html | http://localhost:…/화면> --out <서비스>/docs/design-evidence
+```
+
+1. **그린다** — 위 명령이 390 · 768 · 1024 · 1440 으로 찍고 넘침 · 숨은 열 · 잘림 · 겹침 · 어긋남 · 여백 · 위계 · 콘솔을 잰다.
+2. **본다** — 찍은 PNG 를 하나씩 연다. 무엇이 먼저 보이는가, 묶음이 갈리는가, 시작선이 맞는가. 도구는 이것을 모른다.
+3. **고치고 1번으로** — 결함 0 이고 그림도 괜찮을 때까지. 세 번 고쳐도 같은 결함이면 CSS 를 덧대지 말고 마크업이 갤러리와 같은지 본다.
+
+증거 3종을 **`<서비스>/docs/design-evidence/`** 에 남긴다 — ① `check_design.py` 출력 전문 ② 폭 넷의 스크린샷(확폭이면 `--wide`) ③ `visual-check.json`(결함 0 · 콘솔 0).
+결함의 뜻과 고치는 자리, 브라우저가 없을 때 하는 법은 `references/verify.md`.
 
 ## 완료 체크리스트
 
@@ -184,7 +193,7 @@ python "$ROOT/design/check_design.py" --gate <서비스경로> --aa=observe     
 - [ ] `outline:none` 을 대체 없이 두지 않았다 · 외부 폰트 CDN 0건
 - [ ] 이모지·유니코드 기호 아이콘 0건 · 화면마다 본문에 h1 하나 — 기본형은 보이고, 간결형은 `.ggc-sr` 로 남긴다(간결형은 좁은 화면에서도 현재 화면 이름이 계속 보일 때만, v3.1)(헤더에는 브레드크럼만)
 - [ ] `check_design.py --gate` PASS · AA 기준선이 늘지 않았다 · (Tier 2) D7 PASS
-- [ ] 스크린샷 2종(또는 3종)과 콘솔 0건 증거가 `docs/design-evidence/` 에 있다
+- [ ] `visual-check.cjs` 결함 0 · 폭 넷의 그림을 **열어 봤고** 증거가 `docs/design-evidence/` 에 있다
 - [ ] 어휘·밀도 판정 목록(`domain-language.md`)을 돌렸고 결과를 적었다
 
 ## 참조
@@ -203,7 +212,8 @@ python "$ROOT/design/check_design.py" --gate <서비스경로> --aa=observe     
 | `references/registry.md` | Phase 2 — Tier 2 레지스트리 |
 | `references/brand-assets.md` | Phase 2 — 파비콘·마크 |
 | `references/reskin.md` | ❹ 독자형 — 가동 중 서비스 수렴 절차 |
-| `references/verify.md` | Phase 5 — 검사 7종 · 증거 · 오버플로 스크립트 · 복귀 지점 |
+| `references/verify.md` | Phase 5 — 그려 보고 고치기 · 검사 7종 · 증거 · 복귀 지점 |
+| `$ROOT/DESIGN.md` | 색 · 글자 · 간격 · 폭 경계 · 유형을 한 장으로(정본에서 생성) |
 | `$ROOT/docs/contract.md` | **AUTHORITATIVE** 계약 — 셸 치수 · archetype · 프로필 · 완료 정의 |
 | `$ROOT/docs/families/` | Phase 4 — 형제 부품이 함께 지키는 계약(입력 컨트롤 · 뜨는 층 · 상태 보이기 · 셸). 부품 문서가 되풀이하지 않는 규칙은 여기 |
 | `$ROOT/AGENTS.md` · `tools/ggc.py` | 정본 지시면 · CLI(`docs` · `component` · `template` · `specs` · `check`) — 저장소를 고치는 일(B)은 AGENTS.md 의 흐름 |

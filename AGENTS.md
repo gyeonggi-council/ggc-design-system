@@ -34,7 +34,7 @@ python tools/ggc.py template --list           # 화면 틀 15종 → 갤러리 �
 
 | 일 | 절차 | 끝났다는 것 |
 |---|---|---|
-| **A. 화면을 만든다**(서비스에 디자인을 입힌다) | [`skills/ggc-design/SKILL.md`](skills/ggc-design/SKILL.md) — 프로필 판정 → 착지(Tier 1/2) → 셸 → 틀 → 덜어내기 → 부품 → 검증 | `python tools/ggc.py check <서비스>` PASS · 캡처 2종 · 콘솔 0 · 스킬 완료 목록 |
+| **A. 화면을 만든다**(서비스에 디자인을 입힌다) | [`skills/ggc-design/SKILL.md`](skills/ggc-design/SKILL.md) — 프로필 판정 → 착지(Tier 1/2) → 셸 → 틀 → 덜어내기 → 부품 → 검증 | `python tools/ggc.py check <서비스>` PASS · `node tools/visual-check.cjs <화면>` 결함 0(폭 넷) · 찍은 그림을 열어 봤다 · 스킬 완료 목록 |
 | **B. 저장소를 고친다**(정본 · 기록 · 갤러리 · 레지스트리 · 도구) | 아래 「철칙」 → `specs --for` → 고친다 → 생성물 → `check` → PR 의도 템플릿 | `bash tools/check-all.sh` 전부 통과 · 지배 기록이 현재형 · CHANGELOG |
 
 ## 철칙 (위반하면 검사기가 잡거나, 잡지 못하면 두 달 뒤에 갈라진다)
@@ -48,7 +48,8 @@ python tools/ggc.py template --list           # 화면 틀 15종 → 갤러리 �
 - **덜어내기가 기본** — 설명 줄 · 경로 줄 · 바닥 글 · 인사말 · 되풀이되는 건수 · 상시 단계 막대는 없고, 오류 사유 · 저장 상태 · 출처 · 외부 발송 미리보기는 남긴다(ADR 0012, `docs/guides/less.md`).
   쓰고 싶은 문장이 있으면 먼저 묻는다 — **가리면 판단이 달라지나?** 아니면 지우거나 토글팁 · 정보 서랍으로 옮긴다. 화면에 "이 화면은 …입니다" 를 쓰지 않는다.
 - **업무 화면은 한 줄 · 한 장 · 제자리**(ADR 0018) — 새 화면은 `.ggc-shell--work`, 도구는 `.ggc-toolbar` 한 줄, 작업대 · 실시간은 `--fill` 한 장, 바뀌는 칸은 높이를 묶는다. 진한 단추는 하나.
-- **유형은 셋** — 「1번 · 2번 · 3번」은 디자인 유형이다(ADR 0019, [`docs/guides/looks.md`](docs/guides/looks.md)). 말이 없으면 1번. 서비스 하나에 하나, 이미 쓰는 서비스는 바꾸지 않는다. 유형 파일에 새 값을 넣지 않는다. (D6)
+- **그리지 않은 화면은 끝난 화면이 아니다** — 화면을 만들거나 고칠 때마다 읽기 → 만들기 → 그리기 → 보기 → 고치기를 결함 0 까지 되풀이한다(ADR 0020, 절차는 [`verify.md`](skills/ggc-design/references/verify.md)).
+- **유형은 넷** — 「1번 · 2번 · 3번 · 4번」은 디자인 유형이다(ADR 0019 · 0020, [`docs/guides/looks.md`](docs/guides/looks.md)). 말이 없으면 1번. 서비스 하나에 하나, 이미 쓰는 서비스는 바꾸지 않는다. 유형 파일에 새 값을 넣지 않는다. (D6)
 - **시안 · 예시는 최종 화면 하나만** — 설명 띠 · 번호 · 전후 비교 · 시연 단추를 화면에 넣지 않는다.
 - **생성물은 손으로 고치지 않는다**: `DESIGN.md` · `design/examples/examples-standalone.html` · `design/examples/preview-*.svg` · `design/examples/shots/` · `public/r/*.json` · `registry.json` · `design/ggc-icons.svg` · 갤러리의 인라인 스프라이트 · `design/ppt/dist/`. 정본을 고치고 생성기를 돌린다. (D6 gen)
 - **기록은 등록된 것만, current 만 지배한다** — `docs/records.tsv`. 새 문서를 만들기 전에 같은 주제의 기록을 늘릴 수 없는지 본다. (K1~K6)
@@ -92,9 +93,9 @@ python tools/ggc.py template --list           # 화면 틀 15종 → 갤러리 �
 - `registry/ggc/` + `public/r/` — Tier 2 shadcn 레지스트리 74항목(생성 `tools/build-registry-json.py` · 검사 `tools/check-registry.py`)
 - `docs/` — 지식 기록(레지스트리 `records.tsv`): `contract.md`(AUTHORITATIVE) · `architecture/` · `families/` · `guides/` · `components/` · `decisions/`(ADR) · `contributing/` · `specs/` · `quickstart/` · `migration/` · `templates/knowledge/`
 - `skills/ggc-design/` — 화면을 만드는 절차(스킬) + references 11종
-- `tools/` — `ggc.py`(CLI) · `check-all.sh` · `check-knowledge.py` · `check-links.py` · `check-registry.py` · `sync-canon.py`(재복사) · `build-*` · `vibe-test/`(에이전트 생성 평가)
+- `tools/` — `ggc.py`(CLI) · `check-all.sh` · `check-knowledge.py` · `check-links.py` · `check-registry.py` · `sync-canon.py`(재복사) · `visual-check.cjs`(아무 화면이나 폭 넷으로 찍고 잰다) · `check-responsive.cjs`(갤러리 전수) · `build-*` · `vibe-test/`(에이전트 생성 평가)
 - 브랜드 아이덴티티 원본(CI 색 · 로고)은 **별도 저장소 `ggc-design-guide`** — 색 결정은 그쪽에서 나고 여기로 내려온다(ADR 0007)
-- 결정 기록 — v3 는 0009(밀도 · 타이포 · 아이콘) · 0010(제목 위치) · 0011(Tier 2 = 공식 소스) · 0012(덜어내기) · 0013(흰 바탕 + 테두리 · 부품 5종) · 0014(휴대폰 메뉴 오른쪽) · 0015(사람과 에이전트가 같은 시스템) · 0016(Astryx 식 모양 · 잉크 강조 · 부품 셋) · 0017(보조 정보는 한 번 눌러서) · **0018(업무 화면의 기본값)**
+- 결정 기록 — v3 는 0009(밀도 · 타이포 · 아이콘) · 0010(제목 위치) · 0011(Tier 2 = 공식 소스) · 0012(덜어내기) · 0013(흰 바탕 + 테두리 · 부품 5종) · 0014(휴대폰 메뉴 오른쪽) · 0015(사람과 에이전트가 같은 시스템) · 0016(Astryx 식 모양 · 잉크 강조 · 부품 셋) · 0017(보조 정보는 한 번 눌러서) · **0018(업무 화면의 기본값)** · 0019(유형 셋) · **0020(4번 나란히형 · 그려 보고 고치기)**
 
 ## 명령 한 장
 
@@ -109,4 +110,5 @@ python tools/ggc.py check [<서비스경로>]           # 없으면 저장소 �
 python tools/ggc.py upgrade <서비스경로> [--apply] # 사본 재복사 (미리보기 기본)
 python tools/ggc.py knowledge --check
 python tools/ggc.py vibe --grade tools/vibe-test/out
+node tools/visual-check.cjs <화면.html | 주소>…   # 390 · 768 · 1024 · 1440 으로 찍고 잰다 (--wide 1920 · --out 폴더)
 ```

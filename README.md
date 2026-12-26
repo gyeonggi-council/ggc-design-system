@@ -8,6 +8,7 @@
 <a href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/looks/list.html"><img src="design/examples/shots/pick-1.png" width="264" alt="1번 기본형 — 왼쪽 메뉴, 흰 바탕, 상자로 나눈 화면"></a>
 <a href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/looks/list.html?look=wide"><img src="design/examples/shots/pick-2.png" width="264" alt="2번 넓은 표형 — 남색 상단 줄 안에 메뉴, 화면 끝까지 이어지는 표"></a>
 <a href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/looks/list.html?look=single"><img src="design/examples/shots/pick-3.png" width="264" alt="3번 한 건 집중형 — 가운데 흰 종이 한 장, 큰 글자와 단추"></a>
+<a href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/looks/list.html?look=panes"><img src="design/examples/shots/pick-4.png" width="264" alt="4번 나란히형 — 왼쪽 아이콘 메뉴, 옅은 바탕 위에 나란히 놓인 흰 판 둘"></a>
 </p>
 
 ## ② 화면 고르기
@@ -157,7 +158,7 @@ v2 소비자는 [docs/migration/v2-to-v3.md](docs/migration/v2-to-v3.md) 대로 
 | [`components-overlay.html`](design/examples/components-overlay.html) | 알림 · 토스트 · 모달 · 툴팁 · 스피너 · 스켈레톤 · 빈 상태 · 액션바 |
 | [`dashboard.html`](design/examples/dashboard.html) · [`explore.html`](design/examples/explore.html) · [`wizard.html`](design/examples/wizard.html) · [`login.html`](design/examples/login.html) | 실물 업무 화면 — Monitor · Explore(v3 신설) · Configure · QR 로그인 |
 | [`operate.html`](design/examples/operate.html) · [`process.html`](design/examples/process.html) | 실시간 시청(영상 · 지금 발언 · 지난 자막) · 반복 처리(고르고 · 확인하고 · 실행) |
-| [`looks/list.html`](design/examples/looks/list.html) · [`status.html`](design/examples/looks/status.html) · [`task.html`](design/examples/looks/task.html) | 디자인 유형 견본 — 같은 세 쪽을 `?look=wide` · `?look=single` 로 |
+| [`looks/list.html`](design/examples/looks/list.html) · [`status.html`](design/examples/looks/status.html) · [`task.html`](design/examples/looks/task.html) | 디자인 유형 견본 — 같은 세 쪽을 `?look=wide` · `?look=single` · `?look=panes` 로 |
 | [`less.html`](design/examples/less.html) | 같은 화면의 덜어내기 전/후 |
 | [`workbench.html`](design/examples/workbench.html) · [`public/solo.html`](design/examples/public/solo.html) | 두 칸 작업대(목록 + 문서, 한 장) · 휴대폰 1인 링크 화면(서명) |
 | [`public/index.html`](design/examples/public/index.html) 외 4쪽 | **대민 셸** — 마스트헤드 · 헤더 · 주 메뉴 · 공개 푸터 · 아이덴티파이어 (KRDS 패턴 + 기관 CI) |
@@ -223,7 +224,7 @@ npx shadcn add @ggc/ggc-shell @ggc/ggc-page-head @ggc/ggc-data-table   # 사이�
 |---|---|
 | `design/ggc-tokens.css` | **토큰 정본 v4.0** — 색(브랜드 남색 · **강조 잉크** · 상태 · OKLCH 중립 램프)·서체·간격·형태(10/6/12 · 알약)·깊이(low/med/high)·포커스·셸·컨트롤 치수(shadcn 기본 밀도)·타이포 스케일·아이콘 치수 + 대민 프로필 블록(KRDS) |
 | `design/ggc-components.css` | 컴포넌트 v4.1 — 셸(경로부 · 아이콘 사이드바 · 접힘)·페이지 헤더(h1 본문)·카드·버튼·표·폼·위저드 … §45 세그먼트 · §46 아바타 · §47 AI 작업 상태 |
-| `design/ggc-looks.css` | 디자인 유형 2번 · 3번(선택 파일). 1번이면 복사하지 않는다 |
+| `design/ggc-looks.css` | 디자인 유형 2번 · 3번 · 4번(선택 파일). 1번이면 복사하지 않는다 |
 | `design/ggc-icons.svg` + `design/icons/lucide/` | **아이콘 정본 v3.0** — lucide 부분집합 90종 스프라이트(생성물, `build-icons.py`). 이모지 금지 |
 | `design/ppt/` | **대외 발표용 PPT 템플릿**(생성물 — 토큰에서 `build-ppt.py`) · 레이아웃 10종 · 샘플 12장 · [docs/guides/ppt.md](docs/guides/ppt.md) |
 | `design/ggc-fonts.css` + `design/fonts/` | **폰트 정본 v1.0** — @font-face 하나와 가변 woff2 하나. 두 파일을 같은 폴더에 나란히 두고 토큰보다 먼저 링크한다 |
@@ -248,7 +249,7 @@ npx shadcn add @ggc/ggc-shell @ggc/ggc-page-head @ggc/ggc-data-table   # 사이�
    글로 읽기 전에 무엇이 나오는지 알면 나머지가 훨씬 빨리 읽힌다
 1. **[docs/README.md](docs/README.md)** — 사람용 문서 진입: 내 스택의 5단계 quickstart · 업무/대민 판정 · 컴포넌트 찾기 · 구조 · 패밀리 · 기여
 2. **[skills/ggc-design/SKILL.md](skills/ggc-design/SKILL.md)** — Claude Code 스킬 (전체 절차 · 결정 트리 · 완료 체크리스트).
-   설치는 `bash tools/install-skill.sh` — 링크라 복사본이 생기지 않는다
+   설치는 `bash tools/install-skill.sh` — Claude Code 와 `.agents/skills` 를 읽는 도구(Codex 등) 두 곳에 링크한다. 복사본이 생기지 않는다
 3. [docs/guides/less.md](docs/guides/less.md) — **덜어내기**(v3.1). 화면을 다 짠 뒤 「군더더기 열 가지」부터 대 본다
 4. [docs/contract.md](docs/contract.md) — AUTHORITATIVE 계약
 5. [skills/ggc-design/references/](skills/ggc-design/references/) — contract · profiles · archetypes · public-patterns · components · porting · registry · verify
