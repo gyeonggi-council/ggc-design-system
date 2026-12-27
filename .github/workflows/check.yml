@@ -19,6 +19,7 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright-core@1.63.0
       - run: npx playwright-core install --with-deps chromium
       - run: node tools/check-responsive.cjs
+      - run: node tools/check-tune.cjs
       - name: visual-check (self-check, look 4)
         run: |
           node tools/visual-check.cjs --self-check

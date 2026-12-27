@@ -1,0 +1,62 @@
+{
+  "_": "「공통 값 고치기」 화면(design/examples/tune.html)과 도구(tools/tune.py)가 함께 읽는다. 여기에는 토큰의 값이 없다 — 이름과 움직일 수 있는 범위만 있다. 값은 ggc-tokens.css 한 곳이다. 규칙: docs/guides/tune.md",
+  "repo": "gyeonggi-council/ggc-design-system",
+  "site": "https://gyeonggi-council.github.io/ggc-design-system/design/examples/tune.html",
+  "screens": [
+    { "id": "explore",   "name": "목록",               "file": "explore.html",              "profile": "work" },
+    { "id": "dashboard", "name": "현황",               "file": "dashboard.html",            "profile": "work" },
+    { "id": "workbench", "name": "목록과 문서",         "file": "workbench.html",            "profile": "work" },
+    { "id": "process",   "name": "반복 처리",           "file": "process.html",              "profile": "work" },
+    { "id": "wizard",    "name": "단계 입력",           "file": "wizard.html",               "profile": "work" },
+    { "id": "operate",   "name": "실시간",             "file": "operate.html",              "profile": "work" },
+    { "id": "login",     "name": "로그인",             "file": "login.html",                "profile": "work" },
+    { "id": "wide",      "name": "2번 넓은 표형",       "file": "looks/list.html?look=wide",   "profile": "work" },
+    { "id": "single",    "name": "3번 한 건 집중형",    "file": "looks/list.html?look=single", "profile": "work" },
+    { "id": "panes",     "name": "4번 나란히형",        "file": "looks/list.html?look=panes",  "profile": "work" },
+    { "id": "parts",     "name": "부품 모음",           "file": "components.html",           "profile": "work" },
+    { "id": "p-index",   "name": "도민 첫 화면",        "file": "public/index.html",         "profile": "public" },
+    { "id": "p-list",    "name": "도민 목록",           "file": "public/list.html",          "profile": "public" },
+    { "id": "p-detail",  "name": "도민 상세",           "file": "public/detail.html",        "profile": "public" },
+    { "id": "p-form",    "name": "도민 신청",           "file": "public/form.html",          "profile": "public" },
+    { "id": "p-solo",    "name": "휴대폰 링크",         "file": "public/solo.html",          "profile": "public" }
+  ],
+  "groups": [
+    { "name": "글자 크기", "knobs": [
+      { "id": "base",   "name": "본문 · 단추 글자", "tokens": ["text-base", "control-font", "control-font-lg", "label-font"], "work": [13, 16], "public": [16, 20], "show": { "work": "explore", "public": "p-list" } },
+      { "id": "table",  "name": "표 글자",         "tokens": ["table-font"], "work": [12, 16], "public": [15, 20], "show": { "work": "explore", "public": "p-list" } },
+      { "id": "title",  "name": "화면 제목",       "tokens": ["text-xl", "text-lg"], "work": [18, 24], "show": { "work": "explore" } },
+      { "id": "card-t", "name": "카드 제목",       "tokens": ["text-md"], "work": [15, 18], "public": [17, 20], "show": { "work": "dashboard", "public": "p-index" } },
+      { "id": "small",  "name": "작은 글자",       "tokens": ["text-sm", "control-font-sm"], "work": [12, 15], "public": [13, 17], "show": { "work": "explore", "public": "p-list" } }
+    ] },
+    { "name": "높이", "noun": "높이", "knobs": [
+      { "id": "h",   "name": "단추 · 입력칸", "tokens": ["control-h", "control-h-lg", "input-h", "search-h"], "work": [32, 44], "public": [44, 56], "show": { "work": "explore", "public": "p-form" } },
+      { "id": "hsm", "name": "작은 단추",     "tokens": ["control-h-sm"], "work": [28, 36], "public": [36, 48], "show": { "work": "explore", "public": "p-list" } }
+    ] },
+    { "name": "안쪽 여백", "noun": "여백", "knobs": [
+      { "id": "cell-y", "name": "표 칸 위아래",    "tokens": ["cell-pad"], "part": 0, "work": [4, 14],  "public": [8, 20],  "show": { "work": "parts", "public": "p-list" } },
+      { "id": "cell-x", "name": "표 칸 양옆",      "tokens": ["cell-pad"], "part": 1, "work": [8, 20],  "public": [12, 24], "show": { "work": "parts", "public": "p-list" } },
+      { "id": "row-y",  "name": "목록 줄 위아래",  "tokens": ["row-pad"],  "part": 0, "work": [8, 20],  "public": [12, 28], "show": { "work": "parts", "public": "p-index" } },
+      { "id": "row-x",  "name": "목록 줄 양옆",    "tokens": ["row-pad"],  "part": 1, "public": [16, 32], "show": { "public": "p-index" } },
+      { "id": "card-y", "name": "카드 위아래",     "tokens": ["card-pad"], "part": 0, "work": [12, 28], "public": [16, 32], "show": { "work": "wizard", "public": "p-form" } },
+      { "id": "card-x", "name": "카드 양옆",       "tokens": ["card-pad"], "part": 1, "work": [12, 28], "public": [16, 32], "show": { "work": "wizard", "public": "p-form" } }
+    ] },
+    { "name": "모서리 둥글기", "noun": "모서리", "knobs": [
+      { "id": "r",    "name": "단추 · 입력칸", "tokens": ["radius"],    "both": [0, 18], "show": { "work": "explore", "public": "p-form" } },
+      { "id": "r-lg", "name": "카드",         "tokens": ["radius-lg"], "both": [0, 24], "show": { "work": "wizard", "public": "p-form" } },
+      { "id": "r-sm", "name": "작은 상자",     "tokens": ["radius-sm"], "both": [0, 10], "show": { "work": "explore", "public": "p-index" } }
+    ] },
+    { "name": "진하기", "noun": "진하기", "knobs": [
+      { "id": "muted",  "name": "보조 글자",      "kind": "shade", "tokens": ["text-muted"],  "both": [48, 72], "show": { "work": "explore", "public": "p-list" } },
+      { "id": "subtle", "name": "흐린 글자",      "kind": "shade", "tokens": ["text-subtle"], "both": [46, 68], "show": { "work": "dashboard", "public": "p-list" } },
+      { "id": "line",   "name": "상자 · 단추 선",  "kind": "shade", "tokens": ["border", "shell-border", "border-strong"], "both": [7, 22], "show": { "work": "wizard", "public": "p-form" } },
+      { "id": "hair",   "name": "표 줄 선",       "kind": "shade", "tokens": ["hairline"], "both": [3, 14], "show": { "work": "explore", "public": "p-list" } }
+    ] }
+  ],
+  "order": [
+    { "tokens": ["text-xs", "text-sm", "text-base", "text-md", "text-lg", "text-xl", "text-2xl"], "say": "글자는 작은 글자 · 본문 · 카드 제목 · 화면 제목 순서로 커져야 합니다" },
+    { "tokens": ["control-h-sm", "control-h", "control-h-lg"], "say": "작은 단추가 보통 단추보다 클 수 없습니다" }
+  ],
+  "darker": { "tokens": ["text", "text-muted", "text-subtle"], "say": "보조 글자가 흐린 글자보다 진해야 합니다" },
+  "contrast": { "tokens": ["text-muted", "text-subtle"], "min": 4.5, "on": "#eef1f5" },
+  "rows": { "screen": "explore", "width": 1440, "height": 900, "min": 15 }
+}

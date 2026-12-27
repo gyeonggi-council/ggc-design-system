@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공통 값 고치기 · 경기도의회 공통 디자인 시스템</title>
+<link rel="icon" href="../brand/dist/favicon-32.png">
+<link rel="apple-touch-icon" href="../brand/dist/apple-touch-icon-180.png">
+<link rel="stylesheet" href="../ggc-tokens.css">
+<link rel="stylesheet" href="../ggc-components.css">
+<link rel="stylesheet" href="examples.css">
+<style>
+/* tune.html 전용(tu-) — 값은 전부 정본 토큰 var() */
+.tu-side { display: flex; flex-direction: column; overflow: hidden; }
+.tu-knobs { position: relative; flex: 1; min-height: 0; overflow: auto; padding: 0 var(--ggc-space-3) var(--ggc-space-3); accent-color: var(--ggc-accent); }   /* relative — 화면낭독기용 숨은 글이 문서 높이를 늘리지 않게 */
+.tu-group { min-width: 0; margin: 0; padding: 0; border: 0; }
+.tu-group legend { padding: var(--ggc-space-3) 0 var(--ggc-space-1); font-size: var(--ggc-text-sm); font-weight: 600; color: var(--ggc-text-muted); }
+.tu-group .both { margin-left: var(--ggc-space-2); font-weight: 400; color: var(--ggc-text-subtle); }
+.tu-knob { display: grid; grid-template-columns: calc(var(--ggc-space-8) * 3) minmax(0, 1fr) var(--ggc-space-10) var(--ggc-control-h-sm); gap: var(--ggc-space-2); align-items: center; min-height: var(--ggc-control-h); font-size: var(--ggc-text-base); color: var(--ggc-text); }
+.tu-knob input { width: 100%; height: var(--ggc-space-6); margin: 0; cursor: pointer; }
+.tu-knob output { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ggc-text-muted); }
+.tu-knob output.on { font-weight: 600; color: var(--ggc-text-strong); }
+.tu-foot { flex-shrink: 0; padding: var(--ggc-space-3); border-top: 1px solid var(--ggc-border); }
+.tu-calc { display: grid; gap: var(--ggc-space-1); margin: 0 0 var(--ggc-space-3); font-size: var(--ggc-text-sm); }
+.tu-calc > div { display: flex; justify-content: space-between; gap: var(--ggc-space-3); }
+.tu-calc dt { color: var(--ggc-text-muted); }
+.tu-calc dd { margin: 0; font-variant-numeric: tabular-nums; color: var(--ggc-text); }
+.tu-calc .bad :is(dt, dd) { font-weight: 600; color: var(--ggc-danger); }
+.tu-problem { margin: 0 0 var(--ggc-space-3); font-size: var(--ggc-text-sm); line-height: var(--ggc-leading-normal); color: var(--ggc-danger); }
+.tu-problem[hidden] { display: none; }
+.tu-see { display: none; }
+.tu-note:not(:empty) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ggc-space-2); padding: var(--ggc-space-2) var(--ggc-space-3); border-bottom: 1px solid var(--ggc-border); font-size: var(--ggc-text-base); color: var(--ggc-text); }
+.tu-stage { flex: 1; min-height: 0; overflow: auto; padding: var(--ggc-space-3); background: var(--ggc-surface-inset); }
+.tu-frame { overflow: hidden; margin: 0 auto; background: var(--ggc-surface); box-shadow: var(--ggc-shadow-low); }
+.tu-frame iframe { display: block; border: 0; transform-origin: 0 0; }
+.tu-ruler { position: fixed; top: 0; left: 0; width: 0; height: 0; overflow: hidden; visibility: hidden; }
+.tu-reason { margin-top: var(--ggc-space-4); }
+.tu-steps { margin: var(--ggc-space-4) 0 0; padding-left: var(--ggc-space-5); line-height: var(--ggc-leading-normal); color: var(--ggc-text-body); }
+@media (max-width: 1100px) { .tu-see { display: inline-flex; } }
+@media (max-width: 600px) { .tu-sizes { display: none; } }
+</style>
+</head>
+<body class="ex-body">
+<!-- ggc-icons:begin — 생성물. design/build-icons.py 가 갈아 끼운다. 손으로 고치지 말 것 -->
+<svg xmlns="http://www.w3.org/2000/svg" class="ggc-icon-sprite" aria-hidden="true" focusable="false"><symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol><symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m16 9-5.5 5.5L8 12"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol><symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol><symbol id="i-chevrons-left" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></symbol><symbol id="i-chevrons-right" viewBox="0 0 24 24"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></symbol><symbol id="i-chevrons-up-down" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol><symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol><symbol id="i-circle-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="12" r="10"/></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="i-circle-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></symbol><symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol><symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-columns-3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol><symbol id="i-ellipsis-vertical" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></symbol><symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol><symbol id="i-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></symbol><symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381"/><path d="m16 16 6-6"/><path d="m21.5 10.5-8-8"/><path d="m8 8 6-6"/><path d="m8.5 7.5 8 8"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="i-grip-vertical" viewBox="0 0 24 24"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></symbol><symbol id="i-loader-circle" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-log-in" viewBox="0 0 24 24"><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></symbol><symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol id="i-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol><symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="i-qr-code" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></symbol><symbol id="i-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol><symbol id="i-square-check" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m16 9-5.5 5.5L8 12"/></symbol><symbol id="i-table-2" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-trending-down" viewBox="0 0 24 24"><path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol></svg>
+<!-- ggc-icons:end -->
+<a class="ggc-skip-link" href="#main">본문 바로가기</a>
+
+<div class="ggc-shell ggc-shell--work">
+
+  <div class="ggc-utility-bar">
+    <div class="inner">
+      <a class="brand" href="index.html">경기도의회 업무플랫폼</a>
+      <nav>
+        <span class="label">통합서비스</span>
+        <a class="active" href="index.html">디자인 시스템</a>
+        <span class="disabled">의정지원</span>
+        <span class="disabled">표창관리</span>
+        <span class="disabled">실시간 자막</span>
+      </nav>
+    </div>
+  </div>
+
+  <header class="ggc-gnb">
+    <a class="ggc-gnb-brand" href="index.html">
+      <img src="../brand/dist/assembly-mark.png" alt="">
+      <span class="ggc-gnb-title">
+        <span class="org">경기도의회</span>
+        <span class="svc">공통 디자인 시스템</span>
+      </span>
+    </a>
+    <strong class="ggc-gnb-now" aria-hidden="true">공통 값 고치기</strong>
+    <span class="ggc-gnb-spacer"></span>
+  </header>
+
+  <div class="ggc-shell-body">
+    <nav class="ggc-lnb ggc-scroll" aria-label="예제 목록" data-ggc-lnb-collapse="hide">
+      <div class="ggc-lnb-group">갤러리</div>
+      <a class="ggc-lnb-item" href="index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-house"/></svg><span class="label">개요</span></a>
+      <a class="ggc-lnb-item" href="tokens.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="label">토큰 · 팔레트</span></a>
+      <a class="ggc-lnb-item" href="tune.html" aria-current="page"><svg class="ggc-icon" aria-hidden="true"><use href="#i-pencil"/></svg><span class="label">공통 값 고치기</span></a>
+      <a class="ggc-lnb-item" href="components.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-columns-3"/></svg><span class="label">컴포넌트 카탈로그</span></a>
+      <a class="ggc-lnb-item" href="components-forms.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-square-check"/></svg><span class="label">폼 컨트롤</span></a>
+      <a class="ggc-lnb-item" href="components-nav.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-list"/></svg><span class="label">내비게이션 · 탭</span></a>
+      <a class="ggc-lnb-item" href="components-overlay.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-message-square"/></svg><span class="label">오버레이 · 상태</span></a>
+      <div class="ggc-lnb-divider"></div>
+      <div class="ggc-lnb-group">업무 화면</div>
+      <a class="ggc-lnb-item" href="dashboard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="label">대시보드</span></a>
+      <a class="ggc-lnb-item" href="explore.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-table-2"/></svg><span class="label">의안 목록</span></a>
+      <a class="ggc-lnb-item" href="workbench.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-panel-left"/></svg><span class="label">주간 보고</span></a>
+      <a class="ggc-lnb-item" href="operate.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-circle-dot"/></svg><span class="label">실시간 회의</span></a>
+      <a class="ggc-lnb-item" href="process.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-download"/></svg><span class="label">영상 추출</span></a>
+      <a class="ggc-lnb-item" href="wizard.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-file-text"/></svg><span class="label">조례 초안</span></a>
+      <a class="ggc-lnb-item" href="login.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-qr-code"/></svg><span class="label">QR 로그인</span></a>
+      <a class="ggc-lnb-item" href="less.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-eye-off"/></svg><span class="label">덜어내기</span></a>
+      <div class="ggc-lnb-divider"></div>
+      <div class="ggc-lnb-group">밖에서 여는 화면</div>
+      <a class="ggc-lnb-item" href="public/solo.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-smartphone"/></svg><span class="label">휴대폰 링크</span></a>
+      <a class="ggc-lnb-item" href="public/index.html"><svg class="ggc-icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="label">대민 화면</span></a>
+    </nav>
+    <main class="ggc-shell-main ggc-shell-main--fill" id="main" aria-labelledby="page-title">
+      <div class="ggc-split" data-ggc-split="gallery-tune" id="tu" hidden>
+
+        <section class="ggc-split-list tu-side" id="tu-list" aria-label="조절판">
+          <div class="ggc-toolbar ggc-toolbar--pane">
+            <h1 class="ggc-page-title title" id="page-title">공통 값 고치기</h1>
+            <span id="tu-side-name"></span>
+            <div class="end">
+              <button class="ggc-btn ggc-btn--ghost ggc-btn--sm" type="button" id="tu-undo">모두 되돌리기</button>
+              <button class="ggc-btn ggc-btn--secondary ggc-btn--sm tu-see" type="button" data-ggc-split-show="view">미리 보기</button>
+            </div>
+          </div>
+          <form class="tu-knobs ggc-scroll" id="tu-knobs" aria-label="공통 값"></form>
+          <div class="tu-foot">
+            <dl class="tu-calc" id="tu-calc"></dl>
+            <p class="tu-problem" id="tu-problem" role="status"></p>
+            <button class="ggc-btn ggc-btn--primary ggc-btn--block" type="button" id="tu-send">반영</button>
+          </div>
+        </section>
+
+        <div class="ggc-split-handle" role="separator" aria-orientation="vertical" aria-controls="tu-list" aria-label="조절판 폭"></div>
+
+        <section class="ggc-split-view" aria-label="미리 보기">
+          <div class="ggc-toolbar ggc-toolbar--pane">
+            <button class="ggc-btn ggc-btn--ghost ggc-btn--sm ggc-split-back" type="button" data-ggc-split-show="list"><svg class="ggc-icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>조절판</button>
+            <label class="ggc-sr" for="tu-screen">화면 고르기</label>
+            <div class="ggc-select ggc-select--sm ggc-select--inline"><select id="tu-screen"></select></div>
+            <div class="ggc-segmented ggc-segmented--sm tu-sizes" role="radiogroup" aria-label="보는 크기">
+              <label><input type="radio" name="tu-size" value="fit" checked>한눈에</label>
+              <label><input type="radio" name="tu-size" value="real">실제 크기</label>
+              <label><input type="radio" name="tu-size" value="phone">휴대폰</label>
+            </div>
+            <div class="end"><button class="ggc-btn ggc-btn--secondary ggc-btn--sm" type="button" id="tu-before" aria-pressed="false">고치기 전 보기</button></div>
+          </div>
+          <div class="tu-note" id="tu-note" role="status"></div>
+          <div class="tu-stage" id="tu-stage"><div class="tu-frame" id="tu-frame"><iframe id="tu-preview" title="미리 보는 화면"></iframe></div></div>
+        </section>
+      </div>
+
+      <div class="ggc-empty" id="tu-off" hidden>
+        <span class="icon" aria-hidden="true"><svg class="ggc-icon ggc-icon--lg" aria-hidden="true"><use href="#i-globe"/></svg></span>
+        <p class="title">이 화면은 누리집 주소에서 열립니다</p>
+        <p class="desc">내려받은 파일로 열면 브라우저가 미리 보기를 막습니다.</p>
+        <div class="actions"><a class="ggc-btn ggc-btn--primary ggc-btn--sm" id="tu-off-link" href="https://gyeonggi-council.github.io/ggc-design-system/design/examples/tune.html">누리집에서 열기</a></div>
+      </div>
+
+      <!-- 목록 화면에 몇 줄이 들어오는지 재는 틀 — 눈에 보이지 않는다 -->
+      <div class="tu-ruler" aria-hidden="true"><iframe id="tu-ruler" title="줄 수를 재는 틀" tabindex="-1"></iframe></div>
+
+      <dialog class="ggc-modal" id="tu-modal" aria-labelledby="tu-modal-t">
+        <div class="head">
+          <h2 class="title" id="tu-modal-t">저장소에 반영</h2>
+          <button class="close" type="button" data-ggc-modal-close aria-label="닫기"><svg class="ggc-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="body">
+          <div class="ggc-table-wrap"><table class="ggc-table"><thead><tr><th scope="col">값</th><th scope="col">어디에</th><th scope="col" class="num">전</th><th scope="col" class="num">후</th></tr></thead><tbody id="tu-changes"></tbody></table></div>
+          <div class="ggc-field tu-reason">
+            <label for="tu-why">고치는 이유 (선택)</label>
+            <input id="tu-why" type="text" maxlength="100" autocomplete="off" aria-describedby="tu-why-h">
+            <span class="hint" id="tu-why-h">누구나 볼 수 있는 기록에 남습니다. 이름 · 연락처는 적지 않습니다.</span>
+          </div>
+          <ol class="tu-steps">
+            <li>「GitHub 에서 등록」을 누르면 값이 적힌 글이 새 창에 열립니다.</li>
+            <li>글은 고치지 말고 등록 단추(Create)를 누릅니다.</li>
+            <li>검사를 통과하면 저장되고, 걸리면 저장하지 않습니다. 결과는 그 글에 답글로 달립니다.</li>
+          </ol>
+        </div>
+        <div class="foot">
+          <span class="left">저장소에 쓸 권한이 있는 GitHub 계정만 됩니다</span>
+          <button class="ggc-btn ggc-btn--secondary" type="button" data-ggc-modal-close>취소</button>
+          <a class="ggc-btn ggc-btn--primary" id="tu-go" target="_blank" rel="noopener" href="https://github.com/gyeonggi-council/ggc-design-system/issues/new">GitHub 에서 등록</a>
+        </div>
+      </dialog>
+    </main>
+  </div>
+</div>
+
+<script src="../ggc-behaviors.js"></script>
+<script src="examples.js"></script>
+<script>
+/* 공통 값 고치기 — 값은 여기 없다. 이름과 범위는 ../tunable.json, 값은 ../ggc-tokens.css 를 브라우저에서 읽는다.
+   미리 보기는 견본 화면의 토큰 규칙을 그 자리에서 바꾼 것이라, 저장했을 때와 같은 모습이다. */
+(async function () {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  if (location.protocol === "file:") { $("#tu-off").hidden = false; return; }
+  // no-cache — 누리집은 파일을 10분 기억하게 한다. 방금 저장한 값을 모른 채 고치지 않게 서버에 다시 묻는다
+  const [rules, css] = await Promise.all([fetch("../tunable.json", { cache: "no-cache" }).then(r => r.json()), fetch("../ggc-tokens.css", { cache: "no-cache" }).then(r => r.text())]);
+
+  /* ---------------------------------------------------------------- 값 읽기 */
+  const SELECTOR = { root: ":root", public: '[data-ggc-profile="public"]' };
+  const ruleIn = (sheet, scope) => sheet && [...sheet.cssRules].find(r => r.selectorText === SELECTOR[scope]);
+  const ruleOf = (doc, scope) => ruleIn([...doc.styleSheets].find(s => /ggc-tokens\.css/.test(s.href)), scope);
+  const canon = new CSSStyleSheet(); canon.replaceSync(css);
+  const base = { root: {}, public: {} }, edits = new Map();
+  const knobs = rules.groups.flatMap(g => g.knobs.map(k => Object.assign(k, { group: g, full: [k.name, g.noun].filter(Boolean).join(" ") })));
+  const names = [...new Set([...knobs.flatMap(k => k.tokens), ...rules.order.flatMap(o => o.tokens), ...rules.darker.tokens])];
+  for (const scope of ["root", "public"]) { const r = ruleIn(canon, scope); for (const t of names) { const v = r.style.getPropertyValue("--ggc-" + t).trim(); if (v) base[scope][t] = v; } }
+  const now = (scope, t) => edits.get(scope + "." + t) || base[scope][t];
+
+  /* 진하기 — OKLCH 의 밝기만 옮기고 색상 · 채도는 그대로 둔다(새 색이 생기지 않는다) */
+  const lin = c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4, gam = c => c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  function lab(hex) {
+    const [r, g, b] = rgb(hex).map(lin);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+  }
+  function hexOf([L, a, b]) {
+    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+    return "#" + [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s]
+      .map(c => Math.round(255 * Math.min(1, Math.max(0, gam(c)))).toString(16).padStart(2, "0")).join("");
+  }
+  const dark = hex => 100 * (1 - lab(hex)[0]);
+  const lum = hex => { const [r, g, b] = rgb(hex).map(lin); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+
+  const num = (v, k) => k.kind === "shade" ? Math.round(dark(v)) : parseInt(v.split(" ")[k.part || 0], 10);
+  const range = k => k.both || k[side];
+  const scopeOf = k => k.both || side === "work" ? "root" : "public";
+  let screen, side, before = false;
+
+  function setKnob(k, n) {
+    const scope = scopeOf(k), d = n - num(base[scope][k.tokens[0]], k);
+    for (const t of k.tokens) {   // 함께 움직이는 값은 서로의 차이를 지킨다
+      const from = base[scope][t]; let to;
+      if (k.kind === "shade") { const [L, a, b] = lab(from); to = d ? hexOf([L - d / 100, a, b]) : from; }
+      else { const parts = now(scope, t).split(" "), i = k.part || 0; parts[i] = parseInt(from.split(" ")[i], 10) + d + "px"; to = parts.join(" "); }
+      if (to === from) edits.delete(scope + "." + t); else edits.set(scope + "." + t, to);
+    }
+  }
+  const changes = () => [...edits].map(([key, to]) => { const [scope, token] = key.split("."); return { scope, token, from: base[scope][token], to }; });
+  const rowsOf = () => knobs.flatMap(k => ["root", "public"].flatMap(scope => {
+    const a = base[scope][k.tokens[0]]; if (!a || !(scope === "root" ? k.work || k.both : k.public)) return [];
+    const x = num(a, k), y = num(now(scope, k.tokens[0]), k);
+    return x === y ? [] : [[k.full, k.both ? "모두" : scope === "public" ? "도민 화면" : "업무 화면", x, y]];
+  }));
+
+  /* ---------------------------------------------------------------- 조절판 */
+  function drawKnobs() {
+    $("#tu-side-name").textContent = side === "public" ? "도민 화면" : "업무 화면";
+    $("#tu-knobs").replaceChildren(...rules.groups.map(g => {
+      const set = el("fieldset", { className: "tu-group" }, el("legend", {}, g.name));
+      const list = g.knobs.filter(range); if (list.length && list.every(k => k.both)) set.firstChild.append(el("span", { className: "both" }, "업무 · 도민 함께"));
+      for (const k of list) {
+        const [min, max] = range(k), id = "k-" + k.id, input = el("input", { type: "range", id, min, max, step: 1 });
+        k.input = input; k.out = el("output", { htmlFor: id });
+        k.reset = el("button", { type: "button", className: "ggc-btn ggc-btn--ghost ggc-btn--sm ggc-btn--icon" }); k.reset.setAttribute("aria-label", k.full + " 되돌리기");
+        k.reset.innerHTML = '<svg class="ggc-icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg>';
+        input.addEventListener("input", () => { setKnob(k, +input.value); changed(k); });
+        k.reset.addEventListener("click", () => { setKnob(k, num(base[scopeOf(k)][k.tokens[0]], k)); changed(k); input.focus(); });
+        const label = el("label", { htmlFor: id }, k.name); if (g.noun) label.append(el("span", { className: "ggc-sr" }, " " + g.noun));
+        set.append(el("div", { className: "tu-knob" }, label, input, k.out, k.reset));
+      }
+      return set;
+    }));
+    paintKnobs();
+  }
+  function paintKnobs() {
+    for (const k of knobs.filter(range)) {
+      const scope = scopeOf(k), a = num(base[scope][k.tokens[0]], k), b = num(now(scope, k.tokens[0]), k);
+      k.input.value = b; k.out.textContent = a === b ? a : a + " → " + b; k.out.classList.toggle("on", a !== b); k.reset.style.visibility = a === b ? "hidden" : "";
+      k.input.setAttribute("aria-valuetext", b + (a === b ? "" : ", 고치기 전 " + a));
+    }
+  }
+
+  /* ---------------------------------------------------------------- 미리 보기 · 계산 */
+  const preview = $("#tu-preview"), ruler = $("#tu-ruler"), stage = $("#tu-stage");
+  const put = (doc, get) => { for (const scope of ["root", "public"]) { const r = ruleOf(doc, scope); if (r) for (const t in base[scope]) r.style.setProperty("--ggc-" + t, get(scope, t)); } };
+  const original = (scope, t) => base[scope][t];
+  const ready = f => f.contentDocument && f.contentDocument.readyState === "complete" && ruleOf(f.contentDocument, "root");
+  const paint = () => { if (ready(preview)) put(preview.contentDocument, before ? original : now); };
+  /* 값을 잠깐 바꿔 재고 되돌린다 — 한 번에 끝나 화면이 깜박이지 않는다 */
+  const measured = (f, get, fn) => { const d = f.contentDocument; put(d, get); const r = fn(d, f.contentWindow); put(d, before && f === preview ? original : now); return r; };
+  const lines = (d, w) => [...d.querySelectorAll(".ggc-work-results tbody tr")].filter(r => r.getClientRects().length && r.getBoundingClientRect().bottom <= w.innerHeight).length;
+  const over = d => Math.max(0, d.documentElement.scrollWidth - d.documentElement.clientWidth);
+  const cut = (d, w) => [...d.querySelectorAll("body *")].filter(e => e.clientWidth > 1 && e.scrollWidth > e.clientWidth + 1 && w.getComputedStyle(e).textOverflow === "ellipsis").length;
+  const look = (d, w) => [...d.querySelectorAll("body *")].map(e => { const b = e.getBoundingClientRect(); if (b.width <= 1) return ""; const c = w.getComputedStyle(e); return [b.width, b.height, c.fontSize, c.color, c.borderRadius, c.borderColor, c.padding].join(); }).join("|");
+
+  let problems = [];
+  function calc() {
+    const rows = [], view = scope => t => scope === "public" ? now("public", t) || now("root", t) : now("root", t);
+    problems = [];
+    const add = (name, value, ok, say) => { rows.push([name, value, ok]); if (ok === false) problems.push(say); };
+    const weakest = Math.min(...rules.contrast.tokens.flatMap(t => ["#ffffff", rules.contrast.on].map(bg => contrast(now("root", t), bg))));
+    add("글자 대비", (Math.floor(weakest * 10) / 10).toFixed(1) + " : 1 (" + rules.contrast.min + " 이상)", weakest >= rules.contrast.min, "글자가 흐려 읽기 어렵습니다. 「보조 글자 · 흐린 글자」를 더 진하게 맞춰 주세요");
+    if (ready(ruler)) { const n = measured(ruler, now, lines); add("목록 한 화면", n + "줄 (" + rules.rows.min + "줄 이상)", n >= rules.rows.min, "목록 화면에 " + rules.rows.min + "줄이 다 들어오지 않습니다. 「단추 · 입력칸」 높이나 글자를 줄여 주세요"); }
+    if (ready(preview)) {
+      const wide = measured(preview, now, over), a = measured(preview, original, cut), b = measured(preview, now, cut);
+      add("옆으로 넘침", wide ? wide + "px" : "없음", !wide, "이 화면이 옆으로 넘칩니다. 글자나 여백을 줄여 주세요");
+      add("줄여 쓴 글자(…)", b + "곳" + (a === b ? "" : " (전 " + a + "곳)"), null);
+    }
+    for (const v of [view("root"), view("public")]) {
+      for (const o of rules.order) if (o.tokens.some((t, i) => i && parseInt(v(t), 10) < parseInt(v(o.tokens[i - 1]), 10))) problems.push(o.say);
+      if (rules.darker.tokens.some((t, i) => i && dark(v(t)) > dark(v(rules.darker.tokens[i - 1])))) problems.push(rules.darker.say);
+    }
+    problems = [...new Set(problems)];
+    $("#tu-calc").replaceChildren(...rows.map(([n, v, ok]) => el("div", { className: ok === false ? "bad" : "" }, el("dt", {}, n), el("dd", {}, v))));
+    say(problems[0] || "");
+  }
+  const say = t => { const p = $("#tu-problem"); if (p.textContent !== t) p.textContent = t; p.hidden = !t; };
+
+  /* 이 화면에 쓰이지 않는 값을 움직였으면, 보이는 화면을 알려 준다 */
+  function noteFor(k) {
+    const box = $("#tu-note"); box.replaceChildren();
+    if (!k || !ready(preview) || num(now(scopeOf(k), k.tokens[0]), k) === num(base[scopeOf(k)][k.tokens[0]], k)) return;
+    const without = (scope, t) => scope === scopeOf(k) && k.tokens.includes(t) ? base[scope][t] : now(scope, t);
+    if (measured(preview, now, look) !== measured(preview, without, look)) return;
+    const to = rules.screens.find(s => s.id === k.show[side] && s.id !== screen.id);
+    box.append(el("span", {}, "「" + k.full + "」 값은 이 화면에 쓰이지 않습니다."));
+    if (to) { const b = el("button", { type: "button", className: "ggc-btn ggc-btn--secondary ggc-btn--sm" }, "「" + to.name + "」 화면에서 보기"); b.addEventListener("click", () => { box.replaceChildren(); open(to.id); $("#tu-screen").focus(); }); box.append(b); }
+  }
+
+  let timer;
+  function changed(k) {
+    if (before) toggleBefore(false);
+    paintKnobs(); paint(); save();
+    clearTimeout(timer); timer = setTimeout(() => { calc(); noteFor(k); }, 120);
+  }
+  function toggleBefore(on) { before = on; $("#tu-before").setAttribute("aria-pressed", on); paint(); }
+
+  function size() {
+    const mode = innerWidth <= 600 ? "phone" : document.querySelector("[name=tu-size]:checked").value, cs = getComputedStyle(stage);
+    const w = stage.clientWidth - parseFloat(cs.paddingLeft) * 2, h = stage.clientHeight - parseFloat(cs.paddingTop) * 2; if (w <= 0 || h <= 0) return;
+    const W = mode === "phone" ? 390 : 1440, scale = mode === "real" ? 1 : mode === "phone" ? Math.min(1, w / W) : Math.min(1, w / W), H = mode === "phone" ? 844 : h / scale;
+    Object.assign(preview.style, { width: W + "px", height: H + "px", transform: scale === 1 ? "none" : "scale(" + scale + ")" });
+    Object.assign($("#tu-frame").style, { width: W * scale + "px", height: H * scale + "px" });
+  }
+
+  function open(id) {
+    screen = rules.screens.find(s => s.id === id) || rules.screens[0];
+    if (screen.profile !== side) { side = screen.profile; drawKnobs(); }
+    $("#tu-screen").value = screen.id; preview.style.visibility = "hidden"; preview.src = screen.file; save();
+  }
+  preview.addEventListener("load", async () => {
+    const path = preview.contentDocument && preview.contentWindow.location.pathname; if (path === "blank") return;
+    if (!path || path.endsWith("/tune.html")) { open(screen.id); return; }   // 견본 안의 링크로 바깥 누리집이나 이 화면을 열지 않는다
+    const hit = rules.screens.find(s => new URL(s.file, location).pathname === path && (new URL(s.file, location).search === preview.contentWindow.location.search));
+    if (!hit) $("#tu-screen").selectedIndex = -1;   // 고르기에 없는 쪽으로 옮겨 갔다
+    else if (hit !== screen) { screen = hit; $("#tu-screen").value = hit.id; if (hit.profile !== side) { side = hit.profile; drawKnobs(); } save(); }
+    $("#tu-note").replaceChildren(); paint(); preview.style.visibility = ""; size(); await preview.contentDocument.fonts.ready; calc();
+  });
+  ruler.addEventListener("load", async () => { await ruler.contentDocument.fonts.ready; if (ready(ruler)) calc(); });
+
+  /* 고치던 값은 주소에 남는다 — 새로 고쳐도, 주소를 보내도, 되돌리기 링크로 열어도 같은 상태다 */
+  function save() { const q = new URLSearchParams({ screen: screen.id }); if (edits.size) q.set("v", changes().map(c => c.scope + "." + c.token + ":" + c.to).join(",")); history.replaceState(null, "", "#" + q); }
+  function restore() {
+    const q = new URLSearchParams(location.hash.slice(1)); edits.clear();
+    for (const part of (q.get("v") || "").split(",")) { const m = part.match(/^(root|public)\.([\w-]+):(\d{1,2}px(?: \d{1,2}px)?|#[0-9a-f]{6})$/); if (m && base[m[1]][m[2]] && knobs.some(k => k.tokens.includes(m[2])) && m[3] !== base[m[1]][m[2]]) edits.set(m[1] + "." + m[2], m[3]); }
+    const first = changes()[0], id = q.get("screen") || (first && first.scope === "public" ? "p-list" : "explore");
+    side = undefined; open(id);
+  }
+
+  /* ---------------------------------------------------------------- 반영 */
+  function issueUrl() {
+    const rows = rowsOf(), title = "[공통 값] " + [...new Set(rows.map(r => r[0]))].join(" · ");
+    const list = "| 값 | 어디에 | 전 | 후 |\n|---|---|---|---|\n" + rows.map(r => "| " + r.join(" | ") + " |").join("\n") + "\n\n";
+    const data = JSON.stringify({ changes: Object.fromEntries(changes().map(c => [c.scope + "." + c.token, c.from + ">" + c.to])), reason: $("#tu-why").value.trim() });
+    const url = list => "https://github.com/" + rules.repo + "/issues/new?" + new URLSearchParams({ title: title.length > 60 ? title.slice(0, 59) + "…" : title, body: "고치지 말고 그대로 등록해 주세요.\n\n" + list + "```json\n" + data + "\n```\n" });
+    // 주소가 5천 자쯤부터 로그인을 거치면 내용이 사라지고, 7천 자를 넘으면 열리지 않는다 — 많이 고치면 사람이 읽는 표를 뺀다(답글에 다시 나온다)
+    return url(list).length > 4000 ? url("") : url(list);
+  }
+  $("#tu-send").addEventListener("click", () => {
+    clearTimeout(timer); calc();
+    if (!edits.size) { say("바꾼 값이 없습니다. 위의 손잡이를 먼저 움직여 주세요"); return; }
+    if (problems.length) { say(problems.join(". ")); return; }
+    $("#tu-changes").replaceChildren(...rowsOf().map(r => el("tr", {}, ...r.map((c, i) => el("td", { className: i > 1 ? "num" : "" }, String(c))))));
+    $("#tu-go").href = issueUrl(); GGC.openModal("#tu-modal", $("#tu-send"));
+  });
+  $("#tu-why").addEventListener("input", () => { $("#tu-go").href = issueUrl(); });
+  $("#tu-go").addEventListener("click", () => setTimeout(() => GGC.closeModal("#tu-modal")));
+  $("#tu-undo").addEventListener("click", () => { edits.clear(); changed(); });
+  $("#tu-before").addEventListener("click", () => toggleBefore(!before));
+  $("#tu-screen").addEventListener("change", e => open(e.target.value));
+  $("#tu-knobs").addEventListener("submit", e => e.preventDefault());
+  document.querySelectorAll("[name=tu-size]").forEach(r => r.addEventListener("change", () => { size(); calc(); }));
+  addEventListener("hashchange", restore);
+
+  for (const [p, label] of [["work", "업무 화면"], ["public", "도민 화면"]]) $("#tu-screen").append(el("optgroup", { label }, ...rules.screens.filter(s => s.profile === p).map(s => el("option", { value: s.id }, s.name))));
+  Object.assign(ruler.style, { width: rules.rows.width + "px", height: rules.rows.height + "px" });
+  ruler.src = rules.screens.find(s => s.id === rules.rows.screen).file;
+  $("#tu").hidden = false; new ResizeObserver(size).observe(stage); restore();
+})();
+</script>
+</body>
+</html>

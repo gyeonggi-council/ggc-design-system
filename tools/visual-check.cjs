@@ -59,6 +59,8 @@ function measure() {
   // 겹침 · 작은 단추 — 누르는 것끼리
   const hits = all.filter(e => e.matches('button, a[href], select, input:not([type="hidden"]), textarea, summary') && css(e).pointerEvents !== 'none' && !e.closest('dialog:not([open])'));
   const inText = e => e.tagName === 'A' && css(e).display === 'inline';   // 글 속 링크는 크기 기준의 예외다(WCAG 2.5.8)
+  // 스크롤 칸 밖으로 밀려 가려진 부분은 눈에 보이지 않는다 — 보이는 부분끼리만 겹침을 잰다
+  const seen = e => { let { left, right, top, bottom } = box(e); for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) { const s = css(n), r = box(n); if (s.overflowX !== 'visible') { left = Math.max(left, r.left); right = Math.min(right, r.right); } if (s.overflowY !== 'visible') { top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom); } } return { left, right, top, bottom }; };
   for (const [i, a] of hits.entries()) {
     const A = box(a);
     // 24 보다 작아도 지름 24 원이 옆 단추와 닿지 않으면 된다(WCAG 2.5.8 간격 예외)
@@ -68,7 +70,7 @@ function measure() {
     if (small(a) && !inText(a) && !a.matches('input[type="radio"], input[type="checkbox"]') && hits.some(crowded)) found.작은단추.push(id(a) + ' ' + Math.round(A.width) + '×' + Math.round(A.height));
     for (const b of hits.slice(i + 1)) {
       if (a.contains(b) || b.contains(a) || a.closest('label') && a.closest('label') === b.closest('label')) continue;
-      const B = box(b), x = Math.min(A.right, B.right) - Math.max(A.left, B.left), y = Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top);
+      const P = seen(a), Q = seen(b), x = Math.min(P.right, Q.right) - Math.max(P.left, Q.left), y = Math.min(P.bottom, Q.bottom) - Math.max(P.top, Q.top);
       if (x > 3 && y > 3 && [a, b].every(e => { const r = box(e); return r.top >= 0 && r.bottom <= innerHeight; }) && !['sticky', 'fixed'].some(k => [a, b].some(e => { for (let n = e; n && n !== document.body; n = n.parentElement) if (css(n).position === k) return true; return false; }))) found.겹침.push(id(a) + ' × ' + id(b));
     }
   }
@@ -86,7 +88,8 @@ const CASES = {
   넘침: ['<div style="width:120vw">넓다</div>', '<div>좁다</div>'],
   숨은열: ['<div style="overflow-x:auto"><table style="min-width:2000px"><thead><tr><th>이름</th><th>마감</th></tr></thead></table></div>', '<div style="overflow-x:auto"><table><thead><tr><th>이름</th><th>마감</th></tr></thead></table></div>'],
   잘림: ['<p style="width:40px;overflow:hidden;white-space:nowrap">잘리는 긴 문장입니다</p>', '<p style="width:40px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">잘리는 긴 문장입니다</p>'],
-  겹침: ['<button style="position:relative">첫째 단추</button><button style="position:relative;left:-30px">둘째 단추</button>', '<button>첫째 단추</button> <button>둘째 단추</button>'],
+  겹침: ['<button style="position:relative">첫째 단추</button><button style="position:relative;left:-30px">둘째 단추</button>', '<button>첫째 단추</button> <button>둘째 단추</button>',
+    '<div style="height:30px;overflow:auto"><div style="height:24px"></div><button style="display:block;height:30px">스크롤에 가려진 단추</button></div><button style="display:block;height:30px">바로 아래 단추</button>'],
   어긋남: ['<section><div style="padding-left:16px">제목</div><div style="padding-left:20px">본문</div></section>', '<section><div style="padding-left:16px">제목</div><div style="padding-left:16px">본문</div></section>'],
   여백: ['<div style="border:1px solid #000">붙은 글</div>', '<div style="border:1px solid #000;padding:8px">띄운 글</div>'],
   작은단추: ['<button style="height:16px;width:16px;padding:0;margin:0">가</button><button style="height:16px;width:16px;padding:0;margin:0">나</button>', '<button style="height:32px;width:32px;padding:0">가</button><button style="height:32px;width:32px;padding:0">나</button>'],

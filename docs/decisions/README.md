@@ -24,3 +24,4 @@
 | [0018](0018-work-screen-defaults.md) | **업무 화면의 기본값 — 한 장에, 한 줄로, 제자리에** ⚠ D1 — 작업 셸 `.ggc-shell--work` · 한 줄 도구 · 높이를 묶은 칸 · 쪽 맞춤 기본 · 예시는 최종 화면 하나 | 2026-12-23 |
 | [0019](0019-three-looks.md) | **업무 화면의 유형을 셋으로** — 1 기본형 · 2 넓은 표형 · 3 한 건 집중형 · 선택 파일 `ggc-looks.css` 하나(새 값 없음) · README 는 그림으로 고르는 곳 | 2026-12-24 |
 | [0020](0020-panes-look-and-visual-loop.md) | **4번 나란히형 · 그려 보고 고치기** — 아이콘 메뉴 줄 + 옅은 바탕 위의 흰 판 둘(`panes`) · 폭 넷에서 찍고 재는 `visual-check.cjs` · 공식 지침 넷(Apple · Material · Fluent · Carbon)에서 가져온 것과 뺀 것 | 2026-12-26 |
+| [0021](0021-tune-shared-values.md) | **공통 값 고치기** — 견본을 보며 값을 고치는 화면 · 글로 받아 검사한 뒤 main 에 저장 · 고칠 수 있는 값은 `tunable.json` | 2026-12-27 |
