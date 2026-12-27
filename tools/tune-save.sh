@@ -13,9 +13,11 @@ mkdir -p "$OUT"
 if [ "${OK:-}" = yes ]; then
   git config user.name "github-actions[bot]"
   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-  git apply --index --binary "$OUT/change.patch"
-  git commit --quiet --file "$OUT/commit.txt"
-  if git push --quiet origin HEAD:main; then
+  # 검사하는 쪽은 밖에서 받은 도구를 돌린다. 여기서는 토큰과 생성물 · 문서만 받는다
+  only=(); while IFS= read -r p; do only+=("--include=$p"); done < <(python3 tools/tune.py saved)
+  if ! { git apply --index --binary "${only[@]}" "$OUT/change.patch" && git commit --quiet --file "$OUT/commit.txt"; }; then
+    printf '**저장하지 않았습니다.** 검사 결과를 옮기지 못했습니다. 저장소는 그대로입니다. 잠시 뒤 다시 반영해 주세요.\n' > "$REPORT"
+  elif git push --quiet origin HEAD:main; then
     STATE="completed"
     # 이 토큰의 push 는 누리집 빌드를 깨우지 않는다 — 따로 요청한다
     gh api --silent -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || printf '\n견본 누리집을 새로 만들라는 요청은 실패했습니다. 다음 저장 때 함께 바뀝니다.\n' >> "$REPORT"

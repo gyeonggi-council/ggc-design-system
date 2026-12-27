@@ -18,8 +18,8 @@
 .tu-group .both { margin-left: var(--ggc-space-2); font-weight: 400; color: var(--ggc-text-subtle); }
 .tu-knob { display: grid; grid-template-columns: calc(var(--ggc-space-8) * 3) minmax(0, 1fr) var(--ggc-space-10) var(--ggc-control-h-sm); gap: var(--ggc-space-2); align-items: center; min-height: var(--ggc-control-h); font-size: var(--ggc-text-base); color: var(--ggc-text); }
 .tu-knob input { width: 100%; height: var(--ggc-space-6); margin: 0; cursor: pointer; }
-.tu-knob output { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ggc-text-muted); }
-.tu-knob output.on { font-weight: 600; color: var(--ggc-text-strong); }
+.tu-knob .value { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ggc-text-muted); }
+.tu-knob .value.on { font-weight: 600; color: var(--ggc-text-strong); }
 .tu-foot { flex-shrink: 0; padding: var(--ggc-space-3); border-top: 1px solid var(--ggc-border); }
 .tu-calc { display: grid; gap: var(--ggc-space-1); margin: 0 0 var(--ggc-space-3); font-size: var(--ggc-text-sm); }
 .tu-calc > div { display: flex; justify-content: space-between; gap: var(--ggc-space-3); }
@@ -186,7 +186,12 @@
   const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   if (location.protocol === "file:") { $("#tu-off").hidden = false; return; }
   // no-cache — 누리집은 파일을 10분 기억하게 한다. 방금 저장한 값을 모른 채 고치지 않게 서버에 다시 묻는다
-  const [rules, css] = await Promise.all([fetch("../tunable.json", { cache: "no-cache" }).then(r => r.json()), fetch("../ggc-tokens.css", { cache: "no-cache" }).then(r => r.text())]);
+  const got = await Promise.all([fetch("../tunable.json", { cache: "no-cache" }).then(r => r.json()), fetch("../ggc-tokens.css", { cache: "no-cache" }).then(r => r.text())]).catch(() => null);
+  if (!got) {
+    $("#tu-off .title").textContent = "화면을 불러오지 못했습니다"; $("#tu-off .desc").textContent = "인터넷 연결을 확인하고 다시 불러와 주세요.";
+    $("#tu-off-link").textContent = "다시 불러오기"; $("#tu-off-link").addEventListener("click", e => { e.preventDefault(); location.reload(); }); $("#tu-off").hidden = false; return;
+  }
+  const [rules, css] = got;
 
   /* ---------------------------------------------------------------- 값 읽기 */
   const SELECTOR = { root: ":root", public: '[data-ggc-profile="public"]' };
@@ -221,8 +226,8 @@
   const scopeOf = k => k.both || side === "work" ? "root" : "public";
   let screen, side, before = false;
 
-  function setKnob(k, n) {
-    const scope = scopeOf(k), d = n - num(base[scope][k.tokens[0]], k);
+  function setKnob(k, n, scope = scopeOf(k)) {
+    const d = n - num(base[scope][k.tokens[0]], k);
     for (const t of k.tokens) {   // 함께 움직이는 값은 서로의 차이를 지킨다
       const from = base[scope][t]; let to;
       if (k.kind === "shade") { const [L, a, b] = lab(from); to = d ? hexOf([L - d / 100, a, b]) : from; }
@@ -245,7 +250,7 @@
       const list = g.knobs.filter(range); if (list.length && list.every(k => k.both)) set.firstChild.append(el("span", { className: "both" }, "업무 · 도민 함께"));
       for (const k of list) {
         const [min, max] = range(k), id = "k-" + k.id, input = el("input", { type: "range", id, min, max, step: 1 });
-        k.input = input; k.out = el("output", { htmlFor: id });
+        k.input = input; k.out = el("span", { className: "value" }); k.out.setAttribute("aria-hidden", "true");   // 값은 손잡이의 aria-valuetext 가 읽는다
         k.reset = el("button", { type: "button", className: "ggc-btn ggc-btn--ghost ggc-btn--sm ggc-btn--icon" }); k.reset.setAttribute("aria-label", k.full + " 되돌리기");
         k.reset.innerHTML = '<svg class="ggc-icon" aria-hidden="true"><use href="#i-refresh-cw"/></svg>';
         input.addEventListener("input", () => { setKnob(k, +input.value); changed(k); });
@@ -278,15 +283,18 @@
   const cut = (d, w) => [...d.querySelectorAll("body *")].filter(e => e.clientWidth > 1 && e.scrollWidth > e.clientWidth + 1 && w.getComputedStyle(e).textOverflow === "ellipsis").length;
   const look = (d, w) => [...d.querySelectorAll("body *")].map(e => { const b = e.getBoundingClientRect(); if (b.width <= 1) return ""; const c = w.getComputedStyle(e); return [b.width, b.height, c.fontSize, c.color, c.borderRadius, c.borderColor, c.padding].join(); }).join("|");
 
+  /* 좁은 화면에서 조절판을 보는 동안은 미리 보기가 접혀 모든 크기가 0 이다 — 재지 않고, 펴지면 다시 잰다 */
+  const seen = () => ready(preview) && stage.clientWidth > 0;
+
   let problems = [];
   function calc() {
     const rows = [], view = scope => t => scope === "public" ? now("public", t) || now("root", t) : now("root", t);
     problems = [];
     const add = (name, value, ok, say) => { rows.push([name, value, ok]); if (ok === false) problems.push(say); };
-    const weakest = Math.min(...rules.contrast.tokens.flatMap(t => ["#ffffff", rules.contrast.on].map(bg => contrast(now("root", t), bg))));
-    add("글자 대비", (Math.floor(weakest * 10) / 10).toFixed(1) + " : 1 (" + rules.contrast.min + " 이상)", weakest >= rules.contrast.min, "글자가 흐려 읽기 어렵습니다. 「보조 글자 · 흐린 글자」를 더 진하게 맞춰 주세요");
+    const weakest = Math.min(...rules.contrast.tokens.flatMap(t => ["#ffffff", rules.contrast.on, ...rules.contrast.onTokens.map(x => now("root", x))].map(bg => contrast(now("root", t), bg))));
+    add("글자 대비", (Math.floor(weakest * 10) / 10).toFixed(1) + " : 1 (" + rules.contrast.min + " 이상)", weakest >= rules.contrast.min, rules.contrast.say);
     if (ready(ruler)) { const n = measured(ruler, now, lines); add("목록 한 화면", n + "줄 (" + rules.rows.min + "줄 이상)", n >= rules.rows.min, "목록 화면에 " + rules.rows.min + "줄이 다 들어오지 않습니다. 「단추 · 입력칸」 높이나 글자를 줄여 주세요"); }
-    if (ready(preview)) {
+    if (seen()) {
       const wide = measured(preview, now, over), a = measured(preview, original, cut), b = measured(preview, now, cut);
       add("옆으로 넘침", wide ? wide + "px" : "없음", !wide, "이 화면이 옆으로 넘칩니다. 글자나 여백을 줄여 주세요");
       add("줄여 쓴 글자(…)", b + "곳" + (a === b ? "" : " (전 " + a + "곳)"), null);
@@ -303,8 +311,9 @@
 
   /* 이 화면에 쓰이지 않는 값을 움직였으면, 보이는 화면을 알려 준다 */
   function noteFor(k) {
+    if (!ready(preview)) return;   // 「불러오지 못했습니다」를 지우지 않는다
     const box = $("#tu-note"); box.replaceChildren();
-    if (!k || !ready(preview) || num(now(scopeOf(k), k.tokens[0]), k) === num(base[scopeOf(k)][k.tokens[0]], k)) return;
+    if (!k || !seen() || num(now(scopeOf(k), k.tokens[0]), k) === num(base[scopeOf(k)][k.tokens[0]], k)) return;
     const without = (scope, t) => scope === scopeOf(k) && k.tokens.includes(t) ? base[scope][t] : now(scope, t);
     if (measured(preview, now, look) !== measured(preview, without, look)) return;
     const to = rules.screens.find(s => s.id === k.show[side] && s.id !== screen.id);
@@ -312,11 +321,11 @@
     if (to) { const b = el("button", { type: "button", className: "ggc-btn ggc-btn--secondary ggc-btn--sm" }, "「" + to.name + "」 화면에서 보기"); b.addEventListener("click", () => { box.replaceChildren(); open(to.id); $("#tu-screen").focus(); }); box.append(b); }
   }
 
-  let timer;
+  let timer, last;
+  const later = () => { clearTimeout(timer); timer = setTimeout(() => { calc(); noteFor(last); }, 120); };
   function changed(k) {
     if (before) toggleBefore(false);
-    paintKnobs(); paint(); save();
-    clearTimeout(timer); timer = setTimeout(() => { calc(); noteFor(k); }, 120);
+    last = k; paintKnobs(); paint(); save(); later();
   }
   function toggleBefore(on) { before = on; $("#tu-before").setAttribute("aria-pressed", on); paint(); }
 
@@ -328,6 +337,7 @@
     Object.assign($("#tu-frame").style, { width: W * scale + "px", height: H * scale + "px" });
   }
 
+  let misses = 0;
   function open(id) {
     screen = rules.screens.find(s => s.id === id) || rules.screens[0];
     if (screen.profile !== side) { side = screen.profile; drawKnobs(); }
@@ -335,7 +345,12 @@
   }
   preview.addEventListener("load", async () => {
     const path = preview.contentDocument && preview.contentWindow.location.pathname; if (path === "blank") return;
+    if (!path && misses++) {   // 한 번 되돌렸는데 또 못 읽었다 — 연결이 끊긴 것이다. 되풀이해 부르지 않는다
+      const again = el("button", { type: "button", className: "ggc-btn ggc-btn--secondary ggc-btn--sm" }, "다시 불러오기"); again.addEventListener("click", () => { misses = 0; open(screen.id); });
+      $("#tu-note").replaceChildren(el("span", {}, "화면을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요."), again); return;
+    }
     if (!path || path.endsWith("/tune.html")) { open(screen.id); return; }   // 견본 안의 링크로 바깥 누리집이나 이 화면을 열지 않는다
+    misses = 0; last = undefined;
     const hit = rules.screens.find(s => new URL(s.file, location).pathname === path && (new URL(s.file, location).search === preview.contentWindow.location.search));
     if (!hit) $("#tu-screen").selectedIndex = -1;   // 고르기에 없는 쪽으로 옮겨 갔다
     else if (hit !== screen) { screen = hit; $("#tu-screen").value = hit.id; if (hit.profile !== side) { side = hit.profile; drawKnobs(); } save(); }
@@ -347,7 +362,13 @@
   function save() { const q = new URLSearchParams({ screen: screen.id }); if (edits.size) q.set("v", changes().map(c => c.scope + "." + c.token + ":" + c.to).join(",")); history.replaceState(null, "", "#" + q); }
   function restore() {
     const q = new URLSearchParams(location.hash.slice(1)); edits.clear();
-    for (const part of (q.get("v") || "").split(",")) { const m = part.match(/^(root|public)\.([\w-]+):(\d{1,2}px(?: \d{1,2}px)?|#[0-9a-f]{6})$/); if (m && base[m[1]][m[2]] && knobs.some(k => k.tokens.includes(m[2])) && m[3] !== base[m[1]][m[2]]) edits.set(m[1] + "." + m[2], m[3]); }
+    const given = {}; for (const part of (q.get("v") || "").split(",")) { const m = part.match(/^((?:root|public)\.[\w-]+):(\d{1,2}px(?: \d{1,2}px)?|#[0-9a-f]{6})$/); if (m) given[m[1]] = m[2]; }
+    // 손잡이로 만들 수 있는 상태만 되살린다 — 주소에 다른 값을 적어도 들어오지 않는다
+    for (const k of knobs) for (const [scope, lim] of [["root", k.both || k.work], ["public", k.public]]) {
+      const v = lim && given[scope + "." + k.tokens[0]]; if (!v || (k.kind === "shade") !== (v[0] === "#") || (k.part && !v.includes(" "))) continue;
+      if (k.kind !== "shade") setKnob(k, Math.min(lim[1], Math.max(lim[0], num(v, k))), scope);
+      else for (const t of k.tokens) { const c = given[scope + "." + t]; if (c && c[0] === "#" && c !== base[scope][t]) edits.set(scope + "." + t, c); }   // 되돌리기 링크가 처음 색 그대로 돌아가게 어림하지 않는다
+    }
     const first = changes()[0], id = q.get("screen") || (first && first.scope === "public" ? "p-list" : "explore");
     side = undefined; open(id);
   }
@@ -363,7 +384,7 @@
   }
   $("#tu-send").addEventListener("click", () => {
     clearTimeout(timer); calc();
-    if (!edits.size) { say("바꾼 값이 없습니다. 위의 손잡이를 먼저 움직여 주세요"); return; }
+    if (!rowsOf().length) { say("바꾼 값이 없습니다. 위의 손잡이를 먼저 움직여 주세요"); return; }
     if (problems.length) { say(problems.join(". ")); return; }
     $("#tu-changes").replaceChildren(...rowsOf().map(r => el("tr", {}, ...r.map((c, i) => el("td", { className: i > 1 ? "num" : "" }, String(c))))));
     $("#tu-go").href = issueUrl(); GGC.openModal("#tu-modal", $("#tu-send"));
@@ -375,12 +396,12 @@
   $("#tu-screen").addEventListener("change", e => open(e.target.value));
   $("#tu-knobs").addEventListener("submit", e => e.preventDefault());
   document.querySelectorAll("[name=tu-size]").forEach(r => r.addEventListener("change", () => { size(); calc(); }));
-  addEventListener("hashchange", restore);
+  addEventListener("hashchange", () => /[#&](screen|v)=/.test(location.hash) ? restore() : save());   // 「본문 바로가기」도 주소를 바꾼다
 
   for (const [p, label] of [["work", "업무 화면"], ["public", "도민 화면"]]) $("#tu-screen").append(el("optgroup", { label }, ...rules.screens.filter(s => s.profile === p).map(s => el("option", { value: s.id }, s.name))));
   Object.assign(ruler.style, { width: rules.rows.width + "px", height: rules.rows.height + "px" });
   ruler.src = rules.screens.find(s => s.id === rules.rows.screen).file;
-  $("#tu").hidden = false; new ResizeObserver(size).observe(stage); restore();
+  $("#tu").hidden = false; new ResizeObserver(() => { size(); later(); }).observe(stage); restore();
 })();
 </script>
 </body>

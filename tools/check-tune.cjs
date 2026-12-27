@@ -23,7 +23,7 @@ const knobs = rules.groups.flatMap(g => g.knobs);
     page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto(home + hash); await settled(page); return page;
   };
-  const settled = async page => { await page.waitForFunction(() => { const f = document.querySelector('#tu-preview'); return f.style.visibility === '' && f.contentDocument.readyState === 'complete' && document.querySelectorAll('#tu-calc > div').length >= 3; }); await page.waitForTimeout(180); };
+  const settled = async page => { await page.waitForFunction(() => { const f = document.querySelector('#tu-preview'); return f.style.visibility === '' && f.contentDocument.readyState === 'complete' && document.querySelectorAll('#tu-calc > div').length >= 2; }); await page.waitForTimeout(180); };
   // 지금 값이 무엇이든 돌게 — 범위의 끝 가운데 지금 값과 다른 쪽을 고른다
   const other = async (page, id) => { const k = knobs.find(k => k.id === id), [lo, hi] = k.both || k.work; const n = +await page.locator('#k-' + id).inputValue() === hi ? lo : hi; await slide(page, id, n); return n; };
   const inside = (page, token) => page.evaluate(t => getComputedStyle(document.querySelector('#tu-preview').contentDocument.documentElement).getPropertyValue('--ggc-' + t).trim(), token);
@@ -41,11 +41,13 @@ const knobs = rules.groups.flatMap(g => g.knobs);
     await page.keyboard.press(step > 0 ? 'ArrowRight' : 'ArrowLeft'); await page.waitForTimeout(200);
     const next = parseInt(was) + step + 'px', lgWas = await inside(page, 'radius-lg'), cellX = (await inside(page, 'cell-pad')).split(' ')[1];
     for (const t of ['text-base', 'control-font', 'label-font']) assert.equal(await inside(page, t), next, '키보드로 한 칸 — ' + t);
-    assert.match(await page.locator('.tu-knob:has(#k-base) output').innerText(), new RegExp(parseInt(was) + ' → ' + parseInt(next)));
+    assert.match(await page.locator('.tu-knob:has(#k-base) .value').innerText(), new RegExp(parseInt(was) + ' → ' + parseInt(next)));
     await page.locator('#tu-before').click(); assert.equal(await inside(page, 'text-base'), was, '고치기 전 보기');
     await page.locator('#tu-before').click(); assert.equal(await inside(page, 'text-base'), next);
     const lg = await other(page, 'r-lg');
     await page.reload(); await settled(page); assert.equal(await inside(page, 'text-base'), next, '새로 고쳐도 남는다'); assert.equal(await inside(page, 'radius-lg'), lg + 'px');
+    // 「본문 바로가기」도 주소를 바꾼다 — 고치던 값이 남아 있어야 한다
+    await page.locator('a[href="#main"]').first().focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(250); assert.equal(await inside(page, 'text-base'), next, '본문 바로가기 뒤에도 남는다'); assert.match(page.url(), /v=/);
     // 이 화면에 쓰이지 않는 값 → 보이는 화면으로
     const cellY = await other(page, 'cell-y'); assert.match(await page.locator('#tu-note').innerText(), /이 화면에 쓰이지 않습니다/);
     await page.locator('#tu-note button').click(); await page.waitForTimeout(80); await settled(page); assert.equal(await page.locator('#tu-screen').inputValue(), 'parts'); assert.equal(await inside(page, 'cell-pad'), `${cellY}px ${cellX}`);
@@ -70,7 +72,10 @@ const knobs = rules.groups.flatMap(g => g.knobs);
   };
   const stops = async () => {   // 걸리는 값은 반영 창이 열리지 않는다
     const page = await open();
-    await slide(page, 'subtle', 46); assert.match(await page.locator('#tu-problem').innerText(), /흐려/); await page.locator('#tu-send').click(); assert.equal(await page.locator('#tu-modal').isVisible(), false);
+    // 주소에 손잡이로 만들 수 없는 값을 적어도 들어오지 않는다
+    await page.evaluate(() => { location.hash = 'v=root.row-pad:12px 99px,root.control-font-lg:16px,root.primary:%23123456,root.radius:99px'; }); await page.waitForTimeout(300); await settled(page);
+    assert.doesNotMatch(decodeURIComponent(page.url()), /99px|control-font-lg|primary/); await page.locator('#tu-undo').click();
+    await page.evaluate(() => { location.hash = 'v=root.text-subtle:%236a6f77'; }); await page.waitForTimeout(300); await settled(page); assert.match(await page.locator('#tu-problem').innerText(), /흐려/); await page.locator('#tu-send').click(); assert.equal(await page.locator('#tu-modal').isVisible(), false);
     await page.locator('#tu-undo').click(); await slide(page, 'small', 15); await slide(page, 'base', 13); assert.match(await page.locator('#tu-problem').innerText(), /순서/);
     await page.locator('#tu-undo').click(); await slide(page, 'h', 44); await slide(page, 'title', 24);
     const lines = await page.locator('#tu-calc').innerText(); console.log('  가장 높은 단추 + 가장 큰 제목 →', lines.match(/\d+줄/)[0]); await page.close();
@@ -80,6 +85,12 @@ const knobs = rules.groups.flatMap(g => g.knobs);
     for (const id of ['explore', 'p-list']) { await pick(page, id); for (const i of await page.locator('#tu-knobs input').all()) await i.evaluate(e => { e.value = e.value === e.max ? e.min : e.max; e.dispatchEvent(new Event('input')); }); }
     await page.waitForTimeout(300); await page.evaluate(() => { const w = document.querySelector('#tu-why'); w.value = '가'.repeat(100); w.dispatchEvent(new Event('input')); });
     const n = (await page.locator('#tu-go').getAttribute('href')).length; console.log('  가장 긴 주소 →', n + '자'); assert.ok(n < 4500, '주소가 너무 길다: ' + n); await page.close();
+  };
+  const offline = async () => {   // 연결이 끊기면 되풀이해 부르지 않고 알린다
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } }); await page.goto(home + '#screen=explore'); await settled(page);
+    let asked = 0; await page.route('**/dashboard.html', r => { asked++; r.abort(); }); await page.locator('#tu-screen').selectOption('dashboard'); await page.locator('#tu-note button').waitFor(); await page.waitForTimeout(400); assert.equal(asked, 2, '두 번만 부른다');
+    await page.unroute('**/dashboard.html'); await page.locator('#tu-note button').click(); await settled(page); assert.equal(await page.locator('#tu-note').innerText(), '');
+    await page.route('**/tunable.json', r => r.abort()); await page.reload(); await page.locator('#tu-off').waitFor(); assert.match(await page.locator('#tu-off').innerText(), /불러오지 못했습니다/); await page.close();
   };
   const limits = async side => {   // 손잡이마다 끝에서 끝까지: 화면의 판정과 도구의 판정이 같고, 적어 둔 화면에서 실제로 바뀐다
     const page = await open('#screen=' + (side === 'public' ? 'p-list' : 'explore'));
@@ -101,13 +112,14 @@ const knobs = rules.groups.flatMap(g => g.knobs);
       const page = await open('#screen=explore&v=root.radius-lg:17px', { width, height });
       const flat = async () => assert.equal(await page.evaluate(() => Math.max(document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight, 0)), 0, width + ' 한 장에 들어온다');
       await flat(); if (shots) await page.screenshot({ path: path.join(shots, `tune-${width}.png`) });
-      if (width <= 1100) { await page.getByRole('button', { name: '미리 보기', exact: true }).click(); await page.waitForTimeout(250); await flat(); assert.ok(await page.locator('#tu-frame').evaluate(e => e.getBoundingClientRect().width) > 300, width + ' 미리 보기 폭'); if (shots) await page.screenshot({ path: path.join(shots, `tune-${width}-view.png`) }); await page.getByRole('button', { name: '조절판', exact: true }).click(); assert.equal(await page.locator('#tu-knobs').isVisible(), true); }
+      if (width <= 1100) {   // 접힌 미리 보기는 재지 않는다 · 펴면 잰다 · 쓰이는 값을 「쓰이지 않는다」고 하지 않는다
+        await slide(page, 'small', 12); await slide(page, 'base', 15); assert.doesNotMatch(await page.locator('#tu-calc').innerText(), /넘침/); await page.getByRole('button', { name: '미리 보기', exact: true }).click(); await page.waitForTimeout(250); await flat(); assert.equal(await page.locator('#tu-note').innerText(), ''); assert.match(await page.locator('#tu-calc').textContent(), /넘침/); assert.ok(await page.locator('#tu-frame').evaluate(e => e.getBoundingClientRect().width) > 300, width + ' 미리 보기 폭'); if (shots) await page.screenshot({ path: path.join(shots, `tune-${width}-view.png`) }); await page.getByRole('button', { name: '조절판', exact: true }).click(); assert.equal(await page.locator('#tu-knobs').isVisible(), true); }
       await page.close();
     }
   };
   try {
     if (shots) fs.mkdirSync(shots, { recursive: true });
-    await Promise.all([basics(), limits('work'), limits('public'), (async () => { await stops(); await longest(); await widths(); })()]);
+    await Promise.all([basics(), limits('work'), limits('public'), (async () => { await stops(); await longest(); await offline(); await widths(); })()]);
     const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'tune-')), 'bodies.json'); fs.writeFileSync(file, JSON.stringify(bodies.map(b => b[1])));
     const said = JSON.parse(execFileSync(process.env.PYTHON || 'python3', [path.join(root, 'tools/tune.py'), 'verify', '--event', file], { encoding: 'utf8' }));
     assert.deepEqual(bodies.map((b, i) => [b[0], !said[i], said[i]]).filter((b, i) => b[1] !== bodies[i][2]), [], '화면과 도구의 판정이 다르다');

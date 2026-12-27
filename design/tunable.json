@@ -25,7 +25,7 @@
       { "id": "base",   "name": "본문 · 단추 글자", "tokens": ["text-base", "control-font", "control-font-lg", "label-font"], "work": [13, 16], "public": [16, 20], "show": { "work": "explore", "public": "p-list" } },
       { "id": "table",  "name": "표 글자",         "tokens": ["table-font"], "work": [12, 16], "public": [15, 20], "show": { "work": "explore", "public": "p-list" } },
       { "id": "title",  "name": "화면 제목",       "tokens": ["text-xl", "text-lg"], "work": [18, 24], "show": { "work": "explore" } },
-      { "id": "card-t", "name": "카드 제목",       "tokens": ["text-md"], "work": [15, 18], "public": [17, 20], "show": { "work": "dashboard", "public": "p-index" } },
+      { "id": "card-t", "name": "카드 제목",       "tokens": ["text-md"], "work": [16, 18], "public": [17, 20], "show": { "work": "dashboard", "public": "p-index" } },
       { "id": "small",  "name": "작은 글자",       "tokens": ["text-sm", "control-font-sm"], "work": [12, 15], "public": [13, 17], "show": { "work": "explore", "public": "p-list" } }
     ] },
     { "name": "높이", "noun": "높이", "knobs": [
@@ -46,9 +46,9 @@
       { "id": "r-sm", "name": "작은 상자",     "tokens": ["radius-sm"], "both": [0, 10], "show": { "work": "explore", "public": "p-index" } }
     ] },
     { "name": "진하기", "noun": "진하기", "knobs": [
-      { "id": "muted",  "name": "보조 글자",      "kind": "shade", "tokens": ["text-muted"],  "both": [48, 72], "show": { "work": "explore", "public": "p-list" } },
-      { "id": "subtle", "name": "흐린 글자",      "kind": "shade", "tokens": ["text-subtle"], "both": [46, 68], "show": { "work": "dashboard", "public": "p-list" } },
-      { "id": "line",   "name": "상자 · 단추 선",  "kind": "shade", "tokens": ["border", "shell-border", "border-strong"], "both": [7, 22], "show": { "work": "wizard", "public": "p-form" } },
+      { "id": "muted",  "name": "보조 글자",      "kind": "shade", "tokens": ["text-muted"],  "both": [48, 62], "show": { "work": "explore", "public": "p-list" } },
+      { "id": "subtle", "name": "흐린 글자",      "kind": "shade", "tokens": ["text-subtle"], "both": [46, 54], "show": { "work": "dashboard", "public": "p-list" } },
+      { "id": "line",   "name": "상자 · 단추 선",  "kind": "shade", "tokens": ["border", "shell-border", "border-strong"], "both": [7, 17], "show": { "work": "wizard", "public": "p-form" } },
       { "id": "hair",   "name": "표 줄 선",       "kind": "shade", "tokens": ["hairline"], "both": [3, 14], "show": { "work": "explore", "public": "p-list" } }
     ] }
   ],
@@ -57,6 +57,6 @@
     { "tokens": ["control-h-sm", "control-h", "control-h-lg"], "say": "작은 단추가 보통 단추보다 클 수 없습니다" }
   ],
   "darker": { "tokens": ["text", "text-muted", "text-subtle"], "say": "보조 글자가 흐린 글자보다 진해야 합니다" },
-  "contrast": { "tokens": ["text-muted", "text-subtle"], "min": 4.5, "on": "#eef1f5" },
+  "contrast": { "tokens": ["text-muted", "text-subtle"], "min": 4.5, "on": "#eef1f5", "onTokens": ["hairline"], "say": "글자가 흐려 읽기 어렵습니다. 「보조 글자 · 흐린 글자」를 더 진하게 하거나 「표 줄 선」을 옅게 맞춰 주세요" },
   "rows": { "screen": "explore", "width": 1440, "height": 900, "min": 15 }
 }

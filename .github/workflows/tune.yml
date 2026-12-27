@@ -59,7 +59,7 @@ jobs:
           event="$GITHUB_EVENT_PATH"
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then python tools/tune.py --sample > "$RUNNER_TEMP/event.json"; event="$RUNNER_TEMP/event.json"; fi
           npm install --no-save --package-lock=false playwright-core@1.63.0
-          pip install --quiet python-pptx
+          pip install --quiet python-pptx==1.0.2
           npx playwright-core install --with-deps chromium
           if python tools/tune.py run --event "$event" --out tune-out; then echo "ok=yes" >> "$GITHUB_OUTPUT"
           elif [ "$GITHUB_EVENT_NAME" = pull_request ]; then exit 1; fi
@@ -69,6 +69,7 @@ jobs:
         with:
           name: tune-out
           path: tune-out/
+          overwrite: true
 
   save:
     name: save and answer

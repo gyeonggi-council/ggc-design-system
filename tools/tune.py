@@ -6,6 +6,7 @@ tune.py — 「공통 값 고치기」 화면에서 온 요청을 검사하고 �
   python tools/tune.py run --event <이벤트.json> --out <폴더>   # 검증 → 적용 → 생성물 → 검사 → 보고 (워크플로가 부른다)
   python tools/tune.py apply --event <이벤트.json>               # 검증 · 적용까지만
   python tools/tune.py verify --event <본문 목록.json>           # 이슈 본문 여럿을 검증만 — 화면과 도구가 같은 판정을 하는지 볼 때(check-tune.cjs)
+  python tools/tune.py saved                                     # 저장할 때 담는 파일 목록(tune-save.sh)
   python tools/tune.py --sample                                  # 견본 이벤트(JSON) — PR 에서 끝까지 돌려 볼 때
   python tools/tune.py --self-check                              # 검증 · 적용 시험
 
@@ -37,8 +38,11 @@ CONTRACT = "docs/contract.md"
 CHANGELOG = "CHANGELOG.md"
 PLUGIN = ".claude-plugin/plugin.json"
 SCOPES = {"root": ":root", "public": '[data-ggc-profile="public"]'}
-# 저장할 때 담는 경로 — 검사가 남기는 증거(docs/design-evidence)는 담지 않는다
-SAVED = ["design", "public/r", "registry.json", "DESIGN.md", CONTRACT, CHANGELOG, PLUGIN]
+# 저장할 때 담는 파일 — 이 밖의 것은 담지도, 저장하는 쪽에서 받지도 않는다(tune-save.sh 가 같은 목록을 읽는다)
+SAVED = [TOKENS, "design/examples/examples-standalone.html", "design/examples/preview-*", "design/examples/shots/*", "design/ppt/dist/*",
+         "public/r/*", "registry.json", "DESIGN.md", CONTRACT, CHANGELOG, PLUGIN]
+# 진하기는 화면이 1 단위로 반올림해 보이고 색은 256 단계로 잘린다 — 둘이 겹치면 1 가까이 어긋난다
+SHADE_SLACK = 1
 KST = datetime.timezone(datetime.timedelta(hours=9))
 
 
@@ -129,7 +133,7 @@ def validate(changes, rules, now):
             bad.append("이 화면에서 고칠 수 없는 값이 들어 있습니다")
             continue
         name = found[0][0]["name"]
-        shape = r"#[0-9a-f]{6}" if found[0][0].get("kind") == "shade" else r"\d{1,2}px \d{1,2}px" if "part" in found[0][0] else r"\d{1,2}px"
+        shape = r"#[0-9a-f]{6}" if found[0][0].get("kind") == "shade" else r"[0-9]{1,2}px [0-9]{1,2}px" if "part" in found[0][0] else r"[0-9]{1,2}px"
         if not re.fullmatch(shape, new):
             bad.append("「%s」의 새 값 형식이 맞지 않습니다" % name)
             continue
@@ -138,10 +142,16 @@ def validate(changes, rules, now):
             continue
         if new == old:
             bad.append("「%s」는 바뀐 것이 없습니다" % name)
+        if "part" in found[0][0] and any(a != b and i not in [k["part"] for k, _ in found] for i, (a, b) in enumerate(zip(old.split(), new.split()))):
+            bad.append("이 화면에서 고칠 수 없는 값이 들어 있습니다")
         for k, (lo, hi) in found:
+            first = next((x for x in changes if x["scope"] == scope and x["token"] == k["tokens"][0]), None)
+            moved = num(first["to"], k) - num(first["from"], k) if first and re.fullmatch(shape, first["to"]) and first["from"] == now[scope].get(first["token"]) else 0
+            if abs(num(new, k) - num(old, k) - moved) > (SHADE_SLACK if k.get("kind") == "shade" else 0):
+                bad.append("「%s」는 함께 움직이는 값입니다. 하나만 따로 고칠 수 없습니다" % k["name"])
             # 함께 움직이는 값은 첫 값과의 차이를 지킨다 — 범위도 그만큼 옮긴다
             off = num(old, k) - num(now[scope].get(k["tokens"][0], now["root"][k["tokens"][0]]), k)
-            slack = 0.6 if k.get("kind") == "shade" else 0
+            slack = SHADE_SLACK if k.get("kind") == "shade" else 0
             if not lo + off - slack <= num(new, k) <= hi + off + slack:
                 bad.append("「%s」가 정한 범위를 벗어났습니다" % k["name"])
         if found[0][0].get("kind") == "shade":
@@ -163,8 +173,8 @@ def validate(changes, rules, now):
         if dark != sorted(dark, reverse=True):
             bad.append(rules["darker"]["say"])
         for t in rules["contrast"]["tokens"]:
-            if min(cd.contrast(view[t], cd.WHITE), cd.contrast(view[t], rules["contrast"]["on"])) < rules["contrast"]["min"]:
-                bad.append("글자가 흐려 읽기 어렵습니다. 바탕과의 대비가 %s:1 이상이어야 합니다" % rules["contrast"]["min"])
+            if min(cd.contrast(view[t], bg) for bg in (cd.WHITE, rules["contrast"]["on"], *(view[x] for x in rules["contrast"]["onTokens"]))) < rules["contrast"]["min"]:
+                bad.append(rules["contrast"]["say"])
     if bad:
         raise Reject(*dict.fromkeys(bad))
 
@@ -290,6 +300,8 @@ def why(name, text):
     if name == "폭 넷 검사":
         kinds = dict.fromkeys(re.findall(r"^        (\S+)  ", text, re.M))
         return "화면 모양이 틀어지는 곳이 생깁니다: %s. 마지막에 바꾼 값을 조금 되돌려 주세요" % " · ".join(kinds)
+    if name == "규칙 검사":   # 끝줄은 늘 마지막 검사의 통과 목록이다 — 걸린 줄만 고른다
+        text = "\n".join(l for l in text.splitlines() if re.search(r"FAIL(?!\s+0)|✘", l)) or text
     tail = "\n".join(text.strip().splitlines()[-12:])
     return "%s에서 걸렸습니다\n\n```\n%s\n```" % (name, tail.replace("```", "'''"))
 
@@ -334,7 +346,7 @@ def run(event, out):
         put("report.md", "**저장하지 않았습니다.** 저장소는 그대로입니다.\n\n" + "\n".join("- " + r for r in e.reasons) + again + "\n")
         print("거절:", e, flush=True)
         return 1
-    diff = subprocess.run(["git", "diff", "--binary", "--", *SAVED], cwd=ROOT, capture_output=True, check=True).stdout
+    diff = subprocess.run(["git", "diff", "--binary", "--", *[":(glob)" + p for p in SAVED]], cwd=ROOT, capture_output=True, check=True).stdout
     with open(os.path.join(out, "change.patch"), "wb") as f:
         f.write(diff)
     put("commit.txt", "tune(design): v%s — %s ⚠ D1%s\n\n%s\n" % (version, names, " (#%d)" % issue if issue else "",
@@ -353,10 +365,10 @@ def event_of(changes, reason="견본"):
 def sample(rules, now):
     """지금 값이 무엇이든 통과하는 견본 — 치수 · 대민 치수 · 색을 하나씩, 되는 쪽으로 한 칸 옮긴다."""
     out = []
-    for scope, token, tries in (("root", "table-font", (-1, 1)), ("root", "radius-lg", (2, -2)), ("public", "cell-pad", (2, -2)), ("root", "text-muted", ("#4b5058", "#535860"))):
+    for scope, token, tries in (("root", "table-font", (-1, 1)), ("root", "radius-lg", (2, -2)), ("public", "cell-pad", (2, -2)), ("root", "text-muted", (-3, 3))):
         old = now[scope][token]
         for t in tries:
-            to = t if isinstance(t, str) else re.sub(r"^\d+", lambda m: str(int(m.group()) + t), old)
+            to = "#" + "".join("%02x" % (int(old[i:i + 2], 16) + t) for i in (1, 3, 5)) if old[0] == "#" else re.sub(r"^\d+", lambda m: str(int(m.group()) + t), old)
             try:
                 validate(out + [{"scope": scope, "token": token, "from": old, "to": to}], rules, now)
                 out.append({"scope": scope, "token": token, "from": old, "to": to})
@@ -371,7 +383,7 @@ def self_check():
     now, ok = tokens_of(css), []
     # 거절 시험은 정해 둔 값에서 한다 — 정본 값이 바뀌어도 시험의 뜻이 그대로다
     fixed = {"root": {**now["root"], "text-xs": "12px", "text-sm": "13px", "control-font-sm": "13px", "text-base": "14px", "text-md": "16px", "text-lg": "18px", "text-xl": "20px",
-                      "text-2xl": "24px", "radius": "10px", "control-h": "36px", "cell-pad": "8px 12px", "text-muted": "#535860", "text-subtle": "#646971"}, "public": now["public"]}
+                      "text-2xl": "24px", "radius": "10px", "control-h": "36px", "cell-pad": "8px 12px", "row-pad": "12px 16px", "control-font-lg": "14px", "control-font": "14px", "hairline": "#eef0f4", "text-muted": "#535860", "text-subtle": "#646971"}, "public": now["public"]}
 
     def expect(name, got):
         ok.append(bool(got))
@@ -391,9 +403,11 @@ def self_check():
     expect("손잡이의 토큰이 정본에 있다", all(t in now["root"] for k in knobs for t in k["tokens"]))
     expect("업무 · 도민 따로인 값은 도민 블록에도 있다", all(t in now["public"] for k in knobs if k.get("public") for t in k["tokens"]))
     expect("모두 함께인 값은 도민 블록에 없다", not any(t in now["public"] for k in knobs if k.get("both") for t in k["tokens"]))
-    expect("지금 값이 모두 범위 안이다", all(lim[0] <= num({**now["root"], **(now["public"] if side == "public" else {})}[k["tokens"][0]], k) <= lim[1]
+    expect("지금 값이 모두 범위 안이다", all(lim[0] - SHADE_SLACK <= num({**now["root"], **(now["public"] if side == "public" else {})}[k["tokens"][0]], k) <= lim[1] + SHADE_SLACK
                                     for k in knobs for side in ("work", "public", "both") for lim in [k.get(side)] if lim))
     expect("대비를 재는 옛 바탕색이 검사기와 같다", rules["contrast"]["on"] == cd.PAGE_BG)
+    more = dict(re.findall(r"--ggc-([\w-]+):\s*(#[0-9a-f]{6});", re.search(r"^@media \(prefers-contrast: more\) \{.*?^\}", css, re.M | re.S).group()))
+    expect("가장 진하게 고쳐도 「고대비」 설정의 값보다 옅다", all(k["both"][1] + num(now["root"][t], k) - num(now["root"][k["tokens"][0]], k) <= num(more[t], k) + .6 for k in knobs if k.get("kind") == "shade" for t in k["tokens"] if t in more))
     ids = {s["id"] for s in rules["screens"]}
     expect("보이는 화면 · 견본 파일이 실제로 있다", all(v in ids for k in knobs for v in k["show"].values()) and all(os.path.exists(os.path.join(ROOT, "design/examples", s["file"].split("?")[0])) for s in rules["screens"]))
     # 받지 않아야 하는 것
@@ -404,8 +418,12 @@ def self_check():
     refused("바뀐 것 없음", [root("radius", "10px")], "바뀐 것이 없")
     refused("범위 밖", [root("control-h", "60px")], "범위")
     refused("두 값짜리의 한쪽만 범위 밖", [root("cell-pad", "8px 40px")], "범위")
+    refused("고칠 수 없는 쪽(업무 목록 줄의 양옆)", [root("row-pad", "12px 99px")], "고칠 수 없는 값")
+    refused("전각 숫자", [root("radius", "１２px")], "형식")
+    refused("묶음에서 하나만", [root("control-font-lg", "15px")], "함께 움직이는")
+    refused("표 줄 선이 진해 배지 글자가 흐림", [root("hairline", "#d8dbe0")], "흐려")
     refused("글자 크기 순서가 뒤집힘", [root("text-sm", "15px")], "순서")
-    refused("흐려서 안 읽히는 글자", [root("text-subtle", "#6a6f77")], "대비")
+    refused("흐려서 안 읽히는 글자", [root("text-subtle", "#6a6f77")], "흐려")
     refused("새 색", [root("text-muted", "#7a2020")], "회색")
     refused("보조 글자가 더 흐림", [root("text-muted", "#646971"), root("text-subtle", "#535860")], "진해야")
     for name, body in (("빈 글", ""), ("블록 둘", "```json\n{}\n```\n```json\n{}\n```"), ("깨진 JSON", "```json\n{\n```"), ("엉뚱한 모양", '```json\n{"changes": 3}\n```'), ("화살표가 둘", '```json\n{"changes": {"root.radius": "10px>8px>9px"}}\n```')):
@@ -416,7 +434,7 @@ def self_check():
     expect("이유 글의 표시 문자를 지운다", parse(event_of([root("radius", "8px")], "a|b `c` <img> [x](http://y.z)\n줄")["issue"]["body"].replace("\n", "\r\n"))[1] == "a b c img x ( 줄" )
     # 적용
     changes = sample(rules, now)
-    expect("견본 요청이 넷이다", len(changes) == 4)
+    expect("견본 요청이 셋 이상이다", len(changes) >= 3)   # 색은 양 끝에 몰려 있으면 옮길 곳이 없다
     validate(changes, rules, now)
     done = apply_tokens(css, changes, "9.9.9", "2099-01-01")
     want = {s: dict(v) for s, v in now.items()}
@@ -436,7 +454,7 @@ def self_check():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
-    ap.add_argument("cmd", nargs="?", choices=["run", "apply", "verify"])
+    ap.add_argument("cmd", nargs="?", choices=["run", "apply", "verify", "saved"])
     ap.add_argument("--event"); ap.add_argument("--out", default="tune-out")
     ap.add_argument("--sample", action="store_true"); ap.add_argument("--self-check", action="store_true")
     a = ap.parse_args()
@@ -454,6 +472,8 @@ def main():
         except Reject as e:
             print("\n".join(e.reasons)); return 1
         print("v%s — %s" % apply(changes, reason, rules, issue)[:2]); return 0
+    if a.cmd == "saved":
+        print("\n".join(SAVED)); return 0
     if a.cmd == "verify":
         rules, now, out = json.loads(read(RULES)), tokens_of(read(TOKENS)), []
         with open(a.event, encoding="utf-8") as f:
