@@ -62,7 +62,7 @@ python tools/ggc.py template --list           # 화면 틀 15종 → 갤러리 �
 |---|---|
 | `design/ggc-tokens.css` · `design/components.tsv` | `python tools/build-design-md.py` (DESIGN.md) |
 | 정본 CSS/JS · 갤러리 쪽 | `python design/examples/build-standalone.py` · `python design/examples/build-shots.py` (README 미리보기 PNG — node · playwright · Chrome) |
-| 토큰 값 | `python design/examples/build-preview.py` (미리보기 SVG) · `python design/ppt/build-ppt.py` (PPT 템플릿) |
+| 토큰 값(「공통 값 고치기」로 고치면 자동) | `python design/examples/build-preview.py` (미리보기 SVG) · `python design/ppt/build-ppt.py` (PPT 템플릿) |
 | `registry/ggc/**` (소스) | `python tools/build-registry-json.py` → `npx shadcn@4.19.0 build registry.json -o public/r` |
 | `design/icons/lucide/*.svg` | `python design/build-icons.py` (스프라이트 + 갤러리 인라인) |
 | `docs/**` · `skills/**` (기록) | `docs/records.tsv` 행 · 색인 한 줄 · `python tools/check-knowledge.py` |
@@ -89,13 +89,13 @@ python tools/ggc.py template --list           # 화면 틀 15종 → 갤러리 �
 
 ## 지도
 
-- `design/` — 정본 6파일(tokens · components · public · behaviors · fonts · icons) + 검사기 `check_design.py` + 인벤토리 `components.tsv` + 틀 `templates.tsv` + 갤러리 19쪽 + `ppt/`
+- `design/` — 정본 6파일(tokens · components · public · behaviors · fonts · icons) + 검사기 `check_design.py` + 인벤토리 `components.tsv` + 틀 `templates.tsv` + 갤러리 20쪽 + `tunable.json`(화면에서 고치는 값과 범위) + `ppt/`
 - `registry/ggc/` + `public/r/` — Tier 2 shadcn 레지스트리 74항목(생성 `tools/build-registry-json.py` · 검사 `tools/check-registry.py`)
 - `docs/` — 지식 기록(레지스트리 `records.tsv`): `contract.md`(AUTHORITATIVE) · `architecture/` · `families/` · `guides/` · `components/` · `decisions/`(ADR) · `contributing/` · `specs/` · `quickstart/` · `migration/` · `templates/knowledge/`
 - `skills/ggc-design/` — 화면을 만드는 절차(스킬) + references 11종
-- `tools/` — `ggc.py`(CLI) · `check-all.sh` · `check-knowledge.py` · `check-links.py` · `check-registry.py` · `sync-canon.py`(재복사) · `visual-check.cjs`(아무 화면이나 폭 넷으로 찍고 잰다) · `check-responsive.cjs`(갤러리 전수) · `build-*` · `vibe-test/`(에이전트 생성 평가)
+- `tools/` — `ggc.py`(CLI) · `check-all.sh` · `check-knowledge.py` · `check-links.py` · `check-registry.py` · `sync-canon.py`(재복사) · `visual-check.cjs`(아무 화면이나 폭 넷으로 찍고 잰다) · `check-responsive.cjs`(갤러리 전수) · `tune.py` · `tune-save.sh` · `check-tune.cjs`(공통 값 고치기, [`docs/guides/tune.md`](docs/guides/tune.md)) · `build-*` · `vibe-test/`(에이전트 생성 평가)
 - 브랜드 아이덴티티 원본(CI 색 · 로고)은 **별도 저장소 `ggc-design-guide`** — 색 결정은 그쪽에서 나고 여기로 내려온다(ADR 0007)
-- 결정 기록 — v3 는 0009(밀도 · 타이포 · 아이콘) · 0010(제목 위치) · 0011(Tier 2 = 공식 소스) · 0012(덜어내기) · 0013(흰 바탕 + 테두리 · 부품 5종) · 0014(휴대폰 메뉴 오른쪽) · 0015(사람과 에이전트가 같은 시스템) · 0016(Astryx 식 모양 · 잉크 강조 · 부품 셋) · 0017(보조 정보는 한 번 눌러서) · **0018(업무 화면의 기본값)** · 0019(유형 셋) · **0020(4번 나란히형 · 그려 보고 고치기)**
+- 결정 기록 — v3 는 0009(밀도 · 타이포 · 아이콘) · 0010(제목 위치) · 0011(Tier 2 = 공식 소스) · 0012(덜어내기) · 0013(흰 바탕 + 테두리 · 부품 5종) · 0014(휴대폰 메뉴 오른쪽) · 0015(사람과 에이전트가 같은 시스템) · 0016(Astryx 식 모양 · 잉크 강조 · 부품 셋) · 0017(보조 정보는 한 번 눌러서) · **0018(업무 화면의 기본값)** · 0019(유형 셋) · 0020(4번 나란히형 · 그려 보고 고치기) · **0021(공통 값은 화면에서 고친다)**
 
 ## 명령 한 장
 
@@ -111,4 +111,5 @@ python tools/ggc.py upgrade <서비스경로> [--apply] # 사본 재복사 (미�
 python tools/ggc.py knowledge --check
 python tools/ggc.py vibe --grade tools/vibe-test/out
 node tools/visual-check.cjs <화면.html | 주소>…   # 390 · 768 · 1024 · 1440 으로 찍고 잰다 (--wide 1920 · --out 폴더)
+python tools/tune.py --self-check                 # 공통 값 고치기 — 받을 요청과 돌려보낼 요청을 가르는가 (화면은 node tools/check-tune.cjs)
 ```

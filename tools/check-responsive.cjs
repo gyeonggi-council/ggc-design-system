@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const baseline = process.argv.includes('--baseline');
 const out = path.join(root, 'docs/design-evidence', baseline ? 'before' : 'after');
-const pages = ['index', 'tokens', 'components', 'components-forms', 'components-nav', 'components-overlay', 'dashboard', 'explore', 'wizard', 'login', 'less', 'operate', 'process', 'workbench', 'public/index', 'public/list', 'public/detail', 'public/form', 'public/solo', ...(!baseline ? ['examples-standalone'] : [])];
+const pages = ['index', 'tokens', 'components', 'components-forms', 'components-nav', 'components-overlay', 'dashboard', 'explore', 'wizard', 'login', 'less', 'operate', 'process', 'workbench', 'public/index', 'public/list', 'public/detail', 'public/form', 'public/solo', ...(!baseline ? ['examples-standalone', 'tune'] : [])];
 const sizes = [320, 390, 768, 1024, 1440, 1920];
 // 디자인 유형 견본 — 같은 세 쪽을 유형마다(ADR 0019 · 0020)
 if (!baseline) for (const look of ['', '?look=wide', '?look=single', '?look=panes']) for (const p of ['status', 'list', 'task']) pages.push('looks/' + p + look);

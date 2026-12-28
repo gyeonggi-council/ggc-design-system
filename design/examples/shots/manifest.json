@@ -1,6 +1,6 @@
 {
   "_": "생성물이다. design/examples/build-shots.py 가 만든다 — 직접 고치지 말 것.",
-  "sha256": "f730438cc6d92befc4a083843750c6a90db92060ab30e80c395e33c1fbe9482c",
+  "sha256": "1a89816cf7802002a0db79e1470f2ced7833e290158a979b6c5ca5dca59e2e58",
   "sources": [
     "design/ggc-tokens.css",
     "design/ggc-components.css",

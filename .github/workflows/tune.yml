@@ -1,0 +1,96 @@
+# 공통 값 고치기 — design/examples/tune.html 의 「반영」이 만든 글(이슈)을 받아 검사하고 main 에 저장한다 (ADR 0021)
+# 이슈 본문은 누구나 쓸 수 있는 글이다. 셸에 끼워 넣지 않고 이벤트 파일로만 읽으며, 검사하는 일에는 읽기 권한만 준다.
+# issues 트리거는 기본 브랜치의 파일로만 돈다 — 고친 것은 PR 에서 견본 요청으로 저장 직전까지 돌려 본다.
+name: tune
+
+on:
+  issues:
+    types: [opened]
+  pull_request:
+    paths:
+      - design/tunable.json
+      - design/ggc-tokens.css
+      - tools/tune.py
+      - .github/workflows/tune.yml
+
+permissions: {}
+
+jobs:
+  check:
+    name: check the request
+    if: github.event_name == 'pull_request' || startsWith(github.event.issue.title, '[공통 값]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      ok: ${{ steps.run.outputs.ok }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LOGIN: ${{ github.event.issue.user.login }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: who asked
+        id: who
+        if: github.event_name == 'issues'
+        run: |
+          mkdir -p tune-out
+          may=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$LOGIN/permission" --jq .permission)
+          case "$may" in
+            admin|write) echo "may=yes" >> "$GITHUB_OUTPUT" ;;
+            *) echo "**저장하지 않았습니다.** 이 저장소에 쓸 권한이 있는 계정만 값을 고칠 수 있습니다." > tune-out/report.md ;;
+          esac
+      - uses: actions/setup-node@v4
+        if: github.event_name == 'pull_request' || steps.who.outputs.may == 'yes'
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        if: github.event_name == 'pull_request' || steps.who.outputs.may == 'yes'
+        with:
+          python-version: "3.12"
+      - name: check and apply
+        id: run
+        if: github.event_name == 'pull_request' || steps.who.outputs.may == 'yes'
+        env:
+          GH_TOKEN: ""
+        run: |
+          event="$GITHUB_EVENT_PATH"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then python tools/tune.py --sample > "$RUNNER_TEMP/event.json"; event="$RUNNER_TEMP/event.json"; fi
+          npm install --no-save --package-lock=false playwright-core@1.63.0
+          pip install --quiet python-pptx==1.0.2
+          npx playwright-core install --with-deps chromium
+          if python tools/tune.py run --event "$event" --out tune-out; then echo "ok=yes" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = pull_request ]; then exit 1; fi
+          cat tune-out/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tune-out
+          path: tune-out/
+          overwrite: true
+
+  save:
+    name: save and answer
+    needs: check
+    if: always() && github.event_name == 'issues' && needs.check.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+      pages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ github.event.issue.number }}
+      OK: ${{ needs.check.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: tune-out
+          path: ${{ runner.temp }}/tune
+      - name: save
+        run: bash tools/tune-save.sh "$RUNNER_TEMP/tune"

@@ -31,6 +31,12 @@
 
 번호를 말하지 않으면 1번이다. 로그인 · 휴대폰 링크 · 도민 화면은 번호와 관계없이 모양이 하나다.
 
+## ④ 직접 고치기
+
+글자 크기 · 여백 · 모서리처럼 **모든 화면이 함께 쓰는 값**은 직접 고친다. 손잡이를 움직이면 화면이 바로 바뀌고, 「반영」을 누르면 검사한 뒤 저장된다.
+
+**[공통 값 고치기 열기](https://gyeonggi-council.github.io/ggc-design-system/design/examples/tune.html)** · 저장할 때 GitHub 로그인이 필요하다 · [자세한 순서](docs/guides/tune.md)
+
 <details>
 <summary>인터넷이 안 되는 PC 에서 보기</summary>
 
@@ -152,6 +158,7 @@ v2 소비자는 [docs/migration/v2-to-v3.md](docs/migration/v2-to-v3.md) 대로 
 |---|---|
 | [`index.html`](design/examples/index.html) | 개요 · 3분 도입 · 관통 원칙 · 접근성 |
 | [`tokens.html`](design/examples/tokens.html) | 색 · 타이포 · 간격 · 형태 · 포커스 **전수**, 대비비 실측, 대민 프로필 토글 |
+| [`tune.html`](design/examples/tune.html) | **공통 값 고치기** — 견본을 보며 값을 고치고 저장한다. 누리집 주소에서만 돈다(v4.4) |
 | [`components.html`](design/examples/components.html) | 버튼 · 배지 · 카드 · 통계 · 행리스트 · 표 · 폼 · 위저드 · 상태 3종 |
 | [`components-forms.html`](design/examples/components-forms.html) | 셀렉트 · 체크/라디오/칩 · 스위치 · 날짜 · 파일 업로드 · 리스트박스 |
 | [`components-nav.html`](design/examples/components-nav.html) | GNB 제목부 · 페이지 헤더 · 브레드크럼 · 탭 · 페이지네이션 · 아코디언 · 메뉴 · 링크 · 목차 |
@@ -229,8 +236,9 @@ npx shadcn add @ggc/ggc-shell @ggc/ggc-page-head @ggc/ggc-data-table   # 사이�
 | `design/ppt/` | **대외 발표용 PPT 템플릿**(생성물 — 토큰에서 `build-ppt.py`) · 레이아웃 10종 · 샘플 12장 · [docs/guides/ppt.md](docs/guides/ppt.md) |
 | `design/ggc-fonts.css` + `design/fonts/` | **폰트 정본 v1.0** — @font-face 하나와 가변 woff2 하나. 두 파일을 같은 폴더에 나란히 두고 토큰보다 먼저 링크한다 |
 | `design/check_design.py` | **검사기** — `diff -q` 를 대체하는 6종 검사 |
+| `design/tunable.json` · `tools/tune.py` | **공통 값 고치기** — 고칠 수 있는 값과 범위 · 받은 요청을 검사하고 정본에 넣는 도구 (v4.4) |
 | `design/brand/` | 파비콘 세트 · 의회 마크 · stdlib 전용 생성기 · 배포 매핑표 |
-| **`design/examples/`** | **예제 갤러리 19쪽**(업무 14 + 대민 5) — 빌드 없이 열리는 실물. 여기부터 보면 된다 |
+| **`design/examples/`** | **예제 갤러리 20쪽**(업무 15 + 대민 5) — 빌드 없이 열리는 실물. 여기부터 보면 된다 |
 | `design/ggc-public.css` + `design/ggc-behaviors.js` | **대민 셸 v3.2**(마스트헤드·헤더·주 메뉴·공개 푸터·아이덴티파이어) · 공통 동작(탭·모달·drawer·대민 메뉴·토스트·드롭다운·파일·툴팁·리스트박스·목차) |
 | `design/components.tsv` · `design/templates.tsv` | **컴포넌트 인벤토리 정본** — 문서·DESIGN.md·레지스트리 lint 가 이 표를 읽는다 · **화면 틀 레지스트리**(v3.3) — `ggc template` 이 읽는다 |
 | `AGENTS.md` · `tools/ggc.py` | **정본 지시면**(사람 · 에이전트 공용) · **CLI** — 문서 · 토큰 · 부품 · 틀 · 검사 · 지배 기록 찾기 (v3.3) |
