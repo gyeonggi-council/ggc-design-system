@@ -338,3 +338,21 @@ body { margin: 0; }
   .ex-section > h2 .cls { display: block; margin-left: 0; overflow-wrap: anywhere; }
   .ex-row > *, .ex-demo > * { min-width: 0; max-width: 100%; }
 }
+
+/* 갤러리 검색 결과 — 머리 검색칸 아래에 뜬다 */
+.ggc-search:has(> .ex-find) { position: relative; }
+.ex-find {
+  position: absolute; z-index: 3; top: calc(100% + var(--ggc-space-1)); left: 0; right: 0;
+  max-height: 60vh; overflow-y: auto; padding: var(--ggc-space-1);
+  background: var(--ggc-surface); border: 1px solid var(--ggc-border); border-radius: var(--ggc-radius);
+  box-shadow: var(--ggc-shadow-med);
+}
+.ex-find[hidden] { display: none; }
+.ex-find a {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--ggc-space-3);
+  min-height: var(--ggc-control-h); padding: 0 var(--ggc-space-2); border-radius: var(--ggc-radius-sm);
+  font-size: var(--ggc-text-base); color: var(--ggc-text-strong); text-decoration: none;
+}
+.ex-find a:hover, .ex-find a:focus-visible { background: var(--ggc-accent-muted); }
+.ex-find a span { flex-shrink: 0; font-size: var(--ggc-text-xs); color: var(--ggc-text-subtle); }
+.ex-find p { margin: 0; padding: var(--ggc-space-2); font-size: var(--ggc-text-base); color: var(--ggc-text-muted); }

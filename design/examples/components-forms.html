@@ -44,7 +44,7 @@
     <div class="ggc-search">
       <svg class="ggc-icon" aria-hidden="true"><use href="#i-search"/></svg>
       <label for="q" class="ggc-sr">컴포넌트 검색</label>
-      <input id="q" type="search" placeholder="컴포넌트 검색">
+      <input id="q" type="search" data-gallery-search placeholder="컴포넌트 검색">
     </div>
     <button class="ggc-icon-btn" type="button" aria-label="알림 3건">
       <svg class="ggc-icon" aria-hidden="true"><use href="#i-bell"/></svg>
@@ -102,7 +102,7 @@
       </div>
 
       <!-- ============================================================ 셀렉트 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-select">
         <h2>셀렉트 <span class="cls">.ggc-select</span></h2>
         <p>네이티브 <code class="ex-inline">&lt;select&gt;</code> 를 <code class="ex-inline">.ggc-select</code> 로
           감싸면 화살표가 붙고 높이가 <code class="ex-inline">--ggc-input-h</code> 를 따른다.
@@ -160,7 +160,7 @@
       </section>
 
       <!-- ============================================================ 체크·라디오 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-check">
         <h2>체크박스 · 라디오 <span class="cls">.ggc-check · .ggc-radio · .ggc-check-group</span></h2>
         <p><code class="ex-inline">&lt;label&gt;</code> 이 input 을 감싼다 — <code class="ex-inline">for/id</code>
           짝 없이도 클릭 영역과 접근 가능한 이름이 붙는다. 묶음은 <code class="ex-inline">&lt;fieldset&gt;</code> +
@@ -191,7 +191,7 @@
       </section>
 
       <!-- ============================================================ 칩 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-chip">
         <h2>칩 <span class="cls">.ggc-chip</span></h2>
         <p>Explore 화면의 <b>필터 스트립</b>에 쓴다. 안에 든 input 이 checkbox 면 다중 선택,
           radio 면 단일 선택이다. 선택은 색 + 테두리 + <b>체크 표시</b>로 알린다.
@@ -217,7 +217,7 @@
       </section>
 
       <!-- ============================================================ 토글 스위치 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-switch">
         <h2>토글 스위치 <span class="cls">.ggc-switch</span></h2>
         <p><b>즉시 적용되는</b> 켬/끔(알림 수신 · 공개 여부 · 자동 저장)에만 쓴다 — 저장 버튼을 눌러야
           반영되는 선택은 체크박스다. <code class="ex-inline">role="switch"</code> 라 스크린리더가 켬/끔으로 읽고,
@@ -241,7 +241,7 @@
       </section>
 
       <!-- ============================================================ 세그먼트 (v4.0) -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-segmented">
         <h2>세그먼트 컨트롤 <span class="cls">.ggc-segmented</span></h2>
         <p><b>같은 판의 표현을 바꾼다</b>(목록/카드 · 주/월 · 전체/내 것) — 판 자체를 바꾸는 것은 탭이다. 2~5개, 서로 배타.
           라디오 묶음이면 <code class="ex-inline">&lt;label&gt;&lt;input type="radio"&gt;</code>(화살표 키로 이동), 토글 묶음이면
@@ -270,7 +270,7 @@
       </section>
 
       <!-- ============================================================ 날짜 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-date">
         <h2>날짜 입력 <span class="cls">.ggc-date · .ggc-date-range</span></h2>
         <p>네이티브 <code class="ex-inline">&lt;input type="date"&gt;</code> 다 — 달력 · 키보드(화살표로 년/월/일) · 스크린리더를
           브라우저가 준다. <code class="ex-inline">min/max</code> 로 회기 범위를 잠근다. 힌트에 서버 형식(YYYY-MM-DD)을 적는다 —
@@ -304,7 +304,7 @@
       </section>
 
       <!-- ============================================================ 파일 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-file">
         <h2>파일 업로드 <span class="cls">.ggc-file · .ggc-file-list</span></h2>
         <p>선택 버튼 + 끌어놓기 영역 + 선택한 파일 목록(KRDS file_upload). input 은 시각적으로만 숨겨 <kbd class="ex-inline">Tab</kbd> 으로
           도달하고 <kbd class="ex-inline">Enter</kbd> 로 열린다. 목록과 삭제는 <code class="ex-inline">ggc-behaviors.js</code> 가 채우고
@@ -348,7 +348,7 @@
       </section>
 
       <!-- ============================================================ 리스트박스 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-listbox">
         <h2>커스텀 리스트박스 <span class="cls">.ggc-listbox</span></h2>
         <p>네이티브 셀렉트로 안 되는 것 — 항목에 <b>부제</b>가 있거나, <b>검색 필터</b>가 필요하거나, 항상 펼쳐 보여야 하거나, <b>다중 선택</b>일 때.
           목록은 포커스 하나(<code class="ex-inline">tabindex=0</code>) + <code class="ex-inline">aria-activedescendant</code> 이며
@@ -393,7 +393,7 @@
       </section>
 
       <!-- ============================================================ 조립 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-filter">
         <h2>조립 — Explore 필터 스트립 <span class="cls">.ggc-card + .ggc-search + .ggc-select + .ggc-chip</span></h2>
         <p>archetypes 의 Explore 슬롯 2·3 이다. 검색 → 선택 → 칩 → 결과 요약 → 초기화 순으로 읽힌다.
           기본 필터는 <b>내 소관 · 처리 대기</b>이고, 빈 결과는 "필터 때문인지 데이터가 없는 건지"를
@@ -439,6 +439,7 @@
 </div>
 
 <script src="../ggc-behaviors.js"></script>
+<script src="search-index.js"></script>
 <script src="examples.js"></script>
 </body>
 </html>

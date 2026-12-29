@@ -44,7 +44,7 @@
     <div class="ggc-search">
       <svg class="ggc-icon" aria-hidden="true"><use href="#i-search"/></svg>
       <label for="q" class="ggc-sr">컴포넌트 검색</label>
-      <input id="q" type="search" placeholder="컴포넌트 검색">
+      <input id="q" type="search" data-gallery-search placeholder="컴포넌트 검색">
     </div>
     <button class="ggc-icon-btn" type="button" aria-label="알림 3건">
       <svg class="ggc-icon" aria-hidden="true"><use href="#i-bell"/></svg>
@@ -97,7 +97,7 @@
       </p>
 
       <!-- ============================================================ GNB 경로부 + 페이지 헤더 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-gnbpage">
         <h2>GNB 경로부 <span class="cls">.ggc-gnb-page</span></h2>
         <p>헤더에는 <b>화면마다 자리가 같은 정보</b>만 둔다 — 브레드크럼 · 검색 · 알림. 브랜드 슬롯과 검색 사이가
           경로부다(v3.0, ADR 0010 — 0008 대체). 페이지 제목 <code class="ex-inline">&lt;h1&gt;</code> 은 여기 있지 않고
@@ -125,7 +125,7 @@
       </section>
 
       <!-- ============================================================ 왼쪽 메뉴 (v4.1) -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-lnb">
         <h2>왼쪽 메뉴 — 숨김 · 아이콘 줄 <span class="cls">.ggc-lnb[data-ggc-lnb-collapse]</span></h2>
         <p><b>언제 두나</b> — 목적지(화면)가 5개 이하면 왼쪽 메뉴 없이 유틸리티 바만, 넘으면 왼쪽 메뉴(풀셸)다. 2단까지, 3단은 만들지 않는다.
           <b>PC 에서 숨기기</b> — LNB 에 <code class="ex-inline">data-ggc-lnb-collapse="hide"</code> 를 두면 GNB 맨 앞 단추(「메뉴 숨기기」/「메뉴 표시」)가 메뉴를 완전히 숨기고 본문이 넓어진다.
@@ -183,7 +183,7 @@
         <details class="ex-reveal" data-src="#d-lnb"><summary>마크업</summary><pre class="ex-code"></pre></details>
       </section>
 
-      <section class="ex-section">
+      <section class="ex-section" id="s-head">
         <h2>페이지 헤더 <span class="cls">.ggc-page-head</span></h2>
         <p>본문 첫 줄 — <b><code class="ex-inline">&lt;h1 class="ggc-page-title"&gt;</code>(24px) + 주 액션 하나</b>(핵심 행동이 있을 때).
           화면의 h1 은 여기 하나이고 <code class="ex-inline">&lt;main aria-labelledby="page-title"&gt;</code> 로 본문 랜드마크에 잇는다.
@@ -228,7 +228,7 @@
       </section>
 
       <!-- ============================================================ 브레드크럼 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-bc">
         <h2>브레드크럼 <span class="cls">.ggc-breadcrumb</span></h2>
         <p>KRDS 구조 그대로 — <code class="ex-inline">&lt;nav aria-label="현재 경로"&gt;&lt;ol&gt;</code>.
           마지막 항목은 링크가 아니라 <code class="ex-inline">aria-current="page"</code> 텍스트다.
@@ -249,7 +249,7 @@
       </section>
 
       <!-- ============================================================ 탭 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-tabs">
         <h2>탭 <span class="cls">.ggc-tabs · .ggc-tablist · .ggc-tab · .ggc-tabpanel</span></h2>
         <p><code class="ex-inline">role="tablist" / tab / tabpanel</code> + <code class="ex-inline">aria-selected</code> +
           <code class="ex-inline">aria-controls</code>. 선택 탭만 <code class="ex-inline">tabindex=0</code> 이고
@@ -331,7 +331,7 @@
       </section>
 
       <!-- ============================================================ 페이지네이션 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-pg">
         <h2>페이지네이션 <span class="cls">.ggc-pagination</span></h2>
         <p>KRDS 구조 — 이전/다음 + 페이지 링크 + 생략(…) + 현재. 현재 페이지는
           <code class="ex-inline">aria-current="page"</code> 와 화면 밖 텍스트 "현재 페이지" 를 갖는다.
@@ -365,7 +365,7 @@
       </section>
 
       <!-- ============================================================ 아코디언 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-acc">
         <h2>아코디언 · 디스클로저 <span class="cls">.ggc-accordion · .ggc-accordion-group</span></h2>
         <p>네이티브 <code class="ex-inline">&lt;details&gt;</code> 라 JS 가 0 이다 — <kbd class="ex-inline">Enter</kbd>/<kbd class="ex-inline">Space</kbd> 와
           펼침 상태 읽기를 브라우저가 준다. 같은 <code class="ex-inline">name</code> 을 주면 한 번에 하나만 열린다(FAQ).
@@ -401,7 +401,7 @@
       </section>
 
       <!-- ============================================================ 드롭다운 메뉴 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-menu">
         <h2>드롭다운 메뉴 <span class="cls">.ggc-menu</span></h2>
         <p>"더보기" 같은 <b>동작 묶음</b>이다 — 페이지 이동 묶음이면 링크 목록을 쓴다(<code class="ex-inline">role="menu"</code> 없이).
           <code class="ex-inline">&lt;details&gt;</code> 라 JS 없이도 열리고, <code class="ex-inline">ggc-behaviors.js</code> 가
@@ -434,7 +434,7 @@
       </section>
 
       <!-- ============================================================ 링크 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-link">
         <h2>링크 <span class="cls">.ggc-link</span></h2>
         <p>본문 흐름 안의 링크는 <b>밑줄</b>이 표식이다(색 단독 금지). 새 창은 <code class="ex-inline">--external</code> + 화면 밖 텍스트 "(새 창)",
           내려받기는 <code class="ex-inline">--download</code> + 형식·크기. 링크가 빽빽한 표·목록에서는 <code class="ex-inline">--quiet</code>(색 + 굵기, 밑줄은 hover).</p>
@@ -459,7 +459,7 @@
       </section>
 
       <!-- ============================================================ 텍스트 목록 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-tlist">
         <h2>텍스트 목록 <span class="cls">.ggc-text-list</span></h2>
         <p>안내문 · 유의사항 · 제출 서류처럼 본문 밖 목록. <code class="ex-inline">ul/ol</code> 그대로에 <b>내어쓰기</b>만 얹는다 —
           둘째 줄이 표식이 아니라 글자 아래에 온다. <code class="ex-inline">--check</code> 는 완료 항목(제출 완료 서류),
@@ -493,7 +493,7 @@
       </section>
 
       <!-- ============================================================ 페이지 내 내비 -->
-      <section class="ex-section">
+      <section class="ex-section" id="s-ipn">
         <h2>페이지 내 내비게이션 <span class="cls">.ggc-in-page-nav</span></h2>
         <p>긴 문서의 절 목차. 본문 옆에 붙어(sticky) 스크롤에 따라 현재 절 — 뷰포트 위 25% 기준선을 지난 마지막 제목 — 을
           <code class="ex-inline">aria-current="location"</code> 으로 옮긴다(<code class="ex-inline">data-ggc-in-page-nav</code>).
@@ -534,6 +534,7 @@
 </div>
 
 <script src="../ggc-behaviors.js"></script>
+<script src="search-index.js"></script>
 <script src="examples.js"></script>
 </body>
 </html>

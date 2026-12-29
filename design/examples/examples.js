@@ -262,6 +262,42 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
+  // 갤러리 안내 쪽의 검색 — 화면 · 부품 · 토큰 · 유형의 자리로 간다. 목록(search-index.js)은 build-standalone.py 가 메뉴와 제목에서 만든다
+  function findInGallery(query) {
+    var words = query.toLowerCase().split(/\s+/).filter(Boolean), whole = words.join(' ');
+    return !words.length ? [] : (window.GGC_SEARCH || []).map(function (item, i) {
+      var title = item.t.toLowerCase(), all = title + ' ' + item.k.toLowerCase();
+      if (!words.every(function (w) { return all.indexOf(w) > -1; })) return null;
+      var rank = title === whole ? 0 : title.indexOf(whole) === 0 ? 1 : title.indexOf(whole) > 0 ? 2 : (' ' + item.k.toLowerCase() + ' ').indexOf(' ' + whole + ' ') > -1 ? 3 : 4;
+      return { item: item, rank: rank, i: i };
+    }).filter(Boolean).sort(function (a, b) { return a.rank - b.rank || a.i - b.i; }).map(function (hit) { return hit.item; });
+  }
+  function bindGallerySearch(input) {
+    var box = input.closest('.ggc-search'), panel = el('div', 'ex-find'), count = el('span', 'ggc-sr'), hits = [];
+    count.setAttribute('role', 'status'); panel.hidden = true; box.append(count, panel); input.autocomplete = 'off';
+    function show(composing) {
+      var query = input.value.trim();
+      hits = findInGallery(query);
+      if (!hits.length && composing) hits = findInGallery(query.slice(0, -1));   // 한글은 조합 중인 끝 글자가 아직 낱말이 아니다(버트 → 버튼)
+      panel.replaceChildren.apply(panel, hits.length ? hits.map(function (item) {
+        var a = el('a', '', item.t); a.href = item.u; a.appendChild(el('span', '', item.p)); return a;
+      }) : [el('p', '', '「' + query + '」에 맞는 예제가 없습니다.')]);
+      panel.hidden = !query; count.textContent = query ? '예제 ' + hits.length + '건' : '';
+    }
+    input.addEventListener('input', function (e) { show(e.isComposing); });
+    input.addEventListener('focus', function () { show(); });
+    panel.addEventListener('click', function (e) { if (e.target.closest('a')) panel.hidden = true; });
+    box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) panel.hidden = true; });
+    box.addEventListener('keydown', function (e) {
+      if (e.isComposing) return;
+      var links = [].slice.call(panel.querySelectorAll('a')), at = links.indexOf(document.activeElement);
+      if (e.key === 'Enter' && e.target === input) { e.preventDefault(); if (hits.length) links[0].click(); }
+      else if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); input.focus(); panel.hidden = true; }
+      else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && links.length && !panel.hidden) {
+        e.preventDefault(); (links[at + (e.key === 'ArrowDown' ? 1 : -1)] || (at > 0 ? links[at] : input)).focus();
+      }
+    });
+  }
   function initWork() {
     document.querySelectorAll('main.ggc-work').forEach(function (main) {
       if (main.__work) return; main.__work = true;
@@ -284,14 +320,12 @@
       }
     });
     document.querySelectorAll('.ggc-shell > .ggc-gnb .ggc-search input').forEach(function (input) {
+      if (input.hasAttribute('data-gallery-search')) { bindGallerySearch(input); return; }
       input.addEventListener('keydown', function (e) {
         if (e.key !== 'Enter') return; e.preventDefault();
         var main = document.querySelector('main.ggc-work-explore');
-        if (main && !main.hidden) { main.querySelector('#work-q').value = input.value; main.querySelector('form').requestSubmit(); }
-        else if (document.querySelector('main[data-page]')) {
-          location.hash = 'explore';
-          if (main) { main.querySelector('#work-q').value = input.value; main.querySelector('form').requestSubmit(); }
-        } else location.href = 'explore.html?q=' + encodeURIComponent(input.value);
+        if (main) { main.querySelector('#work-q').value = input.value; main.querySelector('form').requestSubmit(); }
+        else location.href = 'explore.html?q=' + encodeURIComponent(input.value);
       });
     });
     document.querySelectorAll('.ggc-shell > .ggc-gnb button[aria-label^="알림"]').forEach(function (b) {

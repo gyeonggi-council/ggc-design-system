@@ -219,6 +219,26 @@ const url = name => { const [p, q] = name.split('?'); return pathToFileURL(path.
       await page.locator('main.ggc-work-explore').waitFor({ state: 'visible' });
       assert.equal(await page.locator('.ggc-shell > .ggc-gnb [data-ggc-lnb-toggle]').getAttribute('aria-expanded'), 'false');
       interactions.push('Dashboard secondary content and standalone cross-page navigation');
+      // 갤러리 검색 — 이름을 치고 Enter 를 누르면 그 부품 · 화면 · 토큰 · 유형의 자리로 간다
+      const headingInView = id => page.waitForFunction(i => { const h = document.querySelector('#' + i + ' > h2'), r = h && h.getBoundingClientRect(); return !!r && r.height > 0 && r.top >= 40 && r.top < innerHeight / 2; }, id);
+      for (const width of [1440, 390]) {
+        await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
+        for (const [from, word, want] of [
+          ['index', '버튼', 'components.html#s-btn'], ['index', 'button', 'components.html#s-btn'], ['index', '나란히형', 'looks/list.html?look=panes'], ['index', '목록', 'explore.html'],
+          ['components', '정보 서랍', 'components-overlay.html#s-sheet'], ['tokens', '--ggc-primary', 'tokens.html#s-brand'],
+        ]) {
+          await page.goto(url(from)); await page.locator('#q').fill(word); await page.keyboard.press('Enter');
+          await page.waitForURL(u => u.href.endsWith('/' + want), { timeout: 5000 });
+          if (want.includes('#')) await headingInView(want.split('#')[1]);
+        }
+        await page.goto(url('index')); const here = page.url(), found = page.locator('.ex-find');
+        await page.locator('#q').fill('없는부품'); assert.match(await found.innerText(), /없는부품.*없/); await page.keyboard.press('Enter'); assert.equal(page.url(), here, 'no match stays here');
+        await page.locator('#q').fill('표'); await page.keyboard.press('ArrowDown'); assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('.ex-find a')), true, 'arrow moves into results'); await noOverflow();
+        await page.keyboard.press('Escape'); assert.equal(await found.isVisible(), false); assert.equal(await page.evaluate(() => document.activeElement.id), 'q', 'escape returns to the field');
+        await page.goto(url('examples-standalone')); await page.locator('#q').fill('정보 서랍'); await page.keyboard.press('Enter');
+        await page.locator('main[data-page=overlay]').waitFor({ state: 'visible' }); await headingInView('s-sheet');
+      }
+      interactions.push('Gallery search: parts, screens, tokens, looks, no match, keyboard, standalone');
       const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
       const phonePage = await phone.newPage();
       for (const name of ['dashboard', 'explore', 'wizard', 'examples-standalone']) {

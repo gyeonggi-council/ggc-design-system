@@ -26,7 +26,7 @@
 ## 이 갤러리의 규칙 — 값을 옮겨 적지 않는다
 
 정본이 문서와 두 달간 어긋난 원인이 **값을 옮겨 적은 것**이었다.
-갤러리는 그 실패를 되풀이하지 않으려고 세 가지를 지킨다.
+갤러리는 그 실패를 되풀이하지 않으려고 네 가지를 지킨다.
 
 **① 정본을 상대경로로 직접 링크한다.** `../ggc-tokens.css` · `../ggc-components.css`.
 사본을 두지 않는다. 그래서 이 갤러리는 **정본의 스모크 테스트**이기도 하다 —
@@ -40,13 +40,18 @@
 **③ 예제 코드는 렌더된 DOM 에서 읽는다.** `components.html` 의 “마크업” 블록은
 손으로 적은 것이 아니라 그 위 데모의 `innerHTML` 이다. 코드와 화면이 갈라질 자리가 없다.
 
-## 생성물 셋 — 직접 고치지 말 것
+**④ 검색 목록은 쪽에서 읽는다.** 머리 검색의 목록(`search-index.js`)은 `build-standalone.py` 가
+메뉴 · 유형 그림 · 절 제목에서 만든다. 부품이나 토큰 쪽에 절을 더하면 `<section class="ex-section" id="s-…">` 처럼
+id 를 주고 다시 생성한다 — id 가 없으면 생성기가 멈춘다.
+
+## 생성물 넷 — 직접 고치지 말 것
 
 | 파일 | 무엇 | 왜 |
 |---|---|---|
 | `preview-palette.svg` | 팔레트 한 장 | GitHub 웹은 HTML 을 렌더하지 않는다. README 가 이걸로 보인다 |
 | `shots/*.png` + `shots/manifest.json` | **컴포넌트·실물 화면 미리보기 16장** | 같은 이유 — 컴포넌트는 CSS 가 그리므로 브라우저가 찍어야 정본과 같다. README 상단이 이걸로 보인다 |
 | `examples-standalone.html` | **업무 갤러리 전 쪽 합본 (약 1.4MB — 글꼴 포함)** | 링크 하나로 열기 위한 판. 정본 CSS·JS·마크를 인라인해 **외부 요청 0** |
+| `search-index.js` | 갤러리 검색의 목록 | 이름을 손으로 옮겨 적으면 부품이 늘 때 빠진다. 합본과 함께 생성된다 |
 
 ```bash
 python design/examples/build-preview.py       # 또는 --check
@@ -54,7 +59,7 @@ python design/examples/build-shots.py         # 또는 --check  (생성에는 no
 python design/examples/build-standalone.py    # 또는 --check
 ```
 
-셋 다 `check_design.py --canon` 이 신선도를 본다(D6 `gen`). 낡으면 WARN 이 뜬다.
+모두 `check_design.py --canon` 이 신선도를 본다(D6 `gen`). 낡으면 WARN 이 뜬다.
 미리보기 PNG 는 픽셀이 환경마다 조금씩 달라 바이트 비교 대신 **입력(정본 CSS·JS·갤러리 쪽) 해시**를
 `manifest.json` 에 적어 두고 그것으로 판정한다 — 정본이 바뀌었는데 다시 찍지 않으면 낡은 것이다.
 
