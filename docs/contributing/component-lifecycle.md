@@ -38,7 +38,7 @@
 
 ## 6. Tier 2 (React 가 쓸 부품이면)
 
-`registry/ggc/` 에 tsx — **shadcn 공식 소스를 가져와 치수 · 색만 토큰으로**(ADR 0011). `import { cn } from "@/lib/utils"` · `dark:` 제거 · 포커스 링은 `ring-ring/20`. `tools/build-registry-json.py` 의 META 에 제목 · 설명 한 줄 → `python tools/build-registry-json.py` → `npx shadcn@4.19.0 build registry.json -o public/r`.
+`registry/ggc/` 에 tsx — **shadcn 공식 소스를 가져와 치수 · 색만 토큰으로**(ADR 0011). `import { cn } from "@/lib/utils"` · `dark:` 제거 · 포커스 링은 `ring-ring/75`. `tools/build-registry-json.py` 의 META 에 제목 · 설명 한 줄 → `python tools/build-registry-json.py` → `npx shadcn@4.19.0 build registry.json -o public/r`.
 
 ## 7. 생성물 · 검사 · 기록
 

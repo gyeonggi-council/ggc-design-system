@@ -46,7 +46,7 @@ function Stat({
       href={href}
       className={cn(
         "rounded-xl border border-border bg-card px-5 py-4 text-inherit no-underline forced-colors:border",
-        href && "transition-colors hover:border-primary focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/20 focus-visible:outline-none",
+        href && "transition-colors hover:border-primary focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/75 focus-visible:outline-none",
         className
       )}
       {...props}

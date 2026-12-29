@@ -993,6 +993,17 @@ def check_canon(strict=False):
         fails += 0 if ok else 1
         print(f"D6 {'INFO' if ok else 'FAIL'}  aa        --ggc-{base:<11} {v}  "
               f"흰 {cw:5.2f} · bg {cb:5.2f}  {'OK' if ok else '미달'}")
+    # 초점 링 — 옆 바탕과 3:1 (WCAG 1.4.11). 흰 면과 가장 어두운 단추 바탕(accent-muted) 둘 다 본다
+    ring = re.search(r"--ggc-focus-ring:[^;]*?rgba\((\d+),\s*(\d+),\s*(\d+),\s*(0?\.\d+)\s*\)", tokens)
+    if ring:
+        alpha, c = float(ring.group(4)), []
+        for under in (WHITE, tok_vals.get("accent-muted", WHITE)):
+            back = [int(under[i:i + 2], 16) for i in (1, 3, 5)]
+            c.append(contrast("#%02x%02x%02x" % tuple(round(alpha * int(ring.group(i + 1)) + (1 - alpha) * back[i]) for i in range(3)), under))
+        ok = min(c) >= 3
+        fails += 0 if ok else 1
+        print(f"D6 {'INFO' if ok else 'FAIL'}  aa        --ggc-focus-ring  "
+              f"흰 {c[0]:5.2f} · 단추 {c[1]:5.2f}  {'OK' if ok else '미달(3:1)'}")
     if "text-faint" in tok_vals:
         print(f"D6 INFO  aa        --ggc-text-faint  {tok_vals['text-faint']}"
               f"  비텍스트 전용(3:1 대상) — 텍스트에 쓰지 않는다")

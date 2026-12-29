@@ -1,6 +1,6 @@
 # 스텝퍼 · 위저드 — `.ggc-wizard` · `--vertical` · `.ggc-wizard-mini`
 
-단계형 작성(Configure)의 진행 표시. 완료 = success ✓ · 현재 = primary + 포커스 링 · 대기 = 중립. **현재 단계는 색과 형태 둘 다**로.
+단계형 작성(Configure)의 진행 표시. 완료 = success ✓ · 현재 = 잉크 + 회색 테 · 대기 = 중립. **현재 단계는 색과 형태 둘 다**로.
 세 형태가 같은 상태 어휘(`.is-done` · `.is-current` · 기본)를 쓴다.
 
 ## 마크업

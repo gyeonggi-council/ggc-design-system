@@ -122,10 +122,14 @@ KRDS 의 `mode-high-contrast` 는 밝은 글자(`text.bolder #E6E8EA` 등)를 �
 ```css
 :focus-visible {
   border-color: #3C5D93;
-  box-shadow: 0 0 0 3px rgba(60, 93, 147, .20);
+  box-shadow: 0 0 0 3px rgba(60, 93, 147, .75);
   outline: none;
 }
 ```
+
+- 링은 옆 바탕과 **3:1 이상**이다(WCAG 1.4.11). 흰 면 3.70:1, 2차 단추 바탕 3.25:1. 검사: `python design/check_design.py --canon` 의 `D6 aa --ggc-focus-ring`.
+- 링은 **키보드 초점에만** 쓴다. 현재 단계 · 선택 같은 상태 표시에 `--ggc-focus-ring` 을 빌리지 않는다.
+- 입력칸을 감싼 상자(`.ggc-search`)는 상자에 링을 하나만 그린다.
 
 ## 4. Surface Archetype
 
