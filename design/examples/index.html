@@ -47,7 +47,7 @@
     <div class="ggc-search">
       <svg class="ggc-icon" aria-hidden="true"><use href="#i-search"/></svg>
       <label for="q" class="ggc-sr">예제 검색</label>
-      <input id="q" type="search" placeholder="예제 검색">
+      <input id="q" type="search" data-gallery-search placeholder="예제 검색">
     </div>
     <button class="ggc-icon-btn" type="button" aria-label="알림 3건">
       <svg class="ggc-icon" aria-hidden="true"><use href="#i-bell"/></svg>
@@ -86,7 +86,6 @@
         <div class="row">
           <div>
             <h1 class="ggc-page-title" id="page-title">경기도의회 공통 디자인 시스템</h1>
-            <p class="desc">토큰 v3.0 · 컴포넌트 v3.0 · Tier 2 레지스트리 v3</p>
           </div>
         </div>
       </div>
@@ -99,6 +98,7 @@
           <a href="looks/list.html?look=single"><img src="shots/pick-3.png" width="264" alt="3번 한 건 집중형"></a>
           <a href="looks/list.html?look=panes"><img src="shots/pick-4.png" width="264" alt="4번 나란히형"></a>
         </div>
+        <p>고른 번호와 화면 이름을 말하면 된다 — <b>「2번, 목록 화면으로 만들어 주세요.」</b> 번호를 말하지 않으면 1번이다.</p>
       </section>
       <!-- /standalone:skip -->
 
@@ -110,10 +110,10 @@
       </p>
 
       <div class="ex-note">
-        <p><b>지금 보고 있는 이 페이지가 예제다.</b> 별도 스타일시트를 갖지 않고
+        <p><b>지금 보고 있는 이 페이지가 예제다.</b> 셸과 부품은
         <code>../ggc-tokens.css</code> 와 <code>../ggc-components.css</code> 를
-        <b>상대경로로 직접</b> 링크한다. GNB 64px · LNB 256px ·
-        본문 1320px 은 전부 계약 §2 의 공통 셸이고, 여기서 손으로 그린 것이 없다.</p>
+        <b>상대경로로 직접</b> 링크해 그린다. 설명 글과 견본 틀의 모양만
+        갤러리 전용 <code>examples.css</code> 에 있다.</p>
         <p>정본이 바뀌면 이 페이지가 같이 바뀐다. 갤러리가 정본을 배신할 수 없다는 뜻이고,
         반대로 <b>정본이 깨지면 여기가 눈에 띄게 망가진다.</b></p>
       </div>
@@ -125,7 +125,7 @@
             <span class="no">01 · TOKENS</span>
             <span class="ttl">토큰 · 팔레트</span>
             <span class="dsc">색 · 타이포 · 간격 · 형태 · 포커스 전수. 값과 대비비는
-              브라우저가 정본에서 <b>실측</b>해 채운다 — 옮겨 적은 숫자가 한 개도 없다.</span>
+              브라우저가 정본에서 <b>실측</b>해 채운다.</span>
           </a>
           <a href="components.html">
             <span class="no">02 · COMPONENTS</span>
@@ -137,13 +137,13 @@
             <span class="no">03 · MONITOR</span>
             <span class="ttl">대시보드 화면</span>
             <span class="dsc">Archetype 이 실제 업무 화면으로 조립되면 어떻게 되는지.
-              통계 4종 · 결재 흐름 · 심사 현황표 · 회기 일정.</span>
+              숫자 네 칸 · 내 차례 · 이번 주 일정 · 정비 필요 조례.</span>
           </a>
           <a href="wizard.html">
             <span class="no">04 · CONFIGURE</span>
             <span class="ttl">위저드 화면</span>
             <span class="dsc">조례 초안 작성 4단계. 스텝퍼 3형(가로·세로·미니) ·
-              폼 필드 · 오류/힌트 · 빈 상태 3종.</span>
+              폼 필드 · 오류/힌트.</span>
           </a>
           <a href="login.html">
             <span class="no">05 · ENTRY</span>
@@ -156,18 +156,28 @@
 
       <section class="ex-section">
         <h2>3분 도입</h2>
-        <p>빌드 도구도 패키지 매니저도 필요 없다. 파일 두 개를 복사하고 자기 스타일보다
+        <p>빌드 도구도 패키지 매니저도 필요 없다. 파일을 복사하고 자기 스타일보다
           <b>먼저</b> 로드한다. 순서가 곧 우선순위다.</p>
         <pre class="ex-code" style="border:1px solid var(--ggc-border);border-radius:var(--ggc-radius)">
-<span class="a">1</span>  <span class="t">복사</span>   design/ggc-tokens.css      →  &lt;서비스&gt;/&lt;정적루트&gt;/ggc-tokens.css
-           design/ggc-components.css  →  &lt;서비스&gt;/&lt;정적루트&gt;/ggc-components.css
-           design/brand/dist/*        →  ASSET-MAP.tsv 가 지정한 경로
+<span class="a"># 1. 복사</span>
+mkdir -p &lt;서비스&gt;/&lt;정적루트&gt;/fonts
+cp design/ggc-tokens.css design/ggc-components.css design/ggc-behaviors.js design/ggc-icons.svg &lt;서비스&gt;/&lt;정적루트&gt;/
+cp design/ggc-fonts.css design/fonts/PretendardGOVVariable.subset.woff2 &lt;서비스&gt;/&lt;정적루트&gt;/fonts/
+cp design/brand/dist/favicon-32.png &lt;서비스&gt;/&lt;정적루트&gt;/
+cp design/ggc-looks.css &lt;서비스&gt;/&lt;정적루트&gt;/   <span class="a"># 2번 · 3번 · 4번을 골랐을 때만</span>
 
-<span class="a">2</span>  <span class="t">로드</span>   <span class="v">&lt;link rel="stylesheet" href="ggc-tokens.css"&gt;</span>      ← 반드시 먼저
-           <span class="v">&lt;link rel="stylesheet" href="ggc-components.css"&gt;</span>
-           <span class="v">&lt;link rel="stylesheet" href="app.css"&gt;</span>              ← 자기 스타일
+<span class="a"># 2. 로드 — 이 순서대로</span>
+<span class="v">&lt;html lang="ko"&gt;</span>   <span class="a"># 2번 data-ggc-look="wide" · 3번 "single" · 4번 "panes"</span>
+<span class="v">&lt;link rel="icon" href="favicon-32.png"&gt;
+&lt;link rel="stylesheet" href="fonts/ggc-fonts.css"&gt;
+&lt;link rel="stylesheet" href="ggc-tokens.css"&gt;
+&lt;link rel="stylesheet" href="ggc-components.css"&gt;
+&lt;link rel="stylesheet" href="ggc-looks.css"&gt;</span>   <span class="a"># 2번 · 3번 · 4번만</span>
+<span class="v">&lt;link rel="stylesheet" href="app.css"&gt;</span>   <span class="a"># 자기 스타일은 마지막</span>
+<span class="v">&lt;script src="ggc-behaviors.js" defer&gt;&lt;/script&gt;</span>
 
-<span class="a">3</span>  <span class="t">검사</span>   python design/check_design.py --gate &lt;서비스경로&gt;</pre>
+<span class="a"># 3. 검사</span>
+python design/check_design.py --gate &lt;서비스경로&gt;</pre>
 
         <div class="ex-note ex-note--warn">
           <p><b>손으로 옮겨 적지 않는다.</b> D1 검사가 사본의 <b>바이트 동일</b>을 요구한다.
@@ -204,7 +214,7 @@
           </div>
         </div>
 
-        <p style="margin-top:var(--ggc-space-5)">그래서 이 갤러리에는 <b>손으로 적은 색값이 하나도 없다.</b>
+        <p style="margin-top:var(--ggc-space-5)">그래서 이 갤러리는 <b>견본의 값을 손으로 적지 않는다.</b>
           토큰 페이지의 스와치와 대비비는 <code class="ex-inline">getComputedStyle</code> 로 정본을
           읽어 채우고, 컴포넌트 페이지의 코드블록은 <b>렌더된 데모의 실제 innerHTML</b> 을 읽어 채운다.</p>
       </section>
@@ -251,12 +261,6 @@
         <p>서버도 빌드도 필요 없다. 저장소를 내려받아
           <code class="ex-inline">design/examples/index.html</code> 을 브라우저로 열면 된다.
           GitHub 웹에서는 HTML 이 렌더되지 않고 소스로만 보인다.</p>
-        <div class="ex-note ex-note--warn">
-          <p><b>글꼴은 폴백으로 보일 수 있다.</b> 이 저장소는 <code>Pretendard GOV</code>
-          파일을 담지 않는다(자체 호스팅 대상이고, <b>외부 CDN 은 망분리 환경에서 깨지므로
-          링크하지 않는다</b>). 폰트가 없으면 토큰의 폴백 체인이 동작해
-          Windows 에서는 맑은 고딕으로 떨어진다 — <b>자간·굵기만 다르고 레이아웃은 같다.</b></p>
-        </div>
       </section>
 
     </main>
@@ -265,6 +269,7 @@
 </div>
 
 <script src="../ggc-behaviors.js"></script>
+<script src="search-index.js"></script>
 <script src="examples.js"></script>
 </body>
 </html>
