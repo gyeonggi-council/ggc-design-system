@@ -27,7 +27,7 @@ function Step({
           className={cn(
             "flex size-8 shrink-0 items-center justify-center rounded-full border-2 text-(length:--ggc-text-sm) font-bold [&>svg]:size-4",
             state === "done" && "border-(--ggc-success) bg-(--ggc-success) text-white",
-            state === "current" && "border-primary bg-primary text-white shadow-(--ggc-focus-ring) forced-colors:outline forced-colors:outline-2 forced-colors:outline-[Highlight]",
+            state === "current" && "border-primary bg-primary text-white shadow-[0_0_0_3px_var(--ggc-accent-muted-strong)] forced-colors:outline forced-colors:outline-2 forced-colors:outline-[Highlight]",
             state === "todo" && "border-input bg-card text-(--ggc-text-subtle)"
           )}
         >

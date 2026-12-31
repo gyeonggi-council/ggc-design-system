@@ -1,5 +1,5 @@
 /* =============================================================================
- * ggc-looks.css — 디자인 유형 (선택 파일)   v4.3 (2026-12-26)   ADR 0019 · 0020
+ * ggc-looks.css — 디자인 유형 (선택 파일)   v4.4.2 (2026-12-29)   ADR 0019 · 0020
  * 아무것도 하지 않으면 1번(기본형)이다. 2번 · 3번 · 4번을 쓰는 서비스만 이 파일을 복사하고 <html> 에 한 단어를 적는다.
  *   1번 기본형        <html lang="ko">                          여러 업무를 오간다
  *   2번 넓은 표형     <html lang="ko" data-ggc-look="wide">     여러 건을 비교한다
@@ -74,6 +74,7 @@
 [data-ggc-look="wide"] .ggc-shell--work > .ggc-gnb :is(.ggc-icon-btn, .ggc-gnb-menu):hover { background: var(--ggc-primary); }
 [data-ggc-look="wide"] .ggc-shell--work > .ggc-gnb :is(.ggc-icon-btn, .ggc-gnb-menu) svg { color: inherit; }
 [data-ggc-look="wide"] .ggc-shell--work > .ggc-gnb :is(a, button):focus-visible { outline: 2px solid var(--ggc-on-accent); outline-offset: -2px; box-shadow: none; }
+[data-ggc-look="wide"] .ggc-shell--work > .ggc-gnb .ggc-search:has(input:focus-visible) { outline: 2px solid var(--ggc-on-accent); outline-offset: 2px; box-shadow: none; }   /* 남색 링은 남색 줄에서 안 보인다 */
 @media (max-width: 600px) { [data-ggc-look="wide"] .ggc-shell--work > .ggc-gnb .ggc-search:not(:focus-within) { background: none; border-color: transparent; color: var(--ggc-on-accent); } [data-ggc-look="wide"] .ggc-shell--work > .ggc-gnb .ggc-search:not(:focus-within) svg { color: inherit; } }
 /* 본문 — 옆 여백 없이 끝까지 */
 [data-ggc-look="wide"] .ggc-shell--work .ggc-shell-main:not(.ggc-shell-main--fill) { padding: 0; }

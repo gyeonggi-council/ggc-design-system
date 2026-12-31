@@ -17,6 +17,7 @@
 .wb-rows button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--ggc-space-3); align-items: center; width: 100%; min-height: var(--ggc-space-8); padding: var(--ggc-space-2) var(--ggc-space-3); border: 0; border-bottom: 1px solid var(--ggc-hairline); background: none; text-align: left; font: inherit; font-size: var(--ggc-text-base); color: var(--ggc-text); cursor: pointer; }
 .wb-rows button:hover { background: var(--ggc-row-hover); }
 .wb-rows button[aria-current="true"] { background: var(--ggc-accent-muted); box-shadow: inset 3px 0 0 var(--ggc-accent); font-weight: 600; }
+.wb-rows button:focus-visible { outline: 2px solid var(--ggc-primary); outline-offset: -2px; }
 .wb-rows .t { overflow-wrap: anywhere; }
 .wb-rows .m { font-size: var(--ggc-text-sm); font-weight: 400; color: var(--ggc-text-subtle); }
 .wb-page { padding: 9% 10%; font-size: var(--ggc-text-sm); }

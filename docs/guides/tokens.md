@@ -30,7 +30,7 @@
 | 형태 | `--ggc-radius-sm` `--ggc-radius` `--ggc-radius-lg` `--ggc-radius-full` (작은 상자 / 버튼·입력·세그먼트 / 카드·KPI / 알약) |
 | 깊이 (v4.0) | `--ggc-shadow-low` `-med` `-high` (카드·KPI / 메뉴·토스트 / 모달) · `--ggc-shadow`(= low) `--ggc-shadow-primary`(none) · `--ggc-hover-tint` `--ggc-pressed-tint` |
 | 움직임 (v4.0) | `--ggc-motion-fast` `-medium` `-slow` (125 / 300 / 700ms) |
-| 포커스 | `--ggc-focus-ring` (계약 §3 알파 .20) |
+| 포커스 | `--ggc-focus-ring` (계약 §3 알파 .75 · 키보드 초점에만) |
 | 셸 | `--ggc-gnb-h` `--ggc-lnb-w` `--ggc-lnb-w-icon` `--ggc-main-max` `--ggc-main-max-wide` (업무) |
 | 아이콘 (v3.0) | `--ggc-icon` `--ggc-icon-lg` `--ggc-icon-stroke` — lucide 전용, [icons.md](icons.md) |
 

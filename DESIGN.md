@@ -1,5 +1,5 @@
 <!-- 생성물 — 손으로 고치지 말 것. python tools/build-design-md.py -->
-<!-- 원천: design/ggc-tokens.css (6e8fc0f8) · design/components.tsv (8160344a) · 폭 경계는 design/*.css 의 @media -->
+<!-- 원천: design/ggc-tokens.css (57284757) · design/components.tsv (8160344a) · 폭 경계는 design/*.css 의 @media -->
 
 # 경기도의회 공통 디자인 시스템 — DESIGN.md
 
@@ -266,7 +266,7 @@ Tier 1 = CSS 클래스(`design/ggc-components.css`, 전 스택 공용) · Tier 2
 - 그림자는 이 셋뿐이다. 선과 그림자를 둘 다 세게 쓰지 않는다. 단추에는 그림자가 없다.
 - radius: `--ggc-radius-sm` 6px (작은 칸) · `--ggc-radius` 10px (버튼·입력) · `--ggc-radius-lg` 12px (카드·판) · `--ggc-radius-full` (배지·아바타).
 - 움직임: `--ggc-motion-fast` 125ms (hover · 누름) · `--ggc-motion-medium` 300ms (서랍 · 모달) · `--ggc-motion-slow` 700ms (진행). 처리 중임을 알릴 때만 움직인다.
-- 포커스 링: `--ggc-focus-ring` = `0 0 0 3px rgba(60, 93, 147, 0.20)`. `forced-colors` 에서는 `outline: 3px solid Highlight` 로 복원된다.
+- 포커스 링: `--ggc-focus-ring` = `0 0 0 3px rgba(60, 93, 147, 0.75)`. `forced-colors` 에서는 `outline: 3px solid Highlight` 로 복원된다.
 
 ## 7. Do's and Don'ts (규칙)
 

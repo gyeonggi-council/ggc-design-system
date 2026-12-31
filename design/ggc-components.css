@@ -1,6 +1,6 @@
 /* =============================================================================
- * ggc-components.css — 경기도의회 공통 컴포넌트 레이어 v4.2.1 (2026-12-25)
- * 전제: design/ggc-tokens.css v4.1 를 먼저 로드할 것 (--ggc-* 변수 의존)
+ * ggc-components.css — 경기도의회 공통 컴포넌트 레이어 v4.4.2 (2026-12-29)
+ * 전제: design/ggc-tokens.css v4.4.2 를 먼저 로드할 것 (--ggc-* 변수 의존)
  *
  * -- v4.0 에서 바뀐 것 (ADR 0016 — 잉크 강조 · 깊이는 조용히 · 새 부품 셋) -----------------
  *   주 강조(주 버튼 · 체크 · 스위치 · 라디오 · 현재 단계 · 선택 배경 · 진행 막대 · 탭 밑줄 · 쪽 번호)는 --ggc-accent 계열로.
@@ -21,7 +21,7 @@
  * (focus-visible 0건 · 64px 0건 · 256px 0건 · ggc-scroll 0건 · @media 3건)
  *
  *   §0  토큰 v1.2 로 승격된 값들의 중복 정의 제거.
- *       **--ggc-focus-ring 의 .15 오버라이드를 삭제했다** — 계약 §3 은 .20 이고,
+ *       **--ggc-focus-ring 의 .15 오버라이드를 삭제했다** — 계약 §3 이 값을 정하고,
  *       여기서 덮어쓰던 것이 계약 위반이었다.
  *   §9  공통 셸 — GNB 64px(브랜드 · 제목부 .ggc-gnb-page · 검색) · LNB 256px · 본문 폭 · 커스텀 스크롤바
  *   §10 접근성·반응형 — skip-link · 모션 감소 · 900px drawer · >=1680px 확폭
@@ -113,7 +113,7 @@
  *  · --ggc-focus-ring · --ggc-row-hover). 여기서 다시 정의하지 않는다 —
  * 두 벌이 되면 반드시 갈라진다.
  *
- * ⚠ --ggc-focus-ring 을 여기서 .15 로 덮어쓰고 있었다. 계약 §3 은 .20 이므로
+ * ⚠ --ggc-focus-ring 을 여기서 .15 로 덮어쓰고 있었다. 계약 §3 이 값을 정하므로
  *   그 오버라이드는 계약 위반이었다. 삭제했고 토큰 정의를 그대로 쓴다.
  * --------------------------------------------------------------------------- */
 /* box-sizing — 이 정본은 border-box 를 전제한다(높이 44px 입력에 1px 테두리가 **포함**된다).
@@ -397,7 +397,7 @@
   background: var(--ggc-accent);
   border-color: var(--ggc-accent);
   color: #fff;
-  box-shadow: var(--ggc-focus-ring);
+  box-shadow: 0 0 0 3px var(--ggc-accent-muted-strong);   /* 「지금 단계」 테 — 초점 링을 빌려 쓰지 않는다(v4.4.2). 같으면 늘 초점이 와 있는 것처럼 보인다 */
 }
 .ggc-wizard-step .meta { text-align: center; margin-top: 10px; }
 .ggc-wizard-step .label { font-size: var(--ggc-text-sm); font-weight: 500; color: var(--ggc-text-subtle); }
@@ -580,9 +580,9 @@
 }
 .ggc-btn--primary:hover:not(:disabled)  { background: var(--ggc-accent-hover); }
 .ggc-btn--primary:active:not(:disabled) { background: var(--ggc-accent-active); }
-/* 채운 단추 위의 키보드 포커스 (v4.1) — 공통 표시(남색 테두리 + 20% 링)가 여기서는 보이지 않았다.
+/* 채운 단추 위의 키보드 포커스 (v4.1) — 공통 표시(남색 테두리 + 링)가 여기서는 보이지 않았다.
  *   주 버튼: 링은 위 box-shadow(v3.2 부터 none)에 덮여 포커스 전·후가 같았다(WCAG 2.4.7).
- *   현재 단계 점(§4): 「지금 단계」 표시로 늘 같은 링을 두르고 있어 포커스가 와도 달라지지 않았다.
+ *   현재 단계 점(§4): 「지금 단계」 표시로 늘 테를 두르고 있어 포커스가 와도 달라지지 않았다.
  * 흰 틈 + 남색 선으로 그린다(흰 위 6.61:1). 고대비에서는 토큰 파일의 outline 이 그대로 맡는다. */
 .ggc-btn--primary:focus-visible,
 .ggc-wizard-step.is-current .dot:focus-visible {
@@ -865,6 +865,9 @@
   border: none; background: transparent; width: 100%;
   font-family: inherit; font-size: var(--ggc-control-font); color: var(--ggc-text);
 }
+/* 초점은 바깥 상자에 하나만(v4.4.2) — 안쪽 입력칸에도 그리면 상자 안에 네모가 하나 더 생긴다 */
+.ggc-search:has(input:focus-visible) { border-color: var(--ggc-primary); box-shadow: var(--ggc-focus-ring); }
+.ggc-search input:focus-visible { box-shadow: none; }
 .ggc-search svg { width: var(--ggc-icon); height: var(--ggc-icon); color: var(--ggc-text-faint); flex-shrink: 0; }
 /* ⚠ placeholder 를 유일한 라벨로 쓰지 않는다. 색도 AA 를 넘겨야 한다 */
 .ggc-search input::placeholder { color: var(--ggc-text-subtle); }
@@ -3792,7 +3795,6 @@ html[data-ggc-modal-lock] body { position: fixed; inset-inline: 0; overflow: hid
   background: var(--ggc-surface);
   border-color: var(--ggc-border-strong);
   color: var(--ggc-text-strong);
-  box-shadow: none;
 }
 .ggc-segmented > label:has(input:focus-visible) { box-shadow: var(--ggc-focus-ring); border-color: var(--ggc-primary); }
 .ggc-segmented input[type="radio"] {      /* 시각만 숨긴다 — 화살표 키 · 스크린리더는 그대로 */

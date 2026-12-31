@@ -19,7 +19,7 @@
 | 색·치수 | `styles/ggc-tokens.css` (정본 사본, D1) | 정본을 고치고 재복사 |
 | shadcn 변수(`--primary` …) | `@ggc/ggc-theme` 가 `:root` 에 `var(--ggc-*)` 로 넣는다 (D7) | 값을 적지 않는다 |
 | Tailwind 테마 이름(`rounded-*` · `shadow-*` · `transition` 기본 시간) | `@ggc/ggc-theme` 가 `@theme inline` 에 토큰을 댄다. 매핑의 원본은 `registry/ggc/styles/ggc.css` 하나고, 생성기가 그것을 읽는다 | 생성기에 매핑을 옮겨 적지 않는다 |
-| 컴포넌트 소스 | `registry/ggc/**`(shadcn 공식 소스 + 토큰 — `cn` 은 `@/lib/utils` · `dark:` 없음 · 링 알파 .20) → `registry.json`(생성, `tools/build-registry-json.py`) → `public/r/*.json`(빌드 `npx shadcn build`, 검사 `tools/check-registry.py`) | 정본 소스를 고치고 생성·재빌드 → 소비자는 `add -o` 로 갱신 |
+| 컴포넌트 소스 | `registry/ggc/**`(shadcn 공식 소스 + 토큰 — `cn` 은 `@/lib/utils` · `dark:` 없음 · 링 알파 .75) → `registry.json`(생성, `tools/build-registry-json.py`) → `public/r/*.json`(빌드 `npx shadcn build`, 검사 `tools/check-registry.py`) | 정본 소스를 고치고 생성·재빌드 → 소비자는 `add -o` 로 갱신 |
 | 마크업·ARIA | Tier 1 과 같은 구조(`docs/components/*.md`) | |
 
 ## 함정
